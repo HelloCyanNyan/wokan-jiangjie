@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0424">
+<meta name="description" content="《我看》穆旦 · 九年级上册语文第6课 · 小老师课堂幻灯片放映网站">
+<title>我看 · 穆旦｜小老师课堂</title>
+<style>
+:root{
+  --ink:#08031c;
+  --pink:#ff2f92; --rose:#ff5c7a; --orange:#ff8a1f; --amber:#ffd447;
+  --green:#00e58a; --cyan:#19e3ff; --violet:#8a4dff; --blue:#4d7cff;
+  --glass:rgba(255,255,255,.10);
+  --stroke:rgba(255,255,255,.30);
+  --sans:"Noto Sans CJK SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif CJK SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;height:100%;overflow:hidden;background:#05010f;color:#fff;font-family:var(--sans);}
+body{background:radial-gradient(1200px 800px at 20% 10%,#2a0a55 0%,transparent 60%),radial-gradient(1000px 700px at 85% 90%,#06325a 0%,transparent 60%),#05010f;}
+button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer;}
+img{display:block;}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);}
+
+/* ===== STAGE ===== */
+#viewport{position:fixed;inset:0;overflow:hidden;}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#0b0424;border-radius:26px;overflow:hidden;box-shadow:0 50px 140px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);isolation:isolate;}
+.grain{position:absolute;inset:0;z-index:18;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+#fx{position:absolute;inset:0;z-index:19;pointer-events:none;width:1600px;height:900px;}
+.aurora{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;}
+.aurora i:nth-child(1){width:600px;height:600px;left:-140px;top:-180px;background:radial-gradient(circle,#ff2f92,transparent 65%);animation:drift1 18s ease-in-out infinite alternate;}
+.aurora i:nth-child(2){width:640px;height:640px;right:-180px;top:-120px;background:radial-gradient(circle,#ff9d2f,transparent 65%);animation:drift2 21s ease-in-out infinite alternate;}
+.aurora i:nth-child(3){width:700px;height:700px;left:22%;bottom:-320px;background:radial-gradient(circle,#00e58a,transparent 65%);animation:drift3 24s ease-in-out infinite alternate;}
+.aurora i:nth-child(4){width:560px;height:560px;right:6%;bottom:-240px;background:radial-gradient(circle,#19c8ff,transparent 65%);animation:drift2 17s ease-in-out infinite alternate-reverse;}
+@keyframes drift1{to{transform:translate(180px,120px) scale(1.15);}}
+@keyframes drift2{to{transform:translate(-150px,160px) scale(1.1);}}
+@keyframes drift3{to{transform:translate(120px,-140px) scale(1.2);}}
+
+/* ===== SLIDES ===== */
+.slide{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transform:translateY(26px) scale(.965);transition:opacity .55s ease,transform .75s cubic-bezier(.16,1,.3,1),visibility .55s;overflow:hidden;}
+.slide.is-active{opacity:1;visibility:visible;transform:none;z-index:3;}
+.slide.is-prev{transform:translateY(-26px) scale(.965);}
+.inner{position:relative;z-index:5;height:100%;padding:44px 64px 82px;display:flex;flex-direction:column;}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.22) contrast(1.03);transform:scale(1.05);}
+.slide.is-active .bg img{animation:kenburns 18s ease-out forwards;}
+@keyframes kenburns{from{transform:scale(1.04) translate(0,0);}to{transform:scale(1.14) translate(-1.2%,-1%);}}
+.veil{position:absolute;inset:0;}
+.veil-cover{background:linear-gradient(90deg,rgba(7,2,26,.94) 0%,rgba(9,3,32,.78) 34%,rgba(9,3,32,.26) 62%,rgba(9,3,32,.42) 100%),linear-gradient(180deg,rgba(7,2,26,.55) 0%,transparent 32%,rgba(7,2,26,.62) 100%);}
+.veil-left{background:linear-gradient(90deg,rgba(7,2,26,.95) 0%,rgba(7,2,26,.82) 42%,rgba(7,2,26,.35) 100%),linear-gradient(180deg,rgba(7,2,26,.5),transparent 30%,rgba(7,2,26,.55));}
+.veil-strong{background:linear-gradient(180deg,rgba(7,2,26,.86) 0%,rgba(7,2,26,.72) 45%,rgba(7,2,26,.86) 100%);}
+.veil-right{background:linear-gradient(270deg,rgba(7,2,26,.94) 0%,rgba(7,2,26,.76) 36%,rgba(7,2,26,.28) 72%,rgba(7,2,26,.55) 100%),linear-gradient(180deg,rgba(7,2,26,.5),transparent 30%,rgba(7,2,26,.55));}
+.veil-soft{background:linear-gradient(180deg,rgba(7,2,26,.62) 0%,rgba(7,2,26,.34) 30%,rgba(7,2,26,.78) 100%);}
+
+[data-anim]{opacity:0;transform:translateY(28px) scale(.985);}
+.slide.is-active [data-anim]{animation:rise .85s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d,0s);}
+@keyframes rise{to{opacity:1;transform:none;}}
+
+/* ===== GLASS ===== */
+.glass{position:relative;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.13) 100%);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--stroke);box-shadow:0 24px 60px rgba(2,0,18,.45),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08);overflow:hidden;}
+.glass::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,25%) var(--my,8%),rgba(255,255,255,.34),transparent 58%);opacity:.55;mix-blend-mode:screen;transition:opacity .3s;}
+.glass::after{content:"";position:absolute;left:10%;right:10%;bottom:-46%;height:85%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(90,255,220,.26),transparent 72%);filter:blur(22px);}
+.glass>*{position:relative;z-index:2;}
+.glass-dark{background:linear-gradient(135deg,rgba(14,8,40,.78),rgba(14,8,40,.55));border:1px solid rgba(255,255,255,.22);}
+
+.orb{position:absolute;border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 55%,rgba(255,255,255,.18));backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 2px 12px rgba(255,255,255,.4),0 20px 50px rgba(0,0,0,.3);animation:morph 11s ease-in-out infinite alternate,floaty 8s ease-in-out infinite alternate;pointer-events:none;}
+@keyframes morph{0%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;}50%{border-radius:61% 39% 41% 59% / 55% 61% 39% 45%;}100%{border-radius:37% 63% 51% 49% / 63% 37% 63% 37%;}}
+@keyframes floaty{to{transform:translateY(-22px) rotate(8deg);}}
+
+/* ===== TYPO ===== */
+.kicker{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:7px 18px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}
+.kicker b{color:var(--amber);}
+.s-head{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.title{font-size:46px;line-height:1.14;font-weight:900;letter-spacing:.5px;text-shadow:0 4px 28px rgba(0,0,0,.45);}
+.title .grad{background:linear-gradient(92deg,#ffe259 0%,#ffa751 20%,#ff4fa3 48%,#8f6bff 72%,#2ee6ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite;}
+@keyframes hue{to{background-position:220% 0;}}
+.title .em{color:var(--amber);}
+.lead{font-size:19px;line-height:1.5;color:rgba(255,255,255,.82);}
+.small{font-size:15px;line-height:1.5;color:rgba(255,255,255,.72);}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);white-space:nowrap;}
+.tag.pink{background:rgba(255,47,146,.24);border-color:rgba(255,110,180,.55);}
+.tag.green{background:rgba(0,229,138,.2);border-color:rgba(80,255,190,.5);}
+.tag.amber{background:rgba(255,212,71,.22);border-color:rgba(255,225,120,.55);}
+.tag.cyan{background:rgba(25,227,255,.2);border-color:rgba(120,240,255,.5);}
+.tag.violet{background:rgba(138,77,255,.26);border-color:rgba(180,140,255,.55);}
+.hl{font-weight:900;color:#fff;background:linear-gradient(transparent 58%,rgba(255,47,146,.55) 58%,rgba(255,138,31,.55) 100%);padding:0 2px;border-radius:4px;}
+.hl.c{background:linear-gradient(transparent 58%,rgba(25,227,255,.5) 58%,rgba(0,229,138,.5) 100%);}
+.hl.y{background:linear-gradient(transparent 58%,rgba(255,212,71,.55) 58%,rgba(255,138,31,.55) 100%);}
+
+/* ===== BUTTONS ===== */
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:18px;font-weight:900;color:#1b0635;background:linear-gradient(100deg,#ffe259,#ff9d3c 45%,#ff4fa3 100%);box-shadow:0 12px 30px rgba(255,90,150,.45),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s ease,box-shadow .2s ease;}
+.btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 18px 40px rgba(255,90,150,.6);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:17px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(12px);transition:background .2s,transform .2s;}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);}
+.listen{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:999px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(100deg,rgba(255,47,146,.34),rgba(138,77,255,.34));border:1px solid rgba(255,255,255,.36);backdrop-filter:blur(14px);box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .2s;}
+.listen:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,60,150,.35);}
+.listen .eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px;}
+.listen .eq i{display:block;width:4px;height:6px;border-radius:3px;background:#fff;opacity:.75;}
+.listen.playing .eq i{animation:eqb .8s ease-in-out infinite;}
+.listen.playing .eq i:nth-child(2){animation-delay:.15s;}
+.listen.playing .eq i:nth-child(3){animation-delay:.3s;}
+.listen.playing .eq i:nth-child(4){animation-delay:.45s;}
+@keyframes eqb{0%,100%{height:5px;}50%{height:20px;}}
+.listen.playing{background:linear-gradient(100deg,rgba(255,47,146,.7),rgba(255,138,31,.6));border-color:#fff;}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px;}
+.eq i{display:block;width:3.5px;height:5px;border-radius:3px;background:#fff;opacity:.8;}
+
+/* ===== HUD ===== */
+#progress{position:absolute;top:0;left:0;right:0;height:5px;z-index:40;background:rgba(255,255,255,.12);}
+#progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe259,#ff4fa3 45%,#8f6bff 75%,#2ee6ff);box-shadow:0 0 16px rgba(255,90,180,.8);transition:width .5s cubic-bezier(.16,1,.3,1);}
+#hud{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:35;display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:linear-gradient(180deg,transparent,rgba(5,1,16,.72) 55%);}
+.hud-brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;letter-spacing:1px;color:rgba(255,255,255,.86);}
+.hud-brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#ffe259,#ff4fa3);box-shadow:0 0 14px #ff4fa3;}
+.dots{display:flex;gap:7px;align-items:center;}
+.dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .25s;position:relative;}
+.dots button:hover{background:rgba(255,255,255,.65);transform:scale(1.25);}
+.dots button.on{width:26px;border-radius:99px;background:linear-gradient(90deg,#ffe259,#ff4fa3);box-shadow:0 0 12px rgba(255,90,180,.85);}
+.hud-right{display:flex;align-items:center;gap:8px;}
+.hud-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:800;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);backdrop-filter:blur(10px);transition:background .2s,transform .2s;}
+.hud-btn:hover{background:rgba(255,255,255,.22);transform:translateY(-1px);}
+.hud-btn.icon{width:38px;height:38px;justify-content:center;padding:0;font-size:24px;line-height:1;font-weight:400;}
+.hud-btn kbd{font-size:10px;padding:1px 4px;opacity:.75;}
+#nowPlaying{position:absolute;right:26px;bottom:70px;z-index:36;display:none;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:linear-gradient(100deg,rgba(255,47,146,.85),rgba(138,77,255,.85));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 30px rgba(255,47,146,.4);font-size:14px;font-weight:800;backdrop-filter:blur(10px);}
+#nowPlaying.show{display:flex;}
+#nowPlaying.playing .eq i{animation:eqb .8s ease-in-out infinite;}
+#nowPlaying.playing .eq i:nth-child(2){animation-delay:.15s;}
+#nowPlaying.playing .eq i:nth-child(3){animation-delay:.3s;}
+#nowPlaying.playing .eq i:nth-child(4){animation-delay:.45s;}
+#npStop{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.24);font-size:15px;line-height:1;display:grid;place-items:center;}
+
+/* ===== COVER ===== */
+.cover .inner{padding:52px 66px 74px;justify-content:space-between;}
+.cover-top{display:flex;gap:12px;align-items:center;}
+.cover-main{display:flex;align-items:center;justify-content:space-between;gap:40px;flex:1;margin-top:-10px;}
+.cover-left{max-width:880px;}
+.cover-kicker{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:6px;color:#ffe9a8;margin-bottom:2px;text-shadow:0 2px 18px rgba(0,0,0,.5);}
+.cover-kicker::before{content:"";width:48px;height:4px;border-radius:99px;background:linear-gradient(90deg,#ffe259,#ff4fa3);}
+.cover-title{font-family:var(--serif);font-size:220px;line-height:1.02;font-weight:900;letter-spacing:14px;margin-left:-10px;filter:drop-shadow(0 18px 40px rgba(255,60,140,.35));}
+.cover-title .grad{background:linear-gradient(100deg,#fff7c2 0%,#ffe259 18%,#ff9d3c 40%,#ff4fa3 66%,#a97bff 88%,#4de8ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 8s linear infinite;}
+.cover-sub{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;margin-top:-6px;margin-bottom:18px;text-shadow:0 3px 20px rgba(0,0,0,.5);}
+.cover-sub .author{font-family:var(--serif);font-size:40px;letter-spacing:6px;}
+.cover-sub .dot{opacity:.5;}
+.cover-sub .en{font-size:15px;letter-spacing:7px;opacity:.7;margin-left:8px;border-left:1px solid rgba(255,255,255,.4);padding-left:18px;}
+.cover-line{font-family:var(--serif);font-size:32px;letter-spacing:3px;color:rgba(255,255,255,.94);text-shadow:0 3px 20px rgba(0,0,0,.55);}
+.cover-card{width:430px;padding:30px 30px 28px;text-align:left;}
+.cover-badge{display:inline-flex;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:800;letter-spacing:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:16px;}
+.cover-meta{display:flex;flex-direction:column;gap:12px;margin-bottom:22px;}
+.cover-meta div{display:flex;gap:14px;font-size:16px;line-height:1.5;}
+.cover-meta b{flex:none;width:52px;color:#ffe08a;font-weight:900;}
+.cover-meta span{color:rgba(255,255,255,.9);}
+.cover-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.cover-foot .hint{flex:none;margin-left:24px;color:rgba(255,255,255,.82);font-size:15px;}
+.cover-foot .hint b{color:#ffe08a;}
+.ticker{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.ticker-track{display:inline-block;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.62);animation:marquee 26s linear infinite;}
+@keyframes marquee{to{transform:translateX(-50%);}}
+.hint{font-size:15px;color:rgba(255,255,255,.65);white-space:nowrap;}
+
+/* ===== SLIDE 1 引入 ===== */
+.s1-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;flex:1;min-height:0;}
+.s1-left{display:flex;flex-direction:column;gap:20px;}
+.ask-card{padding:30px 32px;flex:1;display:flex;flex-direction:column;gap:18px;}
+.ask-q{font-family:var(--serif);font-size:34px;line-height:1.42;font-weight:900;}
+.ask-q .grad{background:linear-gradient(92deg,#ffe259,#ff7a3c 45%,#ff3cac 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.opts{display:flex;gap:12px;flex-wrap:wrap;}
+.opt{padding:14px 20px;border-radius:18px;font-size:19px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);transition:all .2s;backdrop-filter:blur(8px);}
+.opt:hover{background:rgba(255,255,255,.26);transform:translateY(-3px) rotate(-1deg);}
+.opt.on{background:linear-gradient(100deg,rgba(255,47,146,.75),rgba(255,138,31,.7));border-color:#fff;box-shadow:0 10px 26px rgba(255,60,140,.45);}
+.bubble{position:relative;margin-top:auto;padding:18px 22px;border-radius:20px 20px 20px 6px;background:rgba(255,255,255,.94);color:#2a0a45;font-size:19px;font-weight:800;line-height:1.55;min-height:88px;display:flex;align-items:center;box-shadow:0 16px 36px rgba(0,0,0,.3);}
+.bubble b{color:#e11d74;}
+.s1-right{display:flex;flex-direction:column;gap:18px;min-height:0;}
+.photo-card{padding:14px 14px 16px;transform:rotate(2deg);}
+.photo-card .ph{position:relative;border-radius:18px;overflow:hidden;height:250px;}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.photo-card:hover img{transform:scale(1.07);}
+.photo-cap{display:flex;align-items:center;justify-content:space-between;padding:12px 6px 0;font-size:15px;font-weight:800;color:rgba(255,255,255,.9);}
+.versus{padding:20px 22px;display:flex;flex-direction:column;gap:10px;}
+.vs-row{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800;}
+.vs-row .who{flex:none;width:62px;padding:4px 0;text-align:center;border-radius:10px;font-size:14px;}
+.vs-row.you .who{background:rgba(255,255,255,.22);color:#fff;}
+.vs-row.him .who{background:linear-gradient(100deg,#ffe259,#ff4fa3);color:#25062f;}
+.vs-row .what{color:rgba(255,255,255,.92);}
+.s1-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:16px;}
+.meme-row{display:flex;gap:10px;flex-wrap:wrap;}
+.meme{padding:6px 14px;border-radius:99px;font-size:15px;font-weight:800;background:rgba(255,255,255,.12);border:1px dashed rgba(255,255,255,.4);}
+
+/* ===== SLIDE 2 作者 ===== */
+.s2-grid{display:grid;grid-template-columns:430px 1fr;gap:36px;flex:1;min-height:0;}
+.s2-left{display:flex;flex-direction:column;gap:14px;}
+.portrait{padding:12px;transform:rotate(-2deg);flex:1;display:flex;flex-direction:column;}
+.portrait .ph{border-radius:18px;overflow:hidden;flex:1;min-height:0;}
+.portrait img{width:100%;height:100%;object-fit:cover;}
+.portrait-cap{padding:10px 6px 2px;font-size:14px;color:rgba(255,255,255,.78);display:flex;justify-content:space-between;}
+.s2-right{display:flex;flex-direction:column;gap:18px;min-height:0;}
+.name-banner{padding:22px 26px;display:flex;align-items:center;gap:22px;}
+.name-banner .big{font-family:var(--serif);font-size:64px;font-weight:900;letter-spacing:6px;line-height:1;}
+.name-banner .sub{font-size:17px;line-height:1.6;color:rgba(255,255,255,.86);}
+.name-banner .sub b{color:#ffe08a;}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fact{padding:18px 20px;display:flex;gap:14px;align-items:flex-start;border-radius:22px;}
+.fact .ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(255,226,89,.32),rgba(255,79,163,.32));border:1px solid rgba(255,255,255,.28);}
+.fact h4{font-size:20px;font-weight:900;margin-bottom:5px;}
+.fact p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82);}
+.fact p b{color:#fff;}
+.cool-fact{padding:16px 22px;display:flex;align-items:center;gap:14px;font-size:17px;font-weight:800;background:linear-gradient(100deg,rgba(255,47,146,.28),rgba(138,77,255,.26));}
+.s2-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;}
+
+/* ===== SLIDE 3 视频 ===== */
+.s3-grid{display:grid;grid-template-columns:1fr 450px;gap:30px;flex:1;min-height:0;}
+.video-frame{padding:12px;display:flex;flex-direction:column;min-height:0;}
+.video-frame video{width:100%;height:100%;border-radius:18px;object-fit:cover;background:#000;min-height:0;outline:none;}
+.video-cap{display:flex;justify-content:space-between;align-items:center;padding:10px 6px 2px;font-size:14px;color:rgba(255,255,255,.8);}
+.s3-side{display:flex;flex-direction:column;gap:16px;min-height:0;}
+.side-card{padding:22px 24px;display:flex;flex-direction:column;gap:14px;}
+.side-card h3{font-size:22px;font-weight:900;}
+.task-list{display:flex;flex-direction:column;gap:12px;}
+.task{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;}
+.task .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:#24052e;background:linear-gradient(135deg,#ffe259,#ff7a3c);}
+.reveal-box{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.10);border:1px dashed rgba(255,255,255,.4);font-size:16px;line-height:1.55;}
+.reveal-box b{color:#ffe08a;font-size:20px;}
+
+/* ===== SLIDE 4 原文 ===== */
+.quote-listen{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.stanzas{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;flex:1;min-height:0;}
+.stanza{padding:20px 18px 18px;display:flex;flex-direction:column;gap:10px;}
+.stanza:nth-child(1){--c1:#ffe259;--c2:#ff7a3c;}
+.stanza:nth-child(2){--c1:#ff5c9a;--c2:#ff9d3c;}
+.stanza:nth-child(3){--c1:#ffd447;--c2:#ff4fa3;}
+.stanza:nth-child(4){--c1:#8f6bff;--c2:#2ee6ff;}
+.stanza:nth-child(5){--c1:#00e58a;--c2:#2ee6ff;}
+.stanza .no{font-family:var(--serif);font-size:38px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.stanza .lines{font-family:var(--serif);font-size:18.5px;line-height:1.8;letter-spacing:.5px;color:rgba(255,255,255,.95);}
+.stanza .note{margin-top:auto;font-size:13px;font-weight:800;color:rgba(255,255,255,.72);padding-top:8px;border-top:1px solid rgba(255,255,255,.16);}
+.poem-tip{margin-top:14px;padding:14px 22px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;border-radius:20px;}
+.poem-tip .lamp{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe259,#ff4fa3);font-size:18px;}
+
+/* ===== SLIDE 5 运镜 ===== */
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;}
+.shot{padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px;min-height:0;}
+.shot .ph{height:196px;border-radius:18px;overflow:hidden;position:relative;}
+.shot .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.shot:hover .ph img{transform:scale(1.08);}
+.shot .ph .cam{position:absolute;left:10px;top:10px;padding:4px 11px;border-radius:99px;font-size:13px;font-weight:900;background:rgba(8,3,28,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);}
+.shot h4{font-size:19px;font-weight:900;line-height:1.3;}
+.shot h4 .q{color:#ffe08a;}
+.shot p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.85);}
+.shot p b{color:#fff;background:linear-gradient(transparent 60%,rgba(255,47,146,.5) 60%);padding:0 2px;border-radius:3px;}
+.shots-foot{margin-top:14px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px;font-weight:700;border-radius:20px;}
+.shots-foot .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.shots-foot .flow span{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:800;}
+.shots-foot .flow i{opacity:.6;font-style:normal;}
+
+/* ===== SLIDE 6 哲思 ===== */
+.s6-grid{display:grid;grid-template-columns:1.08fr 1.08fr .74fr;gap:20px;flex:1;min-height:0;}
+.stanza-card{padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0;}
+.stanza-card .st-top{display:flex;align-items:center;justify-content:space-between;}
+.stanza-card .st-no{font-family:var(--serif);font-size:30px;font-weight:900;color:#ffe08a;}
+.stanza-card .quote{font-family:var(--serif);font-size:20px;line-height:1.75;color:#fff;padding-left:14px;border-left:3px solid rgba(255,212,71,.7);}
+.stanza-card .quote .hl{padding:0 1px;}
+.annots{display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.88);}
+.annots div{display:flex;gap:8px;align-items:flex-start;}
+.annots .k{flex:none;margin-top:2px;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:900;background:linear-gradient(100deg,#ffe259,#ff7a3c);color:#2a0a2a;}
+.annots .k.v{background:linear-gradient(100deg,#8f6bff,#2ee6ff);color:#0a1030;}
+.s6-side{display:flex;flex-direction:column;gap:14px;min-height:0;}
+.meme-card{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0;}
+.meme-card .ph{flex:1;min-height:0;border-radius:18px;overflow:hidden;position:relative;}
+.meme-card .ph img{width:100%;height:100%;object-fit:cover;}
+.meme-card .ph .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 14px;border-radius:14px;background:rgba(8,3,28,.66);backdrop-filter:blur(10px);font-size:14.5px;font-weight:800;line-height:1.5;border:1px solid rgba(255,255,255,.25);}
+.key-pill{padding:14px 18px;border-radius:18px;font-size:16px;font-weight:900;text-align:center;background:linear-gradient(100deg,rgba(255,47,146,.4),rgba(138,77,255,.4));border:1px solid rgba(255,255,255,.34);}
+
+/* ===== SLIDE 7 高潮 ===== */
+.s7-wrap{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0;}
+.big-quote{padding:26px 36px;border-radius:30px;position:relative;}
+.big-quote .qmark{position:absolute;left:20px;top:2px;font-family:Georgia,serif;font-size:110px;line-height:1;color:rgba(255,255,255,.16);}
+.big-quote .lines{font-family:var(--serif);font-size:25px;line-height:1.72;letter-spacing:1.5px;text-align:center;position:relative;z-index:2;}
+.big-quote .lines .row1{font-size:38px;font-weight:900;letter-spacing:6px;display:block;margin-bottom:8px;background:linear-gradient(92deg,#ffe259,#ff7a3c 35%,#ff3cac 70%,#a97bff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite;}
+.s7-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;min-height:0;}
+.s7-card{padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
+.s7-card .tag{width:fit-content;}
+.s7-card h4{font-size:21px;font-weight:900;}
+.s7-card p{font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.86);}
+.s7-card p b{color:#ffe08a;}
+.s7-foot{display:flex;justify-content:space-between;align-items:center;}
+
+/* ===== SLIDE 8 情感 ===== */
+.s8-grid{display:grid;grid-template-columns:1fr 430px;gap:28px;flex:1;min-height:0;}
+.chart-card{padding:20px 26px 16px;display:flex;flex-direction:column;min-height:0;}
+.chart-card svg{width:100%;flex:1;min-height:0;}
+.chart-card .axis-note{font-size:14px;color:rgba(255,255,255,.65);display:flex;justify-content:space-between;padding:0 8px;}
+.curve{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1500;stroke-dashoffset:1500;}
+.slide.is-active .curve{animation:draw 2.2s cubic-bezier(.4,0,.2,1) .35s forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.area{opacity:0;}
+.slide.is-active .area{animation:fadein 1.4s ease 1.2s forwards;}
+@keyframes fadein{to{opacity:1;}}
+.node{cursor:pointer;}
+.node circle.core{transition:r .2s,fill .2s;}
+.node:hover circle.core,.node.on circle.core{fill:#fff;}
+.node text{font-family:var(--sans);font-weight:800;fill:rgba(255,255,255,.86);}
+.node text.t1{font-size:17px;fill:#fff;font-weight:900;}
+.node text.t2{font-size:13.5px;fill:rgba(255,255,255,.66);}
+.s8-side{display:flex;flex-direction:column;gap:14px;min-height:0;}
+.emo-detail{padding:22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;}
+.emo-detail .dt-kicker{font-size:14px;font-weight:900;letter-spacing:2px;color:#ffe08a;}
+.emo-detail h3{font-size:29px;font-weight:900;line-height:1.2;}
+.emo-detail p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.88);}
+.emo-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;}
+.emo-chips span{padding:6px 12px;border-radius:99px;font-size:14px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);}
+.s8-actions{display:flex;align-items:center;gap:12px;}
+.btn-note{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:16px;font-weight:900;color:#231038;background:linear-gradient(100deg,#fff3a8,#ffd447 60%,#ffb03a);box-shadow:0 10px 26px rgba(255,200,70,.35);transition:transform .2s;}
+.btn-note:hover{transform:translateY(-2px) rotate(-1deg);}
+
+/* ===== SLIDE 9 意象手法 ===== */
+.s9-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;flex:1;min-height:0;}
+.img-pool{padding:22px 24px;display:flex;flex-direction:column;gap:14px;}
+.img-pool h3{font-size:22px;font-weight:900;}
+.pool{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;flex:1;}
+.pool span{padding:9px 16px;border-radius:999px;font-size:19px;font-weight:900;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:transform .2s,background .2s;}
+.pool span:hover{transform:translateY(-4px) rotate(-2deg) scale(1.06);background:rgba(255,255,255,.28);}
+.pool span.big{font-size:24px;padding:11px 20px;background:linear-gradient(100deg,rgba(0,229,138,.34),rgba(25,227,255,.3));}
+.pool span.pink{background:linear-gradient(100deg,rgba(255,47,146,.36),rgba(255,138,31,.3));}
+.pool span.violet{background:linear-gradient(100deg,rgba(138,77,255,.4),rgba(25,227,255,.28));}
+.pool-note{font-size:15px;line-height:1.55;color:rgba(255,255,255,.84);padding-top:12px;border-top:1px solid rgba(255,255,255,.18);}
+.pool-note b{color:#ffe08a;}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0;}
+.tech{padding:14px 18px;border-radius:20px;display:flex;flex-direction:column;gap:5px;}
+.tech h4{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px;}
+.tech h4 i{font-style:normal;font-size:15px;padding:2px 8px;border-radius:7px;background:linear-gradient(100deg,#ffe259,#ff7a3c);color:#2a0a2a;}
+.tech p{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.85);}
+.tech p em{font-style:normal;color:#ffe08a;font-weight:800;}
+.s9-foot{margin-top:14px;padding:13px 22px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:16px;font-weight:800;}
+.formula{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.formula span{padding:5px 12px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:15px;}
+.formula i{font-style:normal;color:#ffe08a;font-weight:900;}
+
+/* ===== SLIDE 10 背景 ===== */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:16px 8px 0;margin-bottom:16px;}
+.timeline::before{content:"";position:absolute;left:2%;right:2%;top:30px;height:4px;border-radius:99px;background:linear-gradient(90deg,#ffe259,#ff7a3c 25%,#ff3cac 55%,#8f6bff 80%,#2ee6ff);box-shadow:0 0 22px rgba(255,90,180,.55);}
+.tl{position:relative;display:flex;flex-direction:column;gap:6px;padding-top:0;z-index:2;}
+.tl .dot{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.22),0 0 18px rgba(255,255,255,.7);margin:5px 0 6px;}
+.tl .yr{font-size:19px;font-weight:900;color:#ffe08a;}
+.tl p{font-size:14px;line-height:1.45;color:rgba(255,255,255,.85);}
+.s10-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.05fr;gap:16px;flex:1;min-height:0;}
+.polaroid{padding:10px 10px 14px;display:flex;flex-direction:column;gap:8px;min-height:0;}
+.polaroid:nth-child(1){transform:rotate(-2deg);}
+.polaroid:nth-child(2){transform:rotate(1.5deg);}
+.polaroid:nth-child(3){transform:rotate(-1deg);}
+.polaroid .ph{flex:1;min-height:0;border-radius:16px;overflow:hidden;}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover;}
+.polaroid .cap{font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.85);padding:0 4px;}
+.polaroid .cap b{color:#fff;}
+.why-card{padding:20px 22px;display:flex;flex-direction:column;gap:12px;}
+.why-card h3{font-size:23px;font-weight:900;line-height:1.25;}
+.why-card .ans{font-size:16px;line-height:1.6;color:rgba(255,255,255,.92);padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.10);border:1px dashed rgba(255,255,255,.4);}
+.why-card .ans b{color:#ffe08a;}
+.why-card .ans.hide{display:none;}
+
+/* ===== SLIDE 11 总结 ===== */
+.s11-mind{display:grid;grid-template-columns:1fr 330px 1fr;gap:26px;align-items:center;flex:1;min-height:0;}
+.branch{display:flex;flex-direction:column;gap:16px;}
+.branch-card{padding:18px 22px;display:flex;flex-direction:column;gap:4px;}
+.branch-card .bt{font-size:14px;font-weight:900;color:#ffe08a;letter-spacing:1px;}
+.branch-card h4{font-size:25px;font-weight:900;}
+.branch-card p{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.86);}
+.branch-card .mini{font-size:13.5px;color:rgba(255,255,255,.68);}
+.core{width:300px;height:300px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.4),rgba(255,255,255,.08) 45%,rgba(255,47,146,.28));border:2px solid rgba(255,255,255,.5);box-shadow:0 0 80px rgba(255,90,180,.45),inset 0 2px 30px rgba(255,255,255,.3);animation:floaty 5s ease-in-out infinite alternate;}
+.core .en{font-size:13px;letter-spacing:5px;opacity:.7;font-weight:800;}
+.core .ct{font-family:var(--serif);font-size:86px;font-weight:900;letter-spacing:8px;line-height:1.05;background:linear-gradient(100deg,#fff7c2,#ffe259 25%,#ff9d3c 55%,#ff4fa3 85%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.core .cs{font-size:16px;font-weight:800;color:rgba(255,255,255,.85);}
+.s11-bottom{display:flex;flex-direction:column;gap:12px;margin-top:16px;}
+.flow-big{display:flex;align-items:center;justify-content:center;gap:12px;}
+.flow-big span{padding:10px 28px;border-radius:999px;font-size:23px;font-weight:900;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);}
+.flow-big span:nth-child(1){background:linear-gradient(100deg,rgba(0,229,138,.35),rgba(25,227,255,.3));}
+.flow-big span:nth-child(3){background:linear-gradient(100deg,rgba(255,47,146,.36),rgba(255,138,31,.32));}
+.flow-big span:nth-child(5){background:linear-gradient(100deg,rgba(255,212,71,.36),rgba(255,138,31,.32));}
+.flow-big span:nth-child(7){background:linear-gradient(100deg,rgba(138,77,255,.4),rgba(25,227,255,.3));}
+.flow-big i{font-style:normal;font-size:26px;color:#ffe08a;font-weight:900;}
+.theme-line{padding:14px 24px;border-radius:20px;font-size:17px;line-height:1.6;text-align:center;font-weight:700;}
+.theme-line b{color:#ffe08a;}
+
+/* ===== SLIDE 12 呼吁 ===== */
+.s12-wrap{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0;}
+.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;min-height:0;}
+.mission{padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:transform .25s;}
+.mission:hover{transform:translateY(-6px) rotate(-.5deg);}
+.mission .mno{font-family:var(--serif);font-size:44px;font-weight:900;line-height:1;background:linear-gradient(135deg,#ffe259,#ff4fa3);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.mission h4{font-size:25px;font-weight:900;}
+.mission p{font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.88);}
+.mission .memo{margin-top:auto;font-size:14px;font-weight:800;color:rgba(255,255,255,.7);}
+.s12-quote{text-align:center;padding:14px 0 2px;}
+.s12-quote .q{font-family:var(--serif);font-size:44px;font-weight:900;letter-spacing:4px;background:linear-gradient(92deg,#fff7c2,#ffe259 22%,#ff9d3c 48%,#ff4fa3 74%,#a97bff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 7s linear infinite;}
+.s12-quote .sub{font-size:17px;font-weight:800;color:rgba(255,255,255,.82);margin-top:4px;}
+.s12-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.s12-meme{font-size:17px;font-weight:800;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.10);border:1px dashed rgba(255,255,255,.38);}
+.s12-meme b{color:#ffe08a;}
+
+/* ===== SLIDE 13 结尾 ===== */
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.end .big{font-family:var(--serif);font-size:118px;font-weight:900;letter-spacing:10px;line-height:1.05;background:linear-gradient(100deg,#fff7c2,#ffe259 20%,#ff9d3c 42%,#ff4fa3 68%,#a97bff 85%,#4de8ff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 8s linear infinite;filter:drop-shadow(0 16px 40px rgba(255,60,140,.35));}
+.end .thanks{font-size:30px;font-weight:900;letter-spacing:8px;margin:10px 0 26px;}
+.credits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:1120px;}
+.credit{padding:14px 16px;border-radius:18px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.86);text-align:left;}
+.credit b{display:block;font-size:13px;letter-spacing:1px;color:#ffe08a;margin-bottom:4px;}
+.end-actions{display:flex;gap:14px;margin-top:26px;align-items:center;}
+.end-foot{position:absolute;bottom:84px;left:0;right:0;text-align:center;font-size:14px;color:rgba(255,255,255,.6);letter-spacing:2px;}
+
+/* ===== NOTES DRAWER ===== */
+#notes{position:absolute;top:0;right:0;bottom:0;width:480px;z-index:60;transform:translateX(105%);transition:transform .45s cubic-bezier(.16,1,.3,1);background:linear-gradient(160deg,rgba(16,8,44,.96),rgba(10,4,30,.92));border-left:1px solid rgba(255,255,255,.22);box-shadow:-30px 0 80px rgba(0,0,0,.55);backdrop-filter:blur(24px);display:flex;flex-direction:column;padding:26px 28px;}
+#notes.open{transform:none;}
+.notes-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.n-kicker{font-size:13px;font-weight:900;letter-spacing:3px;color:#ffe08a;}
+#notesTitle{font-size:28px;font-weight:900;margin-top:4px;}
+#notesClose{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);font-size:22px;line-height:1;}
+.notes-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.notes-meta span{padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);}
+.notes-body{flex:1;overflow-y:auto;font-size:17px;line-height:1.85;color:rgba(255,255,255,.92);white-space:pre-wrap;padding-right:6px;}
+.notes-body::-webkit-scrollbar{width:6px;}
+.notes-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:99px;}
+.notes-foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:rgba(255,255,255,.6);line-height:1.5;}
+
+/* ===== TIMER ===== */
+.overlay{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(5,1,16,.66);backdrop-filter:blur(14px);}
+.overlay.show{display:flex;}
+.timer-card{width:440px;padding:30px 30px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;border-radius:34px;}
+.t-kicker{font-size:15px;font-weight:900;letter-spacing:4px;color:#ffe08a;}
+.ring-wrap{position:relative;width:210px;height:210px;}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:12;}
+.ring-fg{fill:none;stroke:url(#tgrad);stroke-width:12;stroke-linecap:round;stroke-dasharray:540.35;stroke-dashoffset:0;transition:stroke-dashoffset .95s linear;}
+.t-num{position:absolute;inset:0;display:grid;place-items:center;font-size:78px;font-weight:900;font-family:var(--serif);}
+.t-tip{font-size:17px;font-weight:800;color:rgba(255,255,255,.86);}
+.timer-card.done .t-num{animation:pop .5s ease;}
+@keyframes pop{50%{transform:scale(1.18);}}
+
+/* ===== ROTATE HINT ===== */
+#rotateHint{position:absolute;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(5,1,16,.82);backdrop-filter:blur(16px);}
+#rotateHint.show{display:flex;}
+.rh-card{padding:30px 34px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;border-radius:30px;max-width:520px;}
+.rh-emoji{font-size:50px;}
+.rh-card h3{font-size:26px;font-weight:900;}
+.rh-card p{font-size:16px;color:rgba(255,255,255,.8);line-height:1.5;}
+
+/* ===== MISC ===== */
+.flex-between{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.row{display:flex;align-items:center;gap:12px;}
+.grow{flex:1;min-height:0;}
+.mt10{margin-top:10px;}
+.mt14{margin-top:14px;}
+.hide{display:none !important;}
+.glow-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00e58a;box-shadow:0 0 12px #00e58a;margin-right:6px;}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+  <div class="aurora"><i></i><i></i><i></i><i></i></div>
+
+  <!-- ===== 0 封面 ===== -->
+  <section class="slide cover" data-slide="0" data-title="封面" data-note="20">
+    <div class="bg"><img src="assets/img/web/cover.jpg" alt="向晚春风与少年"><div class="veil veil-cover"></div></div>
+    <div class="inner">
+      <div class="cover-top" data-anim style="--d:.05s">
+        <span class="pill tag amber">统编版 · 九年级上册 · 第一单元</span>
+        <span class="pill tag pink">第 6 课 · 活动·探究</span>
+        <span class="pill tag cyan">解诗“小老师”课堂</span>
+      </div>
+      <div class="cover-main">
+        <div class="cover-left">
+          <div class="cover-kicker" data-anim style="--d:.12s">今天，我们只干一件事</div>
+          <h1 class="cover-title" data-anim style="--d:.2s"><span class="grad">我看</span></h1>
+          <div class="cover-sub" data-anim style="--d:.34s">
+            <span class="author">穆旦</span><span class="dot">·</span><span>Mù Dàn</span>
+            <span class="en">I LOOK</span>
+          </div>
+          <p class="cover-line" data-anim style="--d:.44s">“哦，让我的呼吸与自然合流！”</p>
+        </div>
+        <div class="cover-right">
+          <div data-anim style="--d:.52s">
+            <div class="glass cover-card tilt">
+              <div class="cover-badge">2027.01.04 · 周一</div>
+              <div class="cover-meta">
+                <div><b>主讲</b><span>乐乐（小老师）</span></div>
+                <div><b>时长</b><span>5–8 分钟（建议 7 分钟）</span></div>
+                <div><b>路线</b><span>引入 → 朗诵 → 作者 → 品读 → 情感 → 手法 → 背景 → 总结 → 呼吁</span></div>
+              </div>
+              <button class="btn-primary" data-goto="1">开始上课 <span>→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-foot" data-anim style="--d:.7s">
+        <div class="ticker"><div class="ticker-track">春 风 ／ 青 草 ／ 远 水 ／ 绿 潮 ／ 飞 鸟 ／ 晴 空 ／ 流 云 ／ 大 地 ／ 天 风 ／ 花 朵 ／ 生 命 ／ 自 然 ／ 春 风 ／ 青 草 ／ 远 水 ／ 绿 潮 ／ 飞 鸟 ／ 晴 空 ／ 流 云 ／ 大 地 ／ 天 风 ／ 花 朵 ／ 生 命 ／ 自 然 ／</div></div>
+        <div class="hint">按 <b>→</b> 翻页 · 点击右下角按钮 · 按 <b>F</b> 全屏</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1 场景引入 ===== -->
+  <section class="slide" data-slide="1" data-title="场景引入" data-note="40">
+    <div class="bg"><img src="assets/img/web/lookup.jpg" alt="躺在草地上看云"><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>01 · <b>场景引入</b></span>
+        <h2 class="title" data-anim style="--d:.08s">如果让你用 30 秒拍一张<span class="grad">「春天」</span> 📸</h2>
+      </div>
+      <div class="s1-grid">
+        <div class="s1-left">
+          <div class="glass ask-card" data-anim style="--d:.16s">
+            <div class="ask-q">你会拍什么？<br><span class="grad">樱花九宫格？奶茶配夕阳？还是教室窗外那棵树？</span></div>
+            <div class="opts">
+              <button class="opt" data-opt="0">🌸 樱花 + 九宫格</button>
+              <button class="opt" data-opt="1">🧋 奶茶 + 夕阳</button>
+              <button class="opt" data-opt="2">🌳 教室窗外那棵树</button>
+              <button class="opt" data-opt="3">🤳 先自拍一张再说</button>
+            </div>
+            <div class="bubble" id="s1Bubble">点一个选项，看看小老师怎么说 👀</div>
+          </div>
+        </div>
+        <div class="s1-right">
+          <div data-anim style="--d:.24s">
+            <div class="glass photo-card tilt">
+              <div class="ph"><img src="assets/img/web/wind.jpg" alt="春风青草"></div>
+              <div class="photo-cap"><span>春天的正确打开方式</span><span class="tag green">氛围感拉满</span></div>
+            </div>
+          </div>
+          <div class="glass versus" data-anim style="--d:.34s">
+            <div class="vs-row you"><span class="who">你</span><span class="what">拍照 → 九宫格 → 配文“家人们谁懂啊”</span></div>
+            <div class="vs-row him"><span class="who">穆旦</span><span class="what">20 岁 → 几行字 → 直接封神</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="s1-foot" data-anim style="--d:.48s">
+        <button class="listen" data-audio="assets/audio/narr_0_intro.mp3" data-label="场景引入 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        <div class="meme-row">
+          <span class="meme">主打一个氛围感</span>
+          <span class="meme">DNA 动了</span>
+          <span class="meme">显眼包预定</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2 作者背景 ===== -->
+  <section class="slide" data-slide="2" data-title="介绍作者背景" data-note="60">
+    <div class="bg"><img src="assets/img/web/lake.jpg" alt="蒙自南湖"><div class="veil veil-left"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>02 · <b>介绍作者</b></span>
+        <h2 class="title" data-anim style="--d:.08s">这位<span class="grad">「20 岁大佬」</span>是谁？</h2>
+      </div>
+      <div class="s2-grid">
+        <div class="s2-left" data-anim style="--d:.16s">
+          <div class="glass portrait tilt">
+            <div class="ph"><img src="assets/img/web/poet.jpg" alt="穆旦在湖畔读书（意象插画）"></div>
+            <div class="portrait-cap"><span>穆旦在蒙自南湖边（意象插画）</span><span>1938</span></div>
+          </div>
+        </div>
+        <div class="s2-right">
+          <div class="glass name-banner" data-anim style="--d:.2s">
+            <div class="big">穆旦</div>
+            <div class="sub"><b>原名 查良铮</b> ｜ 1918—1977<br>诗人 · 翻译家 · 九叶诗派代表 ｜ 天津出生，祖籍浙江海宁</div>
+          </div>
+          <div class="facts">
+            <div class="glass fact" data-anim style="--d:.28s">
+              <div class="ico">🎂</div>
+              <div><h4>写《我看》时才 20 岁</h4><p>1938 年 6 月，云南蒙自，<b>西南联大</b>外文系学生。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.34s">
+              <div class="ico">🎓</div>
+              <div><h4>清华 → 西南联大</h4><p>1935 年考入<b>清华大学外文系</b>，抗战爆发后随校南迁。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.4s">
+              <div class="ico">📖</div>
+              <div><h4>九叶诗派代表</h4><p>中国现代主义诗歌的重要诗人，专家推为<b>“现代诗歌第一人”</b>。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.46s">
+              <div class="ico">🌍</div>
+              <div><h4>翻译界天花板</h4><p>把<b>普希金、拜伦、雪莱、济慈</b>都带进了中文世界。</p></div>
+            </div>
+          </div>
+          <div class="glass cool-fact" data-anim style="--d:.54s">
+            <span class="tag amber">冷知识</span>
+            <span>他和写武侠的<b>金庸（查良镛）</b>同属海宁查家，是同族兄弟 —— 一个写诗，一个写江湖。</span>
+          </div>
+        </div>
+      </div>
+      <div class="s2-foot" data-anim style="--d:.62s">
+        <button class="listen" data-audio="assets/audio/narr_1_author.mp3" data-label="作者介绍 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        <button class="btn-note" data-note="15">✍️ 记笔记 15s</button>
+        <span class="small">记关键词：<b>20 岁 · 西南联大 · 九叶诗派 · 翻译家</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3 朗诵视频 ===== -->
+  <section class="slide" data-slide="3" data-title="播放朗诵视频" data-note="70">
+    <div class="bg"><img src="assets/img/web/clouds.jpg" alt="晚霞"><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>03 · <b>播放朗诵视频</b></span>
+        <h2 class="title" data-anim style="--d:.08s">先别管考点，先<span class="grad">听一遍</span> 🎧</h2>
+      </div>
+      <div class="s3-grid">
+        <div class="glass video-frame tilt" data-anim style="--d:.16s">
+          <video id="reciteVideo" controls playsinline preload="metadata" poster="assets/img/web/birds.jpg">
+            <source src="assets/video/recitation.mp4" type="video/mp4">
+          </video>
+          <div class="video-cap"><span>《我看》朗诵 · 穆旦</span><span>配音：茉莉（小米 MiMo TTS） / 画面：Agnes Video 2.5 Flash</span></div>
+        </div>
+        <div class="s3-side">
+          <div class="glass side-card" data-anim style="--d:.24s">
+            <h3>看片任务 🍿</h3>
+            <div class="task-list">
+              <div class="task"><span class="num">1</span><span>闭上眼睛听，边听边<b>找画面</b>：草、水、鸟、云，分别在哪儿？</span></div>
+              <div class="task"><span class="num">2</span><span>数一数：<b>“我看”</b>在全诗里出现了几次？</span></div>
+              <div class="task"><span class="num">3</span><span>抓一个让你<b>“DNA 动了”</b>的词，记住它。</span></div>
+            </div>
+            <button class="btn-ghost" id="vReveal">揭晓答案 👀</button>
+            <div class="reveal-box hide" id="vAnswer">“我看”共出现 <b>4 次</b>，全在前两节 —— 诗人先带着我们<b>看</b>，再带着我们<b>想</b>。你抓到的词是哪个？</div>
+          </div>
+          <div class="glass side-card" data-anim style="--d:.34s">
+            <div class="small">💡 看完视频，我们就把这 4 个镜头拆开讲 —— 你会发现，穆旦简直就是个<b style="color:#ffe08a">野生导演</b>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 诗歌原文 ===== -->
+  <section class="slide" data-slide="4" data-title="诗歌原文" data-note="30">
+    <div class="bg"><img src="assets/img/web/water.jpg" alt="绿潮"><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>04 · <b>诗歌原文</b></span>
+        <h2 class="title" data-anim style="--d:.08s">《我看》 · <span class="grad">五节 · 二十二行</span></h2>
+      </div>
+      <div class="quote-listen" data-anim style="--d:.14s">
+        <div class="row">
+          <button class="listen" data-audio="assets/audio/poem_recite.mp3" data-label="全诗朗诵 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听整首朗诵</button>
+          <span class="tag">1938 年 6 月 · 云南蒙自</span>
+        </div>
+        <span class="small">高亮词 = 等会儿要考的意象和关键词</span>
+      </div>
+      <div class="stanzas">
+        <div class="glass stanza" data-anim style="--d:.2s">
+          <div class="no">01</div>
+          <div class="lines">我看一阵向晚的<span class="hl y">春风</span><br>悄悄<span class="hl">揉过</span>丰润的青草，<br>我看它们<span class="hl">低首又低首</span>，<br>也许远水荡起了一片<span class="hl c">绿潮</span>；</div>
+          <div class="note">镜头① 春风 · 青草 · 绿潮</div>
+        </div>
+        <div class="glass stanza" data-anim style="--d:.27s">
+          <div class="no">02</div>
+          <div class="lines">我看飞鸟平展着翅翼<br>静静<span class="hl">吸入</span>深远的晴空里，<br>我看流云慢慢地<span class="hl">红晕</span><br>无意<span class="hl">沉醉</span>了凝望它的大地。</div>
+          <div class="note">镜头② 飞鸟 · 晴空 · 流云 · 大地</div>
+        </div>
+        <div class="glass stanza" data-anim style="--d:.34s">
+          <div class="no">03</div>
+          <div class="lines">哦，逝去的多少<span class="hl y">欢乐和忧戚</span>，<br>我枉然在你的心胸里描画！<br>哦！多少年来你<span class="hl">丰润的生命</span><br>永在寂静的谐奏里<span class="hl c">勃发</span>。</div>
+          <div class="note">由景入情：“你” = 大自然</div>
+        </div>
+        <div class="glass stanza" data-anim style="--d:.41s">
+          <div class="no">04</div>
+          <div class="lines">也许远古的哲人怀着<span class="hl">热望</span>，<br>曾向你舒出咏赞的叹息，<br>如今却只见他<span class="hl c">生命的静流</span><br>随着季节的起伏而飘逸。</div>
+          <div class="note">由情入理：哲人 · 生命的静流</div>
+        </div>
+        <div class="glass stanza" data-anim style="--d:.48s">
+          <div class="no">05</div>
+          <div class="lines"><span class="hl y">去吧，去吧</span>，哦生命的飞奔，<br>叫天风挽你坦荡地漫游，<br>像<span class="hl">鸟的歌唱，云的流盼，树的摇曳</span>；<br>哦，<span class="hl c">让我的呼吸与自然合流</span>！<br>让欢笑和哀愁洒向我心里，<br>像季节<span class="hl">燃起花朵</span>又把它吹熄。</div>
+          <div class="note">生命宣言：物我合流</div>
+        </div>
+      </div>
+      <div class="glass poem-tip" data-anim style="--d:.56s">
+        <span class="lamp">💡</span>
+        <span>朗读提示：语速放缓，<b>“我看”</b>读出“我看见”的惊喜；<b>“去吧，去吧”</b>读出放手与向往；<b>“哦”</b>要读出感叹，不要读成“哦哦哦”。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5 解读 1-2 节 ===== -->
+  <section class="slide" data-slide="5" data-title="解读 1–2 节：穆旦的运镜" data-note="60">
+    <div class="bg"><img src="assets/img/web/cover.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>05 · <b>解读诗歌内容（1–2 节）</b></span>
+        <h2 class="title" data-anim style="--d:.08s">前两节：一个 20 岁的<span class="grad">「野生摄影师」</span> 🎬</h2>
+      </div>
+      <div class="shots">
+        <div class="glass shot" data-anim style="--d:.16s">
+          <div class="ph"><img src="assets/img/web/wind.jpg" alt="春风揉草"><span class="cam">特写 · 慢镜头</span></div>
+          <h4><span class="q">“悄悄揉过丰润的青草”</span></h4>
+          <p><b>“揉”</b>把春风写成温柔的手；<b>“低首又低首”</b>写出青草在风里一浪一浪地摇晃 —— <b>拟人</b>。</p>
+        </div>
+        <div class="glass shot" data-anim style="--d:.23s">
+          <div class="ph"><img src="assets/img/web/water.jpg" alt="远水绿潮"><span class="cam">大远景 · 航拍</span></div>
+          <h4><span class="q">“远水荡起了一片绿潮”</span></h4>
+          <p>把起伏的草地比作涌动的<b>“绿潮”</b> —— <b>比喻</b>，写出草原的辽阔、涌动和生命力。</p>
+        </div>
+        <div class="glass shot" data-anim style="--d:.3s">
+          <div class="ph"><img src="assets/img/web/birds.jpg" alt="飞鸟入空"><span class="cam">仰拍 · 跟镜头</span></div>
+          <h4><span class="q">“静静吸入深远的晴空里”</span></h4>
+          <p>一个<b>“吸”</b>字最绝：天空像有吸引力，把飞鸟轻轻吸进去，写出晴空的<b>深邃</b>与飞鸟的<b>自由</b>。</p>
+        </div>
+        <div class="glass shot" data-anim style="--d:.37s">
+          <div class="ph"><img src="assets/img/web/clouds.jpg" alt="流云红晕"><span class="cam">延时摄影</span></div>
+          <h4><span class="q">“流云慢慢地红晕”</span></h4>
+          <p>云像害羞的人慢慢红了脸，大地也看得<b>“沉醉”</b> —— <b>拟人</b>，把晚霞写活了，画面温柔又浪漫。</p>
+        </div>
+      </div>
+      <div class="glass shots-foot" data-anim style="--d:.46s">
+        <div class="flow"><span>草地</span><i>→</i><span>远水</span><i>→</i><span>晴空</span><i>→</i><span>流云 · 大地</span><i>｜</i><b>视角由低到高，自由切换</b></div>
+        <div class="row">
+          <span class="tag green">画面：生机勃勃</span>
+          <span class="tag amber">情感：欢喜 · 沉醉</span>
+        </div>
+      </div>
+      <div class="s7-foot mt14" data-anim style="--d:.54s">
+        <button class="listen" data-audio="assets/audio/narr_2_scene.mp3" data-label="1–2 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        <span class="small">小结：一切景语皆情语 —— 他拍的哪里是春天，是<b>活着的生命</b>。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6 解读 3-4 节 ===== -->
+  <section class="slide" data-slide="6" data-title="解读 3–4 节：诗人上高度了" data-note="50">
+    <div class="bg"><img src="assets/img/web/emo.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>06 · <b>解读诗歌内容（3–4 节）</b></span>
+        <h2 class="title" data-anim style="--d:.08s">画风突变：诗人开始<span class="grad">「上高度」</span>了 🤯</h2>
+      </div>
+      <div class="s6-grid">
+        <div class="glass stanza-card" data-anim style="--d:.16s">
+          <div class="st-top"><span class="st-no">第 3 节</span><span class="tag amber">由景入情</span></div>
+          <div class="quote">哦，<span class="hl y">逝去的多少欢乐和忧戚</span>，<br>我枉然在<span class="hl">你的心胸</span>里描画！<br>哦！多少年来你<span class="hl c">丰润的生命</span><br>永在寂静的谐奏里<span class="hl c">勃发</span>。</div>
+          <div class="annots">
+            <div><span class="k">你</span><span>指<b>大自然</b>：它包容一切，欢乐和忧愁都能装下。</span></div>
+            <div><span class="k">对比</span><span>“欢乐”与“忧戚”相反相成，是人生真实的况味。</span></div>
+            <div><span class="k">枉然</span><span>不是摆烂，是“留不住”的叹息：美好的情感总会逝去。</span></div>
+            <div><span class="k v">勃发</span><span>生命在寂静中照样蓬勃生长 —— 自然给人安慰与力量。</span></div>
+          </div>
+        </div>
+        <div class="glass stanza-card" data-anim style="--d:.25s">
+          <div class="st-top"><span class="st-no">第 4 节</span><span class="tag violet">由情入理</span></div>
+          <div class="quote">也许<span class="hl y">远古的哲人</span>怀着热望，<br>曾向你舒出咏赞的叹息，<br>如今却只见他<span class="hl c">生命的静流</span><br>随着季节的起伏而<span class="hl">飘逸</span>。</div>
+          <div class="annots">
+            <div><span class="k">哲人</span><span>古人与今人隔着千年，却同样对着自然发出赞叹 —— <b>古今共鸣</b>。</span></div>
+            <div><span class="k v">静流</span><span><b>比喻</b>：生命像一条安静的河，表面平静，底下一直在流。</span></div>
+            <div><span class="k">季节</span><span>个人生命会起伏、会消逝，但自然与生命的长河<b>永恒</b>。</span></div>
+            <div><span class="k">热望</span><span>“热烈”与“安静”对举：哲人也会老去，但热爱不会。</span></div>
+          </div>
+        </div>
+        <div class="s6-side">
+          <div class="glass meme-card" data-anim style="--d:.34s">
+            <div class="ph"><img src="assets/img/web/emo.jpg" alt="情绪过山车"><div class="cap">前一秒：哇，好美！<br>后一秒：我是谁？我在哪？宇宙的尽头是什么？</div></div>
+          </div>
+          <div class="key-pill" data-anim style="--d:.42s">由景入情 → 由情入理</div>
+          <button class="listen" data-audio="assets/audio/narr_3_think.mp3" data-label="3–4 节品读 · 茉莉老师" data-anim style="--d:.5s"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7 解读第 5 节 ===== -->
+  <section class="slide" data-slide="7" data-title="解读 5 节：生命宣言" data-note="50">
+    <div class="bg"><img src="assets/img/web/flowers.jpg" alt="花朵燃起"><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>07 · <b>解读诗歌内容（5 节）</b></span>
+        <h2 class="title" data-anim style="--d:.08s">全诗高潮：<span class="grad">去吧，去吧！</span> 🔥</h2>
+      </div>
+      <div class="s7-wrap">
+        <div class="glass big-quote" data-anim style="--d:.16s">
+          <div class="qmark">“</div>
+          <div class="lines">
+            <span class="row1">去吧，去吧，哦生命的飞奔！</span>
+            叫天风挽你坦荡地漫游，<br>
+            <span class="hl">像鸟的歌唱，云的流盼，树的摇曳</span>；<br>
+            哦，<span class="hl c">让我的呼吸与自然合流</span>！<br>
+            让欢笑和哀愁洒向我心里，<br>
+            像季节<span class="hl y">燃起花朵</span>又把它吹熄。
+          </div>
+        </div>
+        <div class="s7-cards">
+          <div class="glass s7-card" data-anim style="--d:.26s">
+            <span class="tag amber">排比 + 比喻</span>
+            <h4>一句三连，像开了三倍速</h4>
+            <p>“鸟的歌唱，云的流盼，树的摇曳” —— 三个轻盈的画面排在一起，节奏一下子飞起来，写出生命<b>自由、欢快、舒展</b>的样子。</p>
+          </div>
+          <div class="glass s7-card" data-anim style="--d:.34s">
+            <span class="tag pink">呼告</span>
+            <h4>“去吧，去吧”“哦！”</h4>
+            <p>不是自言自语，是<b>冲着生命喊</b>。两个“去吧”像在放行、在鼓励：别犹豫，去跑，去飞，去坦荡地漫游。</p>
+          </div>
+          <div class="glass s7-card" data-anim style="--d:.42s">
+            <span class="tag green">对比 · 象征</span>
+            <h4>燃起花朵 ↔ 把它吹熄</h4>
+            <p>热烈地开，也坦然地落 —— 不是“躺平”，是<b>热烈之后的从容</b>。生命有绽放也有消逝，正因如此才值得用力活。</p>
+          </div>
+        </div>
+        <div class="s7-foot" data-anim style="--d:.5s">
+          <button class="listen" data-audio="assets/audio/narr_4_final.mp3" data-label="第 5 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+          <div class="row"><span class="tag amber">核心句必背</span><span class="small">“哦，让我的呼吸与自然合流！” —— 全诗的情感制高点。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8 把握情感 ===== -->
+  <section class="slide" data-slide="8" data-title="把握诗歌情感" data-note="40">
+    <div class="bg"><img src="assets/img/web/lookup.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>08 · <b>把握诗歌情感</b></span>
+        <h2 class="title" data-anim style="--d:.08s">这首诗的情感，是一辆<span class="grad">过山车</span> 🎢</h2>
+      </div>
+      <div class="s8-grid">
+        <div class="glass chart-card" data-anim style="--d:.16s">
+          <svg viewBox="0 0 960 350" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffe259"/><stop offset="35%" stop-color="#ff7a3c"/><stop offset="65%" stop-color="#ff4fa3"/><stop offset="100%" stop-color="#8f6bff"/>
+              </linearGradient>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff4fa3" stop-opacity=".38"/><stop offset="100%" stop-color="#ff4fa3" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g stroke="rgba(255,255,255,.12)" stroke-width="1">
+              <line x1="50" y1="70" x2="920" y2="70"/><line x1="50" y1="150" x2="920" y2="150"/><line x1="50" y1="230" x2="920" y2="230"/><line x1="50" y1="310" x2="920" y2="310"/>
+            </g>
+            <path class="area" fill="url(#areaGrad)" d="M90,105 C180,60 250,235 330,215 C430,190 520,160 600,165 C690,170 790,50 870,70 L870,310 L90,310 Z"/>
+            <path class="curve" stroke="url(#lineGrad)" filter="url(#glow)" d="M90,105 C180,60 250,235 330,215 C430,190 520,160 600,165 C690,170 790,50 870,70"/>
+            <g class="node on" data-node="0"><circle cx="90" cy="105" r="22" fill="rgba(255,226,89,.22)"/><circle class="core" cx="90" cy="105" r="11" fill="#ffe259" stroke="#fff" stroke-width="3"/><text x="90" y="50" text-anchor="middle" class="t1">欢喜 · 沉醉</text><text x="90" y="73" text-anchor="middle" class="t2">1–2 节</text></g>
+            <g class="node" data-node="1"><circle cx="330" cy="215" r="22" fill="rgba(255,92,154,.22)"/><circle class="core" cx="330" cy="215" r="11" fill="#ff5c9a" stroke="#fff" stroke-width="3"/><text x="330" y="258" text-anchor="middle" class="t1">怅惘 · 追问</text><text x="330" y="280" text-anchor="middle" class="t2">3 节</text></g>
+            <g class="node" data-node="2"><circle cx="600" cy="165" r="22" fill="rgba(143,107,255,.22)"/><circle class="core" cx="600" cy="165" r="11" fill="#8f6bff" stroke="#fff" stroke-width="3"/><text x="600" y="208" text-anchor="middle" class="t1">沉静 · 哲思</text><text x="600" y="230" text-anchor="middle" class="t2">4 节</text></g>
+            <g class="node" data-node="3"><circle cx="870" cy="70" r="22" fill="rgba(0,229,138,.22)"/><circle class="core" cx="870" cy="70" r="11" fill="#00e58a" stroke="#fff" stroke-width="3"/><text x="870" y="18" text-anchor="middle" class="t1">豁达 · 激昂</text><text x="870" y="40" text-anchor="middle" class="t2">5 节</text></g>
+          </svg>
+          <div class="axis-note"><span>← 诗歌推进：第 1 节 → 第 5 节</span><span>点击圆点看每一层情感</span></div>
+        </div>
+        <div class="s8-side">
+          <div class="glass emo-detail" data-anim style="--d:.24s">
+            <div class="dt-kicker" id="emoKicker">1–2 节 · 开篇</div>
+            <h3 id="emoTitle">欢喜 · 沉醉</h3>
+            <p id="emoDesc">春风、青草、飞鸟、流云，全是生机。诗人像举着相机，沉醉在春天的黄昏里，看什么都觉得“活着真好”。</p>
+            <div class="emo-chips">
+              <span>热爱自然</span><span>礼赞生命</span><span>欢乐与忧戚交织</span><span>向往自由</span><span>物我合流</span>
+            </div>
+          </div>
+          <div class="s8-actions" data-anim style="--d:.34s">
+            <button class="listen" data-audio="assets/audio/narr_5_emotion.mp3" data-label="情感梳理 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+            <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9 意象与手法 ===== -->
+  <section class="slide" data-slide="9" data-title="意象与手法" data-note="50">
+    <div class="bg"><img src="assets/img/web/birds.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>09 · <b>意象与手法</b></span>
+        <h2 class="title" data-anim style="--d:.08s">考点来了：<span class="grad">意象 &amp; 手法</span> ✍️</h2>
+      </div>
+      <div class="s9-grid">
+        <div class="glass img-pool" data-anim style="--d:.16s">
+          <h3>🌿 意象群</h3>
+          <div class="pool">
+            <span class="big">春风</span><span>青草</span><span class="big pink">绿潮</span><span>远水</span><span>飞鸟</span><span class="big violet">晴空</span><span>流云</span><span>大地</span><span class="pink">天风</span><span>花朵</span><span>生命的静流</span>
+          </div>
+          <div class="pool-note"><b>共同特点：</b>自由 · 流动 · 充满生命力。诗人把它们从低到高排开，构成一幅<b>生机勃勃的春日长卷</b>。</div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-height:0;">
+          <div class="tech-grid">
+            <div class="glass tech" data-anim style="--d:.22s"><h4><i>拟人</i>把景物写活</h4><p><em>揉过 / 低首又低首 / 红晕 / 沉醉</em> —— 风有手，草会点头，云会脸红，大地会看呆。</p></div>
+            <div class="glass tech" data-anim style="--d:.28s"><h4><i>比喻</i>化无形为有形</h4><p><em>绿潮 / 生命的静流</em> —— 草地像涌动的潮水，生命像静水深流。</p></div>
+            <div class="glass tech" data-anim style="--d:.34s"><h4><i>动静</i>动静结合</h4><p><em>飞鸟动 · 晴空静</em> —— 一动一静，衬出天空的深邃与飞鸟的自由。</p></div>
+            <div class="glass tech" data-anim style="--d:.4s"><h4><i>排比</i>节奏拉满</h4><p><em>鸟的歌唱，云的流盼，树的摇曳</em> —— 句式整齐，语气舒展，情感层层上扬。</p></div>
+            <div class="glass tech" data-anim style="--d:.46s"><h4><i>呼告</i>直接抒情</h4><p><em>哦！/ 去吧，去吧</em> —— 直接向自然、向生命呼喊，感情炽热又坦荡。</p></div>
+            <div class="glass tech" data-anim style="--d:.52s"><h4><i>对比</i>+ 象征</h4><p><em>欢乐↔忧戚 / 燃起↔吹熄</em> —— 生命有热烈也有坦然；自然象征永恒的生命力。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass s9-foot" data-anim style="--d:.58s">
+        <div class="formula"><span>答题公式</span><i>：</i><span>手法</span><i>+</i><span>内容</span><i>+</i><span>情感</span><span>＝ 用了什么 + 写出了什么 + 表达了什么</span></div>
+        <div class="row">
+          <button class="listen" data-audio="assets/audio/narr_6_skill.mp3" data-label="意象手法盘点 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+          <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 10 背景 ===== -->
+  <section class="slide" data-slide="10" data-title="回看经历与人生背景" data-note="60">
+    <div class="bg"><img src="assets/img/web/walk.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>10 · <b>回看写作时的经历和人生背景</b></span>
+        <h2 class="title" data-anim style="--d:.08s">写下这么亮的诗之前，他刚走完一段<span class="grad">很黑的路</span></h2>
+      </div>
+      <div class="timeline" data-anim style="--d:.14s">
+        <div class="tl"><span class="dot"></span><span class="yr">1937</span><p>抗战全面爆发，清华、北大、南开南迁长沙。</p></div>
+        <div class="tl"><span class="dot"></span><span class="yr">1938.2–4</span><p>湘黔滇步行团：3500 华里，68 天，20 岁的穆旦在队伍里。</p></div>
+        <div class="tl"><span class="dot"></span><span class="yr">1938.6</span><p>云南蒙自，南湖边，写下《我看》。</p></div>
+        <div class="tl"><span class="dot"></span><span class="yr">1942</span><p>参加中国远征军赴缅甸，野人山九死一生。</p></div>
+        <div class="tl"><span class="dot"></span><span class="yr">1949 → 1953</span><p>赴芝加哥大学留学，回国后在南开大学任教。</p></div>
+      </div>
+      <div class="s10-grid">
+        <div class="glass polaroid" data-anim style="--d:.24s">
+          <div class="ph"><img src="assets/img/web/walk.jpg" alt="湘黔滇步行团"></div>
+          <div class="cap"><b>1938 步行团</b>：从长沙走到昆明，3500 华里，68 天。</div>
+        </div>
+        <div class="glass polaroid" data-anim style="--d:.3s">
+          <div class="ph"><img src="assets/img/web/lake.jpg" alt="蒙自南湖"></div>
+          <div class="cap"><b>蒙自南湖</b>：他在湖边读书、散步、写诗。《我看》的春天就在这儿。</div>
+        </div>
+        <div class="glass polaroid" data-anim style="--d:.36s">
+          <div class="ph"><img src="assets/img/web/jungle.jpg" alt="远征军"></div>
+          <div class="cap"><b>1942 远征军</b>：赴缅作战，穿越野人山，九死一生。</div>
+        </div>
+        <div class="glass why-card" data-anim style="--d:.42s">
+          <h3>为什么诗里会有「忧戚」和「哀愁」？</h3>
+          <button class="btn-ghost" id="whyReveal">点我揭晓 👀</button>
+          <div class="ans hide" id="whyAns">不是矫情，是<b>家国牵挂</b>：1938 年山河破碎，一个 20 岁的青年把忧戚写进了春天。<br><br>他走过的路那么苦，写下的诗却那么亮。</div>
+          <div class="small" style="margin-top:auto">💬 记笔记：<b>“忧戚” = 对民族命运的忧虑</b>。</div>
+        </div>
+      </div>
+      <div class="s7-foot mt14" data-anim style="--d:.5s">
+        <button class="listen" data-audio="assets/audio/narr_7_bg.mp3" data-label="写作背景 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
+        <span class="small">反差：<b>路那么苦 · 诗那么亮</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 11 课堂总结 ===== -->
+  <section class="slide" data-slide="11" data-title="课堂总结" data-note="30">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>11 · <b>课堂总结</b></span>
+        <h2 class="title" data-anim style="--d:.08s">一张图，带走<span class="grad">《我看》</span></h2>
+      </div>
+      <div class="s11-mind">
+        <div class="branch">
+          <div class="glass branch-card" data-anim style="--d:.18s"><span class="bt">1–2 节 · 看景</span><h4>🌿 绘春</h4><p>春风青草 · 远水绿潮 · 飞鸟流云</p><div class="mini">生机勃勃，欢喜沉醉</div></div>
+          <div class="glass branch-card" data-anim style="--d:.26s"><span class="bt">3 节 · 悟情</span><h4>💗 抒情</h4><p>欢乐与忧戚 · 自然的包容</p><div class="mini">由景入情，直抒胸臆</div></div>
+        </div>
+        <div class="core" data-anim style="--d:.14s">
+          <div class="en">I LOOK</div>
+          <div class="ct">我看</div>
+          <div class="cs">穆旦 · 1938 · 20 岁</div>
+        </div>
+        <div class="branch">
+          <div class="glass branch-card" data-anim style="--d:.34s"><span class="bt">4 节 · 思理</span><h4>🕰️ 哲思</h4><p>远古哲人 · 生命的静流 · 季节起伏</p><div class="mini">由情入理，古今共鸣</div></div>
+          <div class="glass branch-card" data-anim style="--d:.42s"><span class="bt">5 节 · 言志</span><h4>🔥 宣言</h4><p>生命飞奔 · 呼吸与自然合流</p><div class="mini">物我合一，礼赞生命</div></div>
+        </div>
+      </div>
+      <div class="s11-bottom">
+        <div class="flow-big" data-anim style="--d:.5s"><span>景</span><i>→</i><span>情</span><i>→</i><span>理</span><i>→</i><span>志</span></div>
+        <div class="glass theme-line" data-anim style="--d:.58s">诗人从眼前春景出发，感受自然的<b>生机与包容</b>，思考生命的<b>永恒</b>，最终喊出<b>与自然合流、礼赞生命</b>的愿望。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12 感召呼吁 ===== -->
+  <section class="slide" data-slide="12" data-title="发出感召，提出呼吁" data-note="40">
+    <div class="bg"><img src="assets/img/web/run.jpg" alt=""><div class="veil veil-left"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>12 · <b>发出感召 · 提出呼吁</b></span>
+        <h2 class="title" data-anim style="--d:.08s">去吧，去吧 —— <span class="grad">去生活，去发光</span> ✨</h2>
+      </div>
+      <div class="s12-wrap">
+        <div class="missions">
+          <div class="glass mission" data-anim style="--d:.18s">
+            <div class="mno">01</div>
+            <h4>抬头 30 秒</h4>
+            <p>今天放学，把手机揣兜里，抬头看 <b>30 秒</b>天空。看看云是什么形状，像不像穆旦写的“红晕”。</p>
+            <div class="memo">任务难度：⭐（但你会记很久）</div>
+          </div>
+          <div class="glass mission" data-anim style="--d:.26s">
+            <div class="mno">02</div>
+            <h4>写三行诗</h4>
+            <p>以<b>“我看”</b>开头，写三行属于你的诗。不用押韵，不用高大上，写出你真正看见的东西就行。</p>
+            <div class="memo">交作业方式：读给同桌听</div>
+          </div>
+          <div class="glass mission" data-anim style="--d:.34s">
+            <div class="mno">03</div>
+            <h4>把 emo 交给风</h4>
+            <p>如果最近有点 emo，就去操场上走两圈，让风替你保管一会儿烦恼 —— 像诗里说的，<b>欢笑和哀愁，都洒向心里</b>。</p>
+            <div class="memo">温馨提示：别把 emo 憋成结节</div>
+          </div>
+        </div>
+        <div class="s12-quote" data-anim style="--d:.42s">
+          <div class="q">让我的呼吸与自然合流</div>
+          <div class="sub">—— 穆旦《我看》· 1938，他 20 岁，你也是。</div>
+        </div>
+        <div class="s12-foot" data-anim style="--d:.5s">
+          <button class="listen" data-audio="assets/audio/narr_8_summary.mp3" data-label="总结与呼吁 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听总结</button>
+          <div class="s12-meme">别做只会刷题的<b>「脆皮」</b>，去做一个会看云的<b>「显眼包」</b> —— 格局打开。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13 结尾 ===== -->
+  <section class="slide" data-slide="13" data-title="结束页" data-note="10">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="veil veil-strong"></div></div>
+    <div class="inner end">
+      <div class="big" data-anim style="--d:.1s">我看，你呢？</div>
+      <div class="thanks" data-anim style="--d:.24s">谢谢观看 · 下课！</div>
+      <div class="credits" data-anim style="--d:.34s">
+        <div class="glass credit"><b>诗歌</b>穆旦《我看》（1938 年 6 月）<br>统编版九年级上册 · 第一单元</div>
+        <div class="glass credit"><b>配音</b>茉莉音色 · 小米 MiMo TTS<br>讲解 + 全诗朗诵</div>
+        <div class="glass credit"><b>画面</b>Agnes 文生图<br>Agnes Video 2.5 Flash</div>
+        <div class="glass credit"><b>课件 &amp; 主讲</b>HTML 液态玻璃放映厅<br>小老师：乐乐 · 2027.01.04</div>
+      </div>
+      <div class="end-actions" data-anim style="--d:.46s">
+        <button class="btn-primary" data-goto="0">↺ 回到开头</button>
+        <button class="btn-ghost" data-goto="8">再听一遍情感曲线</button>
+        <span class="tag amber">Q &amp; A：有问题现在问，别憋着</span>
+      </div>
+      <div class="end-foot" data-anim style="--d:.6s">“我看一阵向晚的春风，悄悄揉过丰润的青草。” —— 愿你也有一双看见春天的眼睛</div>
+    </div>
+  </section>
+
+  <!-- 粒子层 & 颗粒 -->
+  <canvas id="fx" width="1600" height="900"></canvas>
+  <div class="grain"></div>
+
+  <!-- 进度条 & HUD -->
+  <div id="progress"><i id="progressBar"></i></div>
+  <div id="nowPlaying"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="npLabel">正在播放</span><button id="npStop">×</button></div>
+  <div id="hud">
+    <div class="hud-brand"><span class="dot"></span>《我看》· 小老师课堂</div>
+    <div class="dots" id="dots"></div>
+    <div class="hud-right">
+      <button class="hud-btn" id="btnNotes">讲稿 <kbd>N</kbd></button>
+      <button class="hud-btn" id="btnFull">全屏 <kbd>F</kbd></button>
+      <button class="hud-btn icon" id="btnPrev" title="上一页">‹</button>
+      <button class="hud-btn icon" id="btnNext" title="下一页">›</button>
+    </div>
+  </div>
+
+  <!-- 讲稿抽屉 -->
+  <aside id="notes">
+    <div class="notes-head">
+      <div><div class="n-kicker">小老师讲稿</div><h3 id="notesTitle">封面</h3></div>
+      <button id="notesClose">×</button>
+    </div>
+    <div class="notes-meta" id="notesMeta"></div>
+    <div class="notes-body" id="notesBody"></div>
+    <div class="notes-foot">总时长参考：约 7 分钟（含朗诵视频约 50 秒 + 记笔记 3 次 × 20 秒）<br>键盘：← → 翻页 · N 讲稿 · F 全屏 · Esc 关闭</div>
+  </aside>
+
+  <!-- 记笔记计时器 -->
+  <div id="timerOverlay" class="overlay">
+    <div class="timer-card glass" id="timerCard">
+      <div class="t-kicker">记 笔 记 时 间</div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 200 200">
+          <defs><linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe259"/><stop offset="50%" stop-color="#ff7a3c"/><stop offset="100%" stop-color="#ff4fa3"/></linearGradient></defs>
+          <circle class="ring-bg" cx="100" cy="100" r="86"/>
+          <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"/>
+        </svg>
+        <div class="t-num" id="timerNum">20</div>
+      </div>
+      <div class="t-tip" id="timerTip">停一停，把重点写下来 ✍️</div>
+      <button class="btn-primary" id="timerClose">继续上课 →</button>
+    </div>
+  </div>
+
+  <!-- 竖屏提示 -->
+  <div id="rotateHint">
+    <div class="rh-card glass">
+      <div class="rh-emoji">📱↻</div>
+      <h3>建议横屏观看</h3>
+      <p>这是一间 16:9 的幻灯片放映厅，把手机横过来，画面会更大更清楚。</p>
+      <button class="btn-ghost" id="rhClose">仍然继续</button>
+    </div>
+  </div>
+
+</div>
+</div>
+<style>
+/* ===== runtime additions ===== */
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--rot,0deg));transition:transform .22s ease-out;will-change:transform;}
+.photo-card.tilt{--rot:2deg;}
+.portrait.tilt{--rot:-2deg;}
+.cover-card.tilt{--rot:.6deg;}
+.video-frame.tilt{--rot:0deg;}
+.video-frame video{flex:1;height:auto;min-height:0;}
+.core{width:270px;height:270px;}
+.s2-left,.portrait{min-height:0;}
+.s12-quote .q{filter:drop-shadow(0 4px 18px rgba(20,5,40,.85));text-shadow:0 0 24px rgba(0,0,0,.6);}
+.core .ct{font-size:78px;}
+.pool span{cursor:default;}
+.slide.is-active .big-quote .row1{animation:hue 6s linear infinite;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
+</style>
+<script>
+(function(){
+  'use strict';
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  let audioBtn = null;
+  const audio = new Audio();
+  audio.preload = 'none';
+
+  /* ===== fit stage ===== */
+  function fitStage(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitStage, 120); });
+  fitStage();
+
+  /* ===== dots ===== */
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach(function(sl, i){
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', '第 ' + (i+1) + ' 页');
+    b.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dotBtns = Array.from(dotsWrap.children);
+
+  /* ===== notes data ===== */
+  const notesData = [
+    {t:'封面', tag:'开场 · 20 秒', body:'同学们好，我是今天的小老师乐乐。今天这节解诗课，我们只读一首诗——穆旦的《我看》。\n\n先记住一个数字：20。写这首诗的时候，穆旦只有 20 岁，和你们差不多大。\n\n所以别把它想得太高冷——这就是一个 20 岁少年的“春日朋友圈”。'},
+    {t:'场景引入', tag:'互动 · 40 秒', body:'先来一个 30 秒小挑战：如果让你用手机拍一张春天，你会拍什么？（点选项互动）\n\n樱花、奶茶、自拍——都很真实。但 80 多年前，有个 20 岁的男生，没有手机也没有相机，只用几行字，就拍下了一整个春天。\n\n你拍的是照片，他拍的是电影。这就是今天要读的《我看》。'},
+    {t:'介绍作者背景', tag:'讲解 · 60 秒', body:'认识一下这位大佬：穆旦，原名查良铮，1918 年生于天津，祖籍浙江海宁——对，和写武侠的金庸（查良镛）同属海宁查家。\n\n1935 年考进清华大学外文系，抗战爆发后随校南迁，成为西南联大学生。他是九叶诗派的代表，也是翻译界的天花板，普希金、拜伦、雪莱、济慈都经他的手进入中文世界。\n\n写《我看》这年，他 20 岁。\n\n重点记四个词：20 岁 / 西南联大 / 九叶诗派 / 翻译家。（停 15 秒记笔记）'},
+    {t:'播放朗诵视频', tag:'观看 · 70 秒', body:'先别急着划重点，我们把诗听一遍。播放朗诵视频（约 50 秒）。\n\n看片任务：\n① 闭上眼睛听，找画面：草、水、鸟、云分别在哪儿？\n② 数一数“我看”出现了几次？\n③ 抓一个让你“DNA 动了”的词。\n\n揭晓：“我看”出现了 4 次，全在前两节——诗人先带我们看，再带我们想。'},
+    {t:'诗歌原文', tag:'朗读 · 30 秒', body:'我们看原文，一共五节二十二行。注意高亮词，这些是等会儿的考点。\n\n读的时候，语速慢一点：“我看”要读出惊喜，“去吧，去吧”要读出放手， “哦”是感叹，别读成“哦哦哦”。\n\n结构：前三节由景入情，第四节由情入理，第五节直接喊出生命宣言。'},
+    {t:'解读 1–2 节', tag:'品读 · 60 秒', body:'前两节，穆旦就是个“野生摄影师”。\n\n镜头一：特写——“春风悄悄揉过青草”，“揉”把风写成温柔的手；“低首又低首”，青草像人一样点头。\n镜头二：大远景——“远水荡起一片绿潮”，把起伏的草地比作潮水，是比喻。\n镜头三：仰拍——飞鸟“静静吸入”晴空，“吸”字最绝，天空像有吸力。\n镜头四：延时——流云“红晕”，大地“沉醉”，拟人。\n\n四个镜头从低到高，画面生机勃勃，情感是欢喜、沉醉。'},
+    {t:'解读 3–4 节', tag:'品读 · 50 秒', body:'第三节，画风突变，诗人开始“上高度”了。“哦，逝去的多少欢乐和忧戚”——这里的“你”是大自然，它包容一切。“枉然”不是摆烂，是留不住美好时光的叹息。\n\n第四节想到远古的哲人：古人和今人隔着千年，却都对着自然赞叹。“生命的静流”是比喻，生命像一条安静的河，表面平静，底下一直在流。\n\n一句话：由景入情，由情入理。'},
+    {t:'解读第 5 节', tag:'品读 · 50 秒', body:'第五节是全诗高潮。“去吧，去吧，哦生命的飞奔！”这是呼告，直接冲着生命喊。\n\n“鸟的歌唱，云的流盼，树的摇曳”是排比加比喻，像开了三倍速的春天。\n\n最后“像季节燃起花朵又把它吹熄”：热烈地开，也坦然地落。这不是躺平，是热烈之后的从容。\n\n核心句背下来：“让我的呼吸与自然合流。”'},
+    {t:'把握诗歌情感', tag:'梳理 · 40 秒', body:'把情感画成一条线，就是一辆过山车：\n\n前两节 欢喜、沉醉 → 第三节 怅惘、追问 → 第四节 沉静、哲思 → 第五节 豁达、激昂。\n\n总结：热爱自然、礼赞生命；欢乐与忧戚交织。（停 20 秒记笔记）'},
+    {t:'意象与手法', tag:'考点 · 50 秒', body:'意象盘点：春风、青草、绿潮、远水、飞鸟、晴空、流云、大地、天风、花朵。共同特点：自由、流动、有生命力。\n\n手法：拟人、比喻、动静结合、排比、呼告、对比象征。\n\n答题公式：手法 + 内容 + 情感——用了什么，写出了什么，表达了什么。（停 20 秒记笔记）'},
+    {t:'回看经历与人生背景', tag:'背景 · 60 秒', body:'反差来了：写下这么亮的诗之前，他刚走完一段很黑的路。\n\n1937 年抗战全面爆发，三校南迁；1938 年 2 月到 4 月，200 多名师生组成湘黔滇步行团，从长沙走到昆明，3500 华里，走了 68 天，20 岁的穆旦就在队伍里。到蒙自后，他在南湖边读书写诗，6 月写成《我看》。1942 年又参加远征军赴缅，九死一生。\n\n所以“忧戚”“哀愁”不是矫情，是一个青年对家国的牵挂。他走过的路那么苦，写下的诗却那么亮。（停 20 秒记笔记）'},
+    {t:'课堂总结', tag:'收束 · 30 秒', body:'一张图带走《我看》：\n\n1–2 节 看景（绘春）；3 节 悟情（抒情）；4 节 思理（哲思）；5 节 言志（宣言）。\n\n景 → 情 → 理 → 志。\n\n主旨：由眼前春景，感受自然的生机与包容，思考生命的永恒，最终喊出与自然合流、礼赞生命的愿望。'},
+    {t:'发出感召，提出呼吁', tag:'升华 · 40 秒', body:'下课前三件小事：\n① 今天放学，抬头看 30 秒天空；\n② 以“我看”开头，写三行属于你的诗；\n③ 如果最近有点 emo，就把烦恼交给风。\n\n别做只会刷题的“脆皮”，去做一个会看云的“显眼包”。像穆旦写的：让我的呼吸与自然合流。去吧，去吧！'},
+    {t:'结束页', tag:'收尾 · 10 秒', body:'我看，你呢？\n\n谢谢大家，下课！有问题现在问，别憋着。'}
+  ];
+
+  /* ===== HUD update ===== */
+  const progressBar = document.getElementById('progressBar');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesMeta = document.getElementById('notesMeta');
+  const notesBody = document.getElementById('notesBody');
+  function renderNotes(){
+    const d = notesData[cur] || notesData[0];
+    notesTitle.textContent = d.t;
+    notesMeta.innerHTML = '<span>第 ' + (cur+1) + ' / ' + total + ' 页</span><span>' + d.tag + '</span>';
+    notesBody.textContent = d.body;
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(total-1, n));
+    if(n === cur) return;
+    const prev = slides[cur], next = slides[n];
+    slides.forEach(function(s){ s.classList.remove('is-prev'); });
+    if(n > cur) prev.classList.add('is-prev');
+    prev.classList.remove('is-active');
+    next.classList.remove('is-prev');
+    next.classList.add('is-active');
+    cur = n;
+    stopAudio();
+    const v = document.getElementById('reciteVideo');
+    if(v && n !== 3) v.pause();
+    progressBar.style.width = ((cur+1)/total*100) + '%';
+    dotBtns.forEach(function(b,i){ b.classList.toggle('on', i === cur); });
+    renderNotes();
+  }
+
+  /* ===== buttons ===== */
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-goto'),10)); });
+  });
+  document.getElementById('btnPrev').addEventListener('click', function(){ go(cur-1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ go(cur+1); });
+
+  /* ===== keyboard ===== */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(cur+1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(cur-1); }
+    else if(e.key === 'Home'){ go(0); }
+    else if(e.key === 'End'){ go(total-1); }
+    else if(e.key === 'f' || e.key === 'F'){ toggleFull(); }
+    else if(e.key === 'n' || e.key === 'N'){ toggleNotes(); }
+    else if(e.key === 'Escape'){ closeOverlays(); }
+  });
+
+  /* ===== touch swipe ===== */
+  let tx = 0, ty = 0, tt = 0;
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if(Date.now() - tt > 700) return;
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.4){
+      if(dx < 0) go(cur+1); else go(cur-1);
+    }
+  }, {passive:true});
+
+  /* ===== audio ===== */
+  const nowPlaying = document.getElementById('nowPlaying');
+  const npLabel = document.getElementById('npLabel');
+  function clearAudioUI(){
+    document.querySelectorAll('.listen.playing').forEach(function(b){ b.classList.remove('playing'); });
+    nowPlaying.classList.remove('show','playing');
+    audioBtn = null;
+  }
+  function stopAudio(){
+    if(!audio.paused){ audio.pause(); }
+    try{ audio.currentTime = 0; }catch(err){}
+    clearAudioUI();
+  }
+  document.querySelectorAll('.listen').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const src = btn.getAttribute('data-audio');
+      if(audioBtn === btn && !audio.paused){ audio.pause(); clearAudioUI(); return; }
+      const v = document.getElementById('reciteVideo'); if(v) v.pause();
+      clearAudioUI();
+      audioBtn = btn;
+      audio.src = src;
+      npLabel.textContent = btn.getAttribute('data-label') || '正在播放';
+      btn.classList.add('playing');
+      nowPlaying.classList.add('show','playing');
+      audio.play().catch(function(){ clearAudioUI(); });
+    });
+  });
+  audio.addEventListener('pause', function(){ if(audioBtn) clearAudioUI(); });
+  audio.addEventListener('ended', function(){ clearAudioUI(); });
+  document.getElementById('npStop').addEventListener('click', function(){ stopAudio(); });
+
+  /* ===== video ===== */
+  const video = document.getElementById('reciteVideo');
+  if(video){
+    video.addEventListener('play', function(){ stopAudio(); });
+  }
+  const vReveal = document.getElementById('vReveal');
+  if(vReveal){
+    vReveal.addEventListener('click', function(){
+      const a = document.getElementById('vAnswer');
+      a.classList.toggle('hide');
+      vReveal.textContent = a.classList.contains('hide') ? '揭晓答案 👀' : '收起答案 🙈';
+    });
+  }
+  const whyReveal = document.getElementById('whyReveal');
+  if(whyReveal){
+    whyReveal.addEventListener('click', function(){
+      const a = document.getElementById('whyAns');
+      a.classList.toggle('hide');
+      whyReveal.textContent = a.classList.contains('hide') ? '点我揭晓 👀' : '收起 🙈';
+    });
+  }
+
+  /* ===== options slide 1 ===== */
+  const replies = [
+    '🌸 <b>樱花九宫格</b> —— 很出片！但穆旦表示：我不用九宫格，我一句话就是一个镜头。',
+    '🧋 <b>奶茶 + 夕阳</b> —— 主打一个松弛感！可穆旦的春天连奶茶都没有，却比谁都甜。',
+    '🌳 <b>教室窗外那棵树</b> —— 恭喜，你的审美已经和穆旦对上了：真正的春天，就在抬头的地方。',
+    '🤳 <b>先自拍一张</b> —— 很真实，很有生活！但今天的主角不是镜头，是“我看”的那双眼睛。'
+  ];
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      const i = parseInt(b.getAttribute('data-opt'), 10);
+      document.getElementById('s1Bubble').innerHTML = replies[i];
+    });
+  });
+
+  /* ===== emotion chart ===== */
+  const emoData = [
+    {k:'1–2 节 · 开篇', t:'欢喜 · 沉醉', d:'春风、青草、飞鸟、流云，全是生机。诗人像举着相机，沉醉在春天的黄昏里，看什么都觉得“活着真好”。'},
+    {k:'第 3 节 · 转折', t:'怅惘 · 追问', d:'“逝去的多少欢乐和忧戚”突然收束：再美的春天，也留不住逝去的情感。不是摆烂，是舍不得。'},
+    {k:'第 4 节 · 沉淀', t:'沉静 · 哲思', d:'由眼前的春天想到远古的哲人：古人和今人隔着千年，都在向自然发出赞叹。生命像静流，在季节里起伏。'},
+    {k:'第 5 节 · 高潮', t:'豁达 · 激昂', d:'“去吧，去吧！”从个人的忧戚走向生命的礼赞：去飞奔，去漫游，让呼吸与自然合流。情感冲到最高点。'}
+  ];
+  const emoNodes = Array.from(document.querySelectorAll('.node'));
+  emoNodes.forEach(function(g){
+    g.addEventListener('click', function(){
+      const i = parseInt(g.getAttribute('data-node'), 10);
+      emoNodes.forEach(function(x){ x.classList.toggle('on', x === g); });
+      document.getElementById('emoKicker').textContent = emoData[i].k;
+      document.getElementById('emoTitle').textContent = emoData[i].t;
+      document.getElementById('emoDesc').textContent = emoData[i].d;
+    });
+  });
+
+  /* ===== notes drawer ===== */
+  const notesEl = document.getElementById('notes');
+  function toggleNotes(){ notesEl.classList.toggle('open'); if(notesEl.classList.contains('open')) renderNotes(); }
+  document.getElementById('btnNotes').addEventListener('click', toggleNotes);
+  document.getElementById('notesClose').addEventListener('click', function(){ notesEl.classList.remove('open'); });
+
+  /* ===== timer ===== */
+  const overlay = document.getElementById('timerOverlay');
+  const timerNum = document.getElementById('timerNum');
+  const ringFg = document.getElementById('ringFg');
+  const timerTip = document.getElementById('timerTip');
+  const timerCard = document.getElementById('timerCard');
+  const C = 2 * Math.PI * 86;
+  let timerId = null;
+  function openTimer(sec){
+    sec = sec || 20;
+    let left = sec;
+    overlay.classList.add('show');
+    timerCard.classList.remove('done');
+    timerTip.textContent = '停一停，把重点写下来 ✍️';
+    timerNum.textContent = left;
+    ringFg.style.transition = 'none';
+    ringFg.style.strokeDashoffset = '0';
+    void ringFg.getBoundingClientRect();
+    ringFg.style.transition = 'stroke-dashoffset .95s linear';
+    if(timerId) clearInterval(timerId);
+    timerId = setInterval(function(){
+      left--;
+      if(left <= 0){
+        left = 0;
+        timerNum.textContent = '0';
+        ringFg.style.strokeDashoffset = C;
+        timerTip.textContent = '时间到！抬起头，继续上课 ✨';
+        timerCard.classList.add('done');
+        clearInterval(timerId); timerId = null;
+        return;
+      }
+      timerNum.textContent = left;
+      ringFg.style.strokeDashoffset = C * (1 - left/sec);
+    }, 1000);
+  }
+  function closeTimer(){
+    overlay.classList.remove('show');
+    if(timerId){ clearInterval(timerId); timerId = null; }
+  }
+  document.querySelectorAll('[data-note]').forEach(function(b){
+    if(b.closest('.slide')) b.addEventListener('click', function(e){ e.stopPropagation(); openTimer(parseInt(b.getAttribute('data-note'),10)); });
+  });
+  document.getElementById('timerClose').addEventListener('click', closeTimer);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeTimer(); });
+
+  function closeOverlays(){
+    closeTimer();
+    notesEl.classList.remove('open');
+    document.getElementById('rotateHint').classList.remove('show');
+  }
+
+  /* ===== fullscreen ===== */
+  function toggleFull(){
+    const el = document.documentElement;
+    if(!document.fullscreenElement){
+      (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+    }
+  }
+  document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+  /* ===== portrait hint ===== */
+  const rotateHint = document.getElementById('rotateHint');
+  let rhDismissed = false;
+  document.getElementById('rhClose').addEventListener('click', function(){
+    rhDismissed = true; rotateHint.classList.remove('show');
+  });
+  function checkPortrait(){
+    if(rhDismissed) return;
+    if(window.innerHeight > window.innerWidth && window.innerWidth < 900){ rotateHint.classList.add('show'); }
+    else { rotateHint.classList.remove('show'); }
+  }
+  setTimeout(checkPortrait, 700);
+  window.addEventListener('resize', checkPortrait);
+
+  /* ===== 3D tilt + specular ===== */
+  let rafPending = false, mx = 0, my = 0;
+  const finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  if(finePointer){
+    stage.addEventListener('pointermove', function(e){
+      const r = stage.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      if(rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function(){
+        rafPending = false;
+        const slide = slides[cur];
+        slide.querySelectorAll('.glass').forEach(function(g){
+          const gr = g.getBoundingClientRect();
+          g.style.setProperty('--mx', ((mx - gr.left) / gr.width * 100).toFixed(1) + '%');
+          g.style.setProperty('--my', ((my - gr.top) / gr.height * 100).toFixed(1) + '%');
+        });
+        slide.querySelectorAll('.tilt').forEach(function(t){
+          const tr = t.getBoundingClientRect();
+          const px = (mx - tr.left) / tr.width - .5;
+          const py = (my - tr.top) / tr.height - .5;
+          t.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+          t.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
+        });
+      });
+    });
+  }
+
+  /* ===== particle canvas ===== */
+  const cv = document.getElementById('fx');
+  const ctx = cv.getContext('2d');
+  const COLORS = ['#ffd447','#ff7ac8','#7ef7c5','#8fd8ff','#ffb36b','#ffffff'];
+  const parts = [];
+  for(let i=0;i<46;i++){
+    parts.push({
+      x: Math.random()*1600, y: Math.random()*900,
+      r: 1.5 + Math.random()*4.5,
+      vx: -0.12 - Math.random()*0.28,
+      vy: -0.08 - Math.random()*0.22,
+      a: 0.25 + Math.random()*0.55,
+      tw: Math.random()*Math.PI*2,
+      c: COLORS[Math.floor(Math.random()*COLORS.length)]
+    });
+  }
+  let lastT = 0;
+  function draw(t){
+    requestAnimationFrame(draw);
+    if(document.hidden) return;
+    if(t - lastT < 32) return;
+    lastT = t;
+    ctx.clearRect(0,0,1600,900);
+    for(let i=0;i<parts.length;i++){
+      const p = parts[i];
+      p.x += p.vx + Math.sin((t/2400) + p.tw) * 0.18;
+      p.y += p.vy;
+      if(p.x < -20) p.x = 1620;
+      if(p.y < -20) p.y = 920;
+      const alpha = p.a * (0.62 + 0.38 * Math.sin(t/900 + p.tw));
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.fillStyle = p.c;
+      ctx.shadowColor = p.c;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
+  requestAnimationFrame(draw);
+
+  /* ===== init ===== */
+  slides[0].classList.add('is-active');
+  progressBar.style.width = (1/total*100) + '%';
+  dotBtns[0].classList.add('on');
+  renderNotes();
+})();
+</script>
+</body>
+</html>

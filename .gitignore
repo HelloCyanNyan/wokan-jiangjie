@@ -1,0 +1,5 @@
+assets/img/*.png
+assets/audio/*.wav
+assets/video/v*.mp4
+_scripts/part*.html
+_scripts/*.log
