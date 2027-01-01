@@ -30,7 +30,7 @@
                 <div><span class="pt">情</span><span><b>悟情</b> · 欢乐与忧戚，自然都接得住</span></div>
                 <div><span class="pt">志</span><span><b>言志</b> · 让呼吸与自然合流</span></div>
               </div>
-              <button class="btn-primary" data-goto="1">开始上课 <span>→</span></button>
+              <button class="btn-primary" id="startBtn" data-goto="1">开始上课 <span>→</span></button>
               <div class="cover-route">课堂路线：场景引入 → 朗诵视频 → 作者背景 → 品读内容 → 把握情感 → 意象手法 → 人生背景 → 总结 → 呼吁</div>
             </div>
           </div>
@@ -193,11 +193,7 @@
             </div>
             <div class="glass fact" data-anim style="--d:.4s">
               <div class="ico">📖</div>
-              <div><h4>九叶诗派代表</h4><p>中国现代主义诗歌的重要诗人，专家推为<b>“现代诗歌第一人”</b>。</p></div>
-            </div>
-            <div class="glass fact" data-anim style="--d:.46s">
-              <div class="ico">🌍</div>
-              <div><h4>翻译界天花板</h4><p>把<b>普希金、拜伦、雪莱、济慈</b>都带进了中文世界。</p></div>
+              <div><h4>九叶诗派 · 大翻译家</h4><p>现代诗歌重要诗人，也把<b>普希金、拜伦、雪莱</b>带进了中文世界。</p></div>
             </div>
           </div>
           <div class="glass cool-fact" data-anim style="--d:.54s">
@@ -412,6 +408,7 @@
     <div class="hud-brand"><span class="dot"></span>《我看》· 小老师课堂</div>
     <div class="dots" id="dots"></div>
     <div class="hud-right">
+      <button class="hud-btn" id="btnSfx" title="音效开关">🔊 音效 <kbd>M</kbd></button>
       <button class="hud-btn" id="btnNotes">讲稿 <kbd>N</kbd></button>
       <button class="hud-btn" id="btnFull">全屏 <kbd>F</kbd></button>
       <button class="hud-btn icon" id="btnPrev" title="上一页">‹</button>
