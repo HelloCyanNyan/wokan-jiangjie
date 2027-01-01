@@ -1,0 +1,611 @@
+<style>
+/* ===== runtime additions ===== */
+.tilt{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--rot,0deg));transition:transform .22s ease-out;}
+@media (pointer:fine){.tilt{will-change:transform;}}
+.photo-card.tilt{--rot:2deg;}
+.portrait.tilt{--rot:-2deg;}
+.cover-card.tilt{--rot:.6deg;}
+.photo-reveal{cursor:pointer;}
+.pool span{cursor:default;}
+.ov-panel.pop{animation:panelIn .36s cubic-bezier(.16,1,.3,1);}
+@keyframes panelIn{from{transform:translateY(10px);}to{transform:none;}}
+.dots{gap:4px;flex-wrap:wrap;max-width:480px;justify-content:center;}
+.dots button{width:7px;height:7px;}
+.dots button.on{width:20px;border-radius:99px;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
+</style>
+<script>
+(function(){
+  'use strict';
+  const notesData = /*GEN:NOTES*/[];
+  const LINES = /*GEN:LINES*/[];
+  const QUIZ = /*GEN:QUIZ*/[];
+  const LIDX = {};
+  LINES.forEach(function(l){ LIDX[l.no] = l; });
+
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+  let audioBtn = null;
+  const audio = new Audio();
+  audio.preload = 'none';
+  const recAudio = new Audio('assets/audio/recitation_bili.mp3');
+  recAudio.preload = 'metadata';
+
+  /* ===== fit stage ===== */
+  function fitStage(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+    stage.style.webkitTransform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitStage);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitStage, 120); });
+  fitStage();
+
+  /* ===== dots ===== */
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach(function(sl, i){
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', '第 ' + (i+1) + ' 页');
+    b.addEventListener('click', function(){ go(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dotBtns = Array.from(dotsWrap.children);
+
+  /* ===== notes ===== */
+  const progressBar = document.getElementById('progressBar');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesMeta = document.getElementById('notesMeta');
+  const notesBody = document.getElementById('notesBody');
+  function renderNotes(){
+    const d = notesData[cur] || notesData[0];
+    notesTitle.textContent = d.t;
+    notesMeta.innerHTML = '<span>第 ' + (cur+1) + ' / ' + total + ' 页</span><span>' + d.tag + '</span>';
+    notesBody.textContent = d.body;
+  }
+
+  /* ===== navigate ===== */
+  function go(n){
+    n = Math.max(0, Math.min(total-1, n));
+    if(n === cur) return;
+    slides[cur].classList.remove('is-active');
+    cur = n;
+    slides[cur].classList.add('is-active');
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    stopAudio();
+    if(recAudio && !recAudio.paused){ recAudio.pause(); }
+    closeQuiz();
+    progressBar.style.width = ((cur+1)/total*100) + '%';
+    dotBtns.forEach(function(b,i){ b.classList.toggle('on', i === cur); });
+    renderNotes();
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); go(parseInt(b.getAttribute('data-goto'),10)); });
+  });
+  document.querySelectorAll('[data-goto-stanza]').forEach(function(el){
+    function jump(){
+      const ov = document.querySelector('.st-ov[data-stanza="' + el.getAttribute('data-goto-stanza') + '"]');
+      if(ov) go(slides.indexOf(ov));
+    }
+    el.addEventListener('click', jump);
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jump(); } });
+  });
+  document.getElementById('btnPrev').addEventListener('click', function(){ go(cur-1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ go(cur+1); });
+
+  /* ===== keyboard ===== */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeOverlays(); return; }
+    const tag = e.target && e.target.tagName;
+    if(tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && tag !== 'BUTTON')){
+      e.preventDefault(); go(cur+1);
+    }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(cur-1); }
+    else if(e.key === 'Home'){ go(0); }
+    else if(e.key === 'End'){ go(total-1); }
+    else if(e.key === 'f' || e.key === 'F'){ toggleFull(); }
+    else if(e.key === 'n' || e.key === 'N'){ toggleNotes(); }
+  });
+
+  /* ===== touch swipe ===== */
+  let tx = 0, ty = 0, tt = 0;
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if(Date.now() - tt > 700) return;
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)*1.4){
+      if(dx < 0) go(cur+1); else go(cur-1);
+    }
+  }, {passive:true});
+
+  /* ===== audio (讲解) ===== */
+  const nowPlaying = document.getElementById('nowPlaying');
+  const npLabel = document.getElementById('npLabel');
+  function clearAudioUI(){
+    document.querySelectorAll('.listen.playing').forEach(function(b){ b.classList.remove('playing'); });
+    nowPlaying.classList.remove('show','playing');
+    audioBtn = null;
+  }
+  function stopAudio(){
+    if(!audio.paused){ audio.pause(); }
+    try{ audio.currentTime = 0; }catch(err){}
+    clearAudioUI();
+  }
+  document.querySelectorAll('.listen').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const src = btn.getAttribute('data-audio');
+      if(recAudio && !recAudio.paused) recAudio.pause();
+      if(audioBtn === btn && !audio.paused){ audio.pause(); clearAudioUI(); return; }
+      clearAudioUI();
+      audioBtn = btn;
+      audio.src = src;
+      npLabel.textContent = btn.getAttribute('data-label') || '正在播放';
+      btn.classList.add('playing');
+      nowPlaying.classList.add('show','playing');
+      audio.play().catch(function(){ clearAudioUI(); });
+    });
+  });
+  audio.addEventListener('pause', function(){ if(audioBtn) clearAudioUI(); });
+  audio.addEventListener('ended', function(){ clearAudioUI(); });
+  document.getElementById('npStop').addEventListener('click', function(){ stopAudio(); });
+
+  /* ===== recitation player: local audio + scenery slideshow ===== */
+  const playerEl = document.getElementById('player');
+  const recScenes = Array.from(document.querySelectorAll('#playerStage .scene'));
+  const plLine = document.getElementById('plLine');
+  const plTime = document.getElementById('plTime');
+  const plFill = document.getElementById('plFill');
+  const plPlay = document.getElementById('plPlay');
+  const plSeek = document.getElementById('plSeek');
+  const playerStage = document.getElementById('playerStage');
+  const PL_LINES = [
+    '我看 · 穆旦',
+    '我看一阵向晚的春风<br>悄悄揉过丰润的青草',
+    '我看它们低首又低首<br>也许远水荡起了一片绿潮',
+    '我看飞鸟平展着翅翼<br>静静吸入深远的晴空里',
+    '我看流云慢慢地红晕<br>无意沉醉了凝望它的大地',
+    '哦，逝去的多少欢乐和忧戚<br>我枉然在你的心胸里描画',
+    '哦！多少年来你丰润的生命<br>永在寂静的谐奏里勃发',
+    '也许远古的哲人怀着热望<br>曾向你舒出咏赞的叹息',
+    '如今却只见他生命的静流<br>随着季节的起伏而飘逸',
+    '去吧，去吧，哦生命的飞奔<br>叫天风挽你坦荡地漫游',
+    '像鸟的歌唱，云的流盼，树的摇曳<br>哦，让我的呼吸与自然合流！',
+    '让欢笑和哀愁洒向我心里<br>像季节燃起花朵又把它吹熄'
+  ];
+  const PL_FRAC = [0, 0.06, 0.14, 0.22, 0.30, 0.39, 0.47, 0.56, 0.64, 0.72, 0.80, 0.89];
+  let plScene = -1, plRaf = null;
+  function fmtTime(s){ s = Math.max(0, Math.floor(s)); const m = Math.floor(s/60), x = s%60; return (m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
+  function plSetScene(i){
+    if(i === plScene || !recScenes.length) return;
+    plScene = i;
+    recScenes.forEach(function(el,k){ el.classList.toggle('on', k===i); });
+    if(plLine) plLine.innerHTML = PL_LINES[i] || '';
+  }
+  function plSceneAt(t){
+    const dur = recAudio.duration || 114.28;
+    let idx = 0;
+    for(let i=0;i<PL_FRAC.length;i++){ if(t >= PL_FRAC[i]*dur) idx = i; }
+    return Math.min(idx, PL_LINES.length-1);
+  }
+  function plTick(){
+    if(!recAudio || recAudio.paused) return;
+    const dur = recAudio.duration || 114.28;
+    const t = recAudio.currentTime || 0;
+    plSetScene(plSceneAt(t));
+    if(plFill) plFill.style.width = Math.min(100, t/dur*100) + '%';
+    if(plTime) plTime.textContent = fmtTime(t) + ' / ' + fmtTime(dur);
+    plRaf = requestAnimationFrame(plTick);
+  }
+  function plUpdateBtn(){
+    if(!plPlay) return;
+    if(recAudio.ended) plPlay.textContent = '↻';
+    else plPlay.textContent = recAudio.paused ? '▶' : '❚❚';
+  }
+  if(playerEl && recAudio){
+    recAudio.addEventListener('loadedmetadata', function(){
+      if(plTime) plTime.textContent = '00:00 / ' + fmtTime(recAudio.duration || 114.28);
+    });
+    recAudio.addEventListener('play', function(){
+      playerEl.classList.add('playing');
+      stopAudio();
+      plUpdateBtn();
+      cancelAnimationFrame(plRaf);
+      plTick();
+    });
+    recAudio.addEventListener('pause', function(){
+      playerEl.classList.remove('playing');
+      plUpdateBtn();
+      cancelAnimationFrame(plRaf);
+    });
+    recAudio.addEventListener('ended', function(){
+      playerEl.classList.remove('playing');
+      plUpdateBtn();
+      if(plFill) plFill.style.width = '100%';
+    });
+    function plToggle(){
+      if(recAudio.paused){
+        if(recAudio.ended || recAudio.currentTime >= (recAudio.duration||114.28) - .1){ recAudio.currentTime = 0; plScene = -1; }
+        recAudio.play().catch(function(){});
+      } else {
+        recAudio.pause();
+      }
+    }
+    if(plPlay) plPlay.addEventListener('click', function(e){ e.stopPropagation(); plToggle(); });
+    if(playerStage) playerStage.addEventListener('click', function(e){ plToggle(); });
+    if(plSeek) plSeek.addEventListener('click', function(e){
+      e.stopPropagation();
+      const r = plSeek.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const dur = recAudio.duration || 114.28;
+      recAudio.currentTime = ratio * dur;
+      if(plFill) plFill.style.width = ratio*100 + '%';
+      plScene = -1; plSetScene(plSceneAt(recAudio.currentTime));
+    });
+    plSetScene(0);
+  }
+
+  /* ===== author photo reveal ===== */
+  const authorPhoto = document.getElementById('authorPhoto');
+  const photoMask = document.getElementById('photoMask');
+  if(photoMask && authorPhoto){
+    photoMask.addEventListener('click', function(){ authorPhoto.classList.add('revealed'); });
+  }
+
+  /* ===== reveal answers (朗诵页) ===== */
+  const vReveal = document.getElementById('vReveal');
+  if(vReveal){
+    vReveal.addEventListener('click', function(){
+      const a = document.getElementById('vAnswer');
+      a.classList.toggle('hide');
+      vReveal.textContent = a.classList.contains('hide') ? '揭晓答案 👀' : '收起答案 🙈';
+    });
+  }
+
+  /* ===== options slide 1 ===== */
+  const replies = [
+    '🌸 <b>樱花九宫格</b> —— 很出片！但穆旦表示：我不用九宫格，我一句话就是一个镜头。',
+    '🧋 <b>奶茶 + 夕阳</b> —— 主打一个松弛感！可穆旦的春天连奶茶都没有，却比谁都甜。',
+    '🌳 <b>教室窗外那棵树</b> —— 恭喜，你的审美已经和穆旦对上了：真正的春天，就在抬头的地方。',
+    '🤳 <b>先自拍一张</b> —— 很真实，很有生活！但今天的主角不是镜头，是“我看”的那双眼睛。'
+  ];
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      const i = parseInt(b.getAttribute('data-opt'), 10);
+      const bub = document.getElementById('s1Bubble');
+      if(bub) bub.innerHTML = replies[i];
+    });
+  });
+
+  /* ===== shared panel renderer ===== */
+  function renderPanel(panel, ln){
+    if(!panel || !ln) return;
+    panel.style.setProperty('--emo', ln.c);
+    panel.innerHTML =
+      '<div class="op-emo"><span class="lbl">情感</span><b>' + ln.emo + '</b></div>' +
+      '<div class="op-quote">' + ln.t + '</div>' +
+      '<div class="op-tech"><span class="lbl">手法</span>' + ln.tech.map(function(x){ return '<i>' + x + '</i>'; }).join('') + '</div>' +
+      '<div class="op-ana">' + ln.ana + '</div>' +
+      '<div class="op-note">✍️ <b>笔记</b>：' + ln.note + '</div>' +
+      '<div class="op-read">🎙 <b>朗读</b>：' + ln.read + '</div>';
+    panel.classList.remove('pop');
+    void panel.offsetWidth;
+    panel.classList.add('pop');
+  }
+
+  /* ===== 概览页：逐句点击高亮 ===== */
+  document.querySelectorAll('.st-ov .line-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const slide = btn.closest('.slide');
+      slide.querySelectorAll('.line-btn').forEach(function(b){ b.classList.toggle('on', b === btn); });
+      renderPanel(slide.querySelector('.ov-panel'), LIDX[btn.getAttribute('data-line')]);
+    });
+  });
+
+  /* ===== 遮罩揭晓（本节情感） ===== */
+  document.querySelectorAll('[data-mystery]').forEach(function(m){
+    m.addEventListener('click', function(e){ e.stopPropagation(); m.classList.toggle('open'); });
+  });
+
+  /* ===== 精讲页：点击揭晓 / 全部揭晓 ===== */
+  function revealCard(card){
+    if(!card.classList.contains('masked')) return;
+    card.classList.remove('masked');
+    card.classList.add('flash');
+    setTimeout(function(){ card.classList.remove('flash'); }, 800);
+  }
+  document.querySelectorAll('.deep-card').forEach(function(card){
+    card.addEventListener('click', function(e){ e.stopPropagation(); revealCard(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); revealCard(card); }
+    });
+  });
+  document.querySelectorAll('.deep-all').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const cards = Array.from(btn.closest('.slide').querySelectorAll('.deep-card.masked'));
+      cards.forEach(function(c, i){ setTimeout(function(){ revealCard(c); }, i * 170); });
+    });
+  });
+
+  /* ===== 随堂一问 ===== */
+  const quizOverlay = document.getElementById('quizOverlay');
+  const qStanza = document.getElementById('qStanza');
+  const qText = document.getElementById('qText');
+  const qOpts = document.getElementById('qOpts');
+  const qExp = document.getElementById('qExp');
+  const qHint = document.getElementById('qHint');
+  const quizNext = document.getElementById('quizNext');
+  const LETTERS = ['A','B','C','D'];
+  let qCur = 0;
+  function openQuiz(i){
+    if(!QUIZ.length) return;
+    qCur = ((i % QUIZ.length) + QUIZ.length) % QUIZ.length;
+    const q = QUIZ[qCur];
+    if(recAudio && !recAudio.paused) recAudio.pause();
+    qStanza.textContent = '第 ' + q.s + ' 节';
+    qText.textContent = q.q;
+    qOpts.innerHTML = '';
+    qExp.className = 'q-exp';
+    qExp.textContent = '';
+    qHint.className = 'q-hint';
+    qHint.textContent = '点一个选项，看看你想的对不对';
+    q.opts.forEach(function(o, k){
+      const b = document.createElement('button');
+      b.className = 'q-opt';
+      b.innerHTML = '<span class="ql">' + LETTERS[k] + '</span><span>' + o + '</span>';
+      b.addEventListener('click', function(){
+        if(qOpts.getAttribute('data-answered')) return;
+        qOpts.setAttribute('data-answered', '1');
+        const ok = k === q.ans;
+        b.classList.add(ok ? 'right' : 'wrong');
+        if(!ok && qOpts.children[q.ans]) qOpts.children[q.ans].classList.add('right');
+        qExp.textContent = (ok ? '✓ 答对了！' : '✗ 再想想 —— ') + q.exp;
+        qExp.classList.add('show');
+        qHint.textContent = ok ? '漂亮，这就是诗歌鉴赏的思路 👍' : '看看正确选项和解析，下次就会啦';
+        qHint.className = 'q-hint ' + (ok ? 'ok' : 'no');
+      });
+      qOpts.appendChild(b);
+    });
+    qOpts.removeAttribute('data-answered');
+    quizNext.textContent = qCur < QUIZ.length - 1 ? '下一题 →' : '回到课件 ↩';
+    quizOverlay.classList.add('show');
+  }
+  function closeQuiz(){ quizOverlay.classList.remove('show'); }
+  quizNext.addEventListener('click', function(){
+    if(qCur < QUIZ.length - 1) openQuiz(qCur + 1); else closeQuiz();
+  });
+  document.getElementById('quizClose').addEventListener('click', closeQuiz);
+  quizOverlay.addEventListener('click', function(e){ if(e.target === quizOverlay) closeQuiz(); });
+  document.querySelectorAll('.btn-quiz').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); openQuiz(parseInt(b.getAttribute('data-quiz'),10)); });
+  });
+
+  /* ===== 情绪曲线：22 点互动 ===== */
+  const ecDetail = document.getElementById('ecDetail');
+  const enodes = Array.from(document.querySelectorAll('#emoSvg .enode'));
+  const chunks = Array.from(document.querySelectorAll('.emo-page .chunk'));
+  function pickEmo(lineNo){
+    const ln = LIDX[lineNo];
+    if(!ln) return;
+    enodes.forEach(function(g){ g.classList.toggle('on', g.getAttribute('data-line') === String(lineNo)); });
+    const cidx = ln.s <= 2 ? 0 : ln.s - 1;
+    chunks.forEach(function(c, i){ c.classList.toggle('on', i === cidx); });
+    renderPanel(ecDetail, ln);
+  }
+  enodes.forEach(function(g){
+    g.addEventListener('click', function(e){ e.stopPropagation(); pickEmo(parseInt(g.getAttribute('data-line'),10)); });
+  });
+  chunks.forEach(function(c){
+    c.addEventListener('click', function(e){ e.stopPropagation(); pickEmo(parseInt(c.getAttribute('data-jump'),10)); });
+  });
+  if(ecDetail) pickEmo(1);
+
+  /* ===== 连线配对 ===== */
+  const matchPage = document.querySelector('.match-page');
+  const mItems = Array.from(document.querySelectorAll('.match-page .m-item'));
+  const mProgress = document.getElementById('mProgress');
+  const mMsg = document.getElementById('mMsg');
+  let selL = null, matched = 0;
+  mItems.forEach(function(it){
+    it.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(it.classList.contains('done')) return;
+      if(it.getAttribute('data-side') === 'l'){
+        if(selL) selL.classList.remove('sel');
+        selL = it;
+        it.classList.add('sel');
+        mMsg.textContent = '好，再点右边它的手法';
+        return;
+      }
+      if(!selL){ mMsg.textContent = '先点左边的一句诗，再点右边'; return; }
+      if(selL.getAttribute('data-pair') === it.getAttribute('data-pair')){
+        selL.classList.remove('sel');
+        selL.classList.add('done');
+        it.classList.add('done');
+        matched++;
+        mProgress.textContent = '已配对 ' + matched + ' / ' + mItems.length / 2;
+        if(matched >= mItems.length / 2){
+          matchPage.classList.add('all-done');
+          mMsg.textContent = '全部配对成功 🎉 你已经是半个解诗高手了！';
+        } else {
+          mMsg.textContent = '✓ 配对成功！继续下一组';
+        }
+        selL = null;
+      } else {
+        it.classList.add('wrong');
+        setTimeout(function(){ it.classList.remove('wrong'); }, 460);
+        mMsg.textContent = '✗ 再想想：这句诗写的是什么手法？';
+      }
+    });
+  });
+
+  /* ===== notes drawer ===== */
+  const notesEl = document.getElementById('notes');
+  function toggleNotes(){ notesEl.classList.toggle('open'); if(notesEl.classList.contains('open')) renderNotes(); }
+  document.getElementById('btnNotes').addEventListener('click', toggleNotes);
+  document.getElementById('notesClose').addEventListener('click', function(){ notesEl.classList.remove('open'); });
+
+  /* ===== timer ===== */
+  const overlay = document.getElementById('timerOverlay');
+  const timerNum = document.getElementById('timerNum');
+  const ringFg = document.getElementById('ringFg');
+  const timerTip = document.getElementById('timerTip');
+  const timerCard = document.getElementById('timerCard');
+  const C = 2 * Math.PI * 86;
+  let timerId = null;
+  function openTimer(sec){
+    sec = sec || 20;
+    let left = sec;
+    overlay.classList.add('show');
+    timerCard.classList.remove('done');
+    timerTip.textContent = '停一停，把重点写下来 ✍️';
+    timerNum.textContent = left;
+    ringFg.style.transition = 'none';
+    ringFg.style.strokeDashoffset = '0';
+    void ringFg.getBoundingClientRect();
+    ringFg.style.transition = 'stroke-dashoffset .95s linear';
+    if(timerId) clearInterval(timerId);
+    timerId = setInterval(function(){
+      left--;
+      if(left <= 0){
+        left = 0;
+        timerNum.textContent = '0';
+        ringFg.style.strokeDashoffset = C;
+        timerTip.textContent = '时间到！抬起头，继续上课 ✨';
+        timerCard.classList.add('done');
+        clearInterval(timerId); timerId = null;
+        return;
+      }
+      timerNum.textContent = left;
+      ringFg.style.strokeDashoffset = C * (1 - left/sec);
+    }, 1000);
+  }
+  function closeTimer(){
+    overlay.classList.remove('show');
+    if(timerId){ clearInterval(timerId); timerId = null; }
+  }
+  document.querySelectorAll('button[data-note]').forEach(function(b){
+    if(b.closest('.slide')) b.addEventListener('click', function(e){ e.stopPropagation(); openTimer(parseInt(b.getAttribute('data-note'),10)); });
+  });
+  document.getElementById('timerClose').addEventListener('click', closeTimer);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeTimer(); });
+
+  function closeOverlays(){
+    closeTimer();
+    closeQuiz();
+    notesEl.classList.remove('open');
+    document.getElementById('rotateHint').classList.remove('show');
+  }
+
+  /* ===== fullscreen ===== */
+  function toggleFull(){
+    const el = document.documentElement;
+    if(!document.fullscreenElement){
+      (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+    }
+  }
+  document.getElementById('btnFull').addEventListener('click', toggleFull);
+
+  /* ===== portrait hint ===== */
+  const rotateHint = document.getElementById('rotateHint');
+  let rhDismissed = false;
+  document.getElementById('rhClose').addEventListener('click', function(){
+    rhDismissed = true; rotateHint.classList.remove('show');
+  });
+  function checkPortrait(){
+    if(rhDismissed) return;
+    if(window.innerHeight > window.innerWidth && window.innerWidth < 900){ rotateHint.classList.add('show'); }
+    else { rotateHint.classList.remove('show'); }
+  }
+  setTimeout(checkPortrait, 700);
+  window.addEventListener('resize', checkPortrait);
+
+  /* ===== 3D tilt (fine pointer only) ===== */
+  let rafPending = false, mx = 0, my = 0;
+  const finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  if(finePointer){
+    stage.addEventListener('pointermove', function(e){
+      const r = stage.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      if(rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(function(){
+        rafPending = false;
+        const slide = slides[cur];
+        slide.querySelectorAll('.tilt').forEach(function(t){
+          const tr = t.getBoundingClientRect();
+          const px = (mx - tr.left) / tr.width - .5;
+          const py = (my - tr.top) / tr.height - .5;
+          t.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+          t.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
+        });
+      });
+    });
+  }
+
+  /* ===== particle canvas (desktop only, no shadowBlur) ===== */
+  const cv = document.getElementById('fx');
+  const IS_COARSE = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  if(cv){
+    const ctx = cv.getContext('2d');
+    const COLORS = ['#7ef9e6','#2ef2e6','#c6ff5e','#ffe066','#3dffa0','#ffffff'];
+    const parts = [];
+    const PCOUNT = 34;
+    for(let i=0;i<PCOUNT;i++){
+      parts.push({
+        x: Math.random()*1600, y: Math.random()*900,
+        r: 1.5 + Math.random()*4,
+        vx: -0.12 - Math.random()*0.28,
+        vy: -0.08 - Math.random()*0.22,
+        a: 0.22 + Math.random()*0.45,
+        tw: Math.random()*Math.PI*2,
+        c: COLORS[Math.floor(Math.random()*COLORS.length)]
+      });
+    }
+    let lastT = 0;
+    if(IS_COARSE){ cv.style.display = 'none'; }
+    function draw(t){
+      requestAnimationFrame(draw);
+      if(IS_COARSE || document.hidden) return;
+      if(t - lastT < 36) return;
+      lastT = t;
+      ctx.clearRect(0,0,1600,900);
+      for(let i=0;i<parts.length;i++){
+        const p = parts[i];
+        p.x += p.vx + Math.sin((t/2400) + p.tw) * 0.18;
+        p.y += p.vy;
+        if(p.x < -20) p.x = 1620;
+        if(p.y < -20) p.y = 920;
+        ctx.globalAlpha = Math.max(0, p.a * (0.62 + 0.38 * Math.sin(t/900 + p.tw)));
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* ===== init ===== */
+  slides[0].classList.add('is-active');
+  progressBar.style.width = (1/total*100) + '%';
+  dotBtns[0].classList.add('on');
+  renderNotes();
+})();
+</script>
+</body>
+</html>

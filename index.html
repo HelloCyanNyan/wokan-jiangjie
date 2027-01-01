@@ -39,9 +39,10 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
 @keyframes drift3{to{transform:translate(120px,-140px) scale(1.2);}}
 
 /* ===== SLIDES ===== */
-.slide{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transform:translate3d(0,26px,0) scale(.965);transition:opacity .55s ease,transform .75s cubic-bezier(.16,1,.3,1),visibility .55s;overflow:hidden;}
-.slide.is-active{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);z-index:3;}
-.slide.is-prev{transform:translate3d(0,-26px,0) scale(.965);}
+.slide{position:absolute;inset:0;z-index:2;display:none;overflow:hidden;}
+.slide.is-active{display:block;z-index:3;}
+.slide.is-active .inner{animation:stageIn .7s cubic-bezier(.16,1,.3,1) both;}
+@keyframes stageIn{from{transform:scale(1.045);}to{transform:none;}}
 .inner{position:relative;z-index:5;height:100%;padding:42px 62px 80px;display:flex;flex-direction:column;}
 .bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#052e38;}
 .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);}
@@ -499,6 +500,166 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   .s-head .title{text-shadow:none;}
   .glass{box-shadow:0 10px 24px rgba(0,18,24,.32),inset 0 1px 0 rgba(255,255,255,.58);}
 }
+/* ===== V3：硬切切页（消除切页闪烁）+ 逐句品读 / 精讲 / 情绪曲线 / 连线配对 / 随堂一问 ===== */
+.aura{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;}
+.aura i{position:absolute;border-radius:50%;}
+.aura i:nth-child(1){width:820px;height:820px;left:-200px;top:-300px;background:radial-gradient(circle,rgba(46,242,230,.30) 0%,rgba(46,242,230,.09) 42%,transparent 68%);animation:auraA 15s ease-in-out infinite alternate;}
+.aura i:nth-child(2){width:760px;height:760px;right:-220px;bottom:-320px;background:radial-gradient(circle,rgba(198,255,94,.26) 0%,rgba(198,255,94,.07) 42%,transparent 68%);animation:auraB 18s ease-in-out infinite alternate;}
+@keyframes auraA{to{transform:translate(160px,110px) scale(1.14);}}
+@keyframes auraB{to{transform:translate(-140px,-90px) scale(1.12);}}
+@keyframes riseT{from{transform:translateY(16px);}to{transform:none;}}
+@keyframes revIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+@keyframes sweep{to{transform:translateX(110%);}}
+@keyframes flash{to{opacity:0;}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}50%{transform:translateX(7px);}75%{transform:translateX(-5px);}}
+
+.st-no{margin-left:12px;font-style:normal;font-weight:800;font-size:14px;letter-spacing:1px;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.14);color:#dffcf5;}
+.s-head-sm{gap:7px;margin-bottom:10px;}
+.s-head-sm .title{font-size:38px;}
+.st-ov .title{font-size:44px;}
+
+/* ---------- 概览页：逐句点击高亮 ---------- */
+.ov-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;flex:1;min-height:0;margin-top:4px;}
+.ov-lines{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:0;justify-content:space-between;}
+.line-btn{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(200,255,246,.28);position:relative;overflow:hidden;transition:background .22s,transform .22s,border-color .22s,box-shadow .22s;}
+.line-btn .ln{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-size:17px;font-weight:900;font-family:var(--serif);color:#043036;background:linear-gradient(135deg,#d9fff4,#7ef9e6 60%,#c6ff5e);box-shadow:0 4px 14px rgba(0,30,36,.3);}
+.line-btn .lt{flex:1;font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.3;letter-spacing:.3px;color:#fff;}
+.line-btn .ln-emo{flex:none;font-size:15px;font-weight:900;color:var(--emo,#2ef2e6);white-space:nowrap;}
+.line-btn.on{background:rgba(255,255,255,.20);border-color:var(--emo,#2ef2e6);transform:translateX(6px) scale(1.012);box-shadow:0 14px 34px rgba(0,20,26,.35),inset 0 1px 0 rgba(255,255,255,.5);}
+.line-btn.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--emo,#2ef2e6);}
+.line-btn.on::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.35) 50%,transparent 80%);transform:translateX(-110%);animation:sweep 1.1s ease-out;}
+.line-btn:active{transform:scale(.985);}
+.ov-hint{padding-top:10px;font-size:16px;font-weight:700;color:rgba(255,255,255,.72);border-top:1px solid rgba(255,255,255,.16);}
+
+.ov-panel{padding:24px 28px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;border-top:2px solid var(--emo,#2ef2e6);}
+.op-emo{display:flex;align-items:center;gap:14px;}
+.lbl{flex:none;font-size:14px;font-weight:900;letter-spacing:2px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85);}
+.op-emo b{font-size:38px;font-weight:900;color:var(--emo,#2ef2e6);line-height:1.1;text-shadow:0 4px 24px rgba(0,20,26,.45);}
+.op-quote{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.35;color:#fff;}
+.op-tech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.op-tech i{font-style:normal;padding:6px 16px;border-radius:999px;font-size:17px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(200,255,246,.4);}
+.op-ana{font-size:21px;line-height:1.6;color:rgba(255,255,255,.96);}
+.op-note{margin-top:auto;font-size:19px;line-height:1.45;font-weight:800;color:#eaffb0;padding:10px 16px;border-radius:14px;background:rgba(198,255,94,.14);border:1px solid rgba(198,255,94,.35);}
+.op-read{font-size:17px;line-height:1.45;color:rgba(255,255,255,.78);}
+
+.ov-foot{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap;}
+.mystery{position:relative;display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;font-size:18px;font-weight:900;border:1px dashed rgba(255,224,102,.75);background:rgba(255,224,102,.14);color:#ffe066;overflow:hidden;transition:background .3s;}
+.mystery i{font-style:normal;transition:opacity .3s,transform .3s;white-space:nowrap;}
+.mystery span{position:absolute;left:22px;right:22px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;color:#fff;font-size:19px;white-space:nowrap;}
+.mystery.open{border-style:solid;background:rgba(255,255,255,.16);}
+.mystery.open i{opacity:0;transform:translateY(-10px);}
+.mystery.open span{opacity:1;transform:none;}
+
+/* ---------- 精讲页：每页 2 行，点击遮罩揭晓 ---------- */
+.deep-grid{display:flex;flex-direction:column;gap:20px;flex:1;min-height:0;}
+.deep-card{position:relative;flex:1;min-height:0;padding:20px 30px 20px 104px;display:flex;align-items:center;cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.deep-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(180deg,var(--emo,#2ef2e6),rgba(255,255,255,.25));}
+.deep-card:hover{transform:translateY(-2px);}
+.deep-card .dc-no{position:absolute;left:22px;top:18px;font-family:var(--serif);font-size:40px;font-weight:900;line-height:1;color:var(--emo,#2ef2e6);opacity:.95;text-shadow:0 4px 20px rgba(0,20,26,.4);}
+.dc-main{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;}
+.dc-quote{font-family:var(--serif);font-size:40px;font-weight:900;line-height:1.22;color:#fff;letter-spacing:.5px;text-shadow:0 4px 22px rgba(0,20,26,.45);}
+.dc-read{font-size:17px;font-weight:700;color:rgba(255,255,255,.76);}
+.dc-reveal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;}
+.dc-emo{display:flex;align-items:center;gap:10px;}
+.dc-emo b{font-size:29px;font-weight:900;color:var(--emo,#2ef2e6);line-height:1.15;}
+.dc-tech{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.dc-tech i{font-style:normal;padding:5px 14px;border-radius:999px;font-size:16px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(200,255,246,.42);}
+.dc-ana{flex-basis:100%;font-size:21px;line-height:1.55;color:rgba(255,255,255,.97);}
+.dc-note{flex-basis:100%;font-size:18px;font-weight:800;color:#eaffb0;}
+.dc-note b{color:#c6ff5e;}
+.dc-mask{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,rgba(2,28,36,.72),rgba(3,44,54,.60));transition:opacity .4s;}
+.dc-mask span{font-size:24px;font-weight:900;color:#eafff8;padding:12px 28px;border-radius:999px;background:rgba(46,242,230,.20);border:1px solid rgba(200,255,246,.5);animation:floaty 2.6s ease-in-out infinite alternate;}
+.masked .dc-reveal{opacity:0;}
+.deep-card:not(.masked) .dc-mask{opacity:0;pointer-events:none;}
+.deep-card:not(.masked) .dc-reveal{opacity:1;animation:revIn .5s cubic-bezier(.16,1,.3,1) both;}
+.deep-card.flash::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.45),transparent 60%);animation:flash .7s ease-out forwards;pointer-events:none;}
+.deep-foot{display:flex;align-items:center;gap:14px;margin-top:14px;}
+.btn-quiz{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:999px;font-size:18px;font-weight:900;color:#042a33;background:linear-gradient(100deg,#ffe066,#ffb347);box-shadow:0 10px 26px rgba(255,180,60,.35);transition:transform .2s;}
+.btn-quiz:active{transform:scale(.96);}
+.deep-hint{font-size:16px;font-weight:700;color:rgba(255,255,255,.72);margin-left:6px;}
+
+/* ---------- 情绪曲线 ---------- */
+.emo-grid{display:grid;grid-template-columns:1.52fr .98fr;gap:26px;flex:1;min-height:0;margin-top:4px;}
+.chart-card{padding:14px 18px 10px;display:flex;flex-direction:column;min-height:0;}
+.chart-card svg{width:100%;flex:1;min-height:0;display:block;}
+.egrp{font-size:15px;font-weight:900;fill:rgba(255,255,255,.85);letter-spacing:1px;}
+.ey{font-size:13px;fill:rgba(255,255,255,.55);font-weight:700;}
+.elno{font-size:15px;fill:rgba(255,255,255,.62);font-weight:800;font-family:var(--serif);}
+.enode{cursor:pointer;}
+.enode .dot{transition:r .2s ease,stroke-width .2s ease;}
+.enode .halo{transition:opacity .25s;}
+.enode.on .dot{r:11;stroke-width:4;}
+.enode.on .halo{opacity:.38;}
+.enode.on .elno{fill:#fff;}
+.eline{fill:none;stroke-width:6;stroke-linecap:round;}
+.earea{pointer-events:none;}
+.axis-note{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:rgba(255,255,255,.72);padding:4px 8px 2px;}
+.emo-side{display:flex;flex-direction:column;gap:12px;min-height:0;}
+.emo-side .ov-panel{flex:1;min-height:0;}
+.emo-chunks{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.chunk{display:flex;flex-direction:column;gap:2px;padding:9px 14px;border-radius:14px;text-align:left;background:rgba(255,255,255,.11);border:1px solid rgba(200,255,246,.3);transition:background .2s,transform .2s;}
+.chunk b{font-size:15px;font-weight:800;color:rgba(255,255,255,.75);}
+.chunk span{font-size:17px;font-weight:900;color:#fff;}
+.chunk:hover,.chunk.on{background:rgba(46,242,230,.26);border-color:#2ef2e6;transform:translateY(-2px);}
+
+/* ---------- 连线配对 ---------- */
+.match-grid{display:grid;grid-template-columns:1fr 76px 1fr;gap:18px;flex:1;min-height:0;margin-top:4px;}
+.m-col{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:0;}
+.m-col h3{font-size:23px;font-weight:900;color:#eafff8;}
+.m-item{padding:15px 20px;border-radius:16px;text-align:left;font-size:21px;font-weight:800;line-height:1.3;font-family:var(--serif);background:rgba(255,255,255,.12);border:1px solid rgba(200,255,246,.36);transition:background .2s,transform .2s,border-color .2s;}
+.m-item:hover{background:rgba(255,255,255,.2);}
+.m-item.sel{background:rgba(46,242,230,.3);border-color:#2ef2e6;transform:scale(1.02);box-shadow:0 0 0 3px rgba(46,242,230,.25);}
+.m-item.done{background:rgba(61,255,160,.26);border-color:#3dffa0;color:#f0fff6;pointer-events:none;}
+.m-item.done::after{content:" ✓";color:#c6ff5e;font-weight:900;}
+.m-item.wrong{animation:shake .4s;}
+.m-mid{display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;font-weight:800;color:rgba(255,255,255,.75);line-height:1.7;}
+.m-mid b{font-size:34px;color:#2ef2e6;display:block;}
+.match-foot{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap;}
+.m-progress{font-size:19px;font-weight:900;padding:9px 20px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(200,255,246,.36);}
+.m-msg{font-size:19px;font-weight:800;color:rgba(255,255,255,.88);flex:1;}
+.match-page.all-done .m-msg{color:#c6ff5e;}
+
+/* ---------- 随堂一问 ---------- */
+.quiz-card{width:1080px;max-width:94%;padding:34px 44px;display:flex;flex-direction:column;gap:18px;border-radius:30px;}
+.q-head{display:flex;align-items:center;gap:14px;}
+.q-tag{font-size:16px;font-weight:900;letter-spacing:2px;padding:6px 16px;border-radius:999px;color:#042a33;background:linear-gradient(100deg,#ffe066,#ffb347);}
+.q-stanza{font-size:17px;font-weight:800;color:rgba(255,255,255,.78);}
+#quizClose{margin-left:auto;width:42px;height:42px;border-radius:50%;font-size:26px;line-height:1;background:rgba(255,255,255,.14);border:1px solid rgba(200,255,246,.3);}
+.q-text{font-size:33px;font-weight:900;line-height:1.35;font-family:var(--serif);}
+.q-opts{display:flex;flex-direction:column;gap:12px;}
+.q-opt{display:flex;align-items:center;gap:16px;text-align:left;padding:16px 22px;border-radius:18px;font-size:23px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(200,255,246,.34);transition:background .2s,transform .2s;}
+.q-opt .ql{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:900;color:#042a33;background:rgba(255,255,255,.85);}
+.q-opt:hover{background:rgba(255,255,255,.2);transform:translateX(4px);}
+.q-opt.right{background:rgba(61,255,160,.28);border-color:#3dffa0;}
+.q-opt.right .ql{background:#3dffa0;}
+.q-opt.wrong{background:rgba(255,120,110,.24);border-color:#ff8a7a;}
+.q-opt.wrong .ql{background:#ff8a7a;}
+.q-exp{display:none;font-size:21px;line-height:1.5;padding:16px 22px;border-radius:18px;background:rgba(255,224,102,.14);border:1px solid rgba(255,224,102,.4);color:#fff3c4;font-weight:700;}
+.q-exp.show{display:block;animation:revIn .4s both;}
+.q-foot{display:flex;align-items:center;gap:16px;}
+.q-hint{flex:1;font-size:17px;font-weight:800;color:rgba(255,255,255,.72);}
+.q-hint.ok{color:#c6ff5e;}
+.q-hint.no{color:#ffb4a8;}
+
+/* 原文页：整节可点，跳转到逐句品读 */
+.stanzas .stanza.clickable{cursor:pointer;transition:transform .22s,box-shadow .22s;}
+.stanzas .stanza.clickable:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,20,26,.45);}
+.stanza.clickable::after{content:"点我逐句品读 →";position:absolute;right:18px;top:16px;font-size:13px;font-weight:900;color:#c6ff5e;opacity:.9;}
+.stanzas .stanza{position:relative;}
+
+/* ---------- 手机 / 触屏：完全不透明入场，避免任何闪烁 ---------- */
+@media (pointer:coarse){
+  .slide.is-active .inner{animation:none;}
+  .slide.is-active .bg img{animation:none;}
+  .aura{display:none;}
+  [data-anim]{opacity:1;transform:none;}
+  .slide.is-active [data-anim]{animation:riseT .45s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s);}
+  .line-btn.on::after,.deep-card.flash::after{display:none;}
+  .dc-mask span{animation:none;}
+  .deep-card:not(.masked) .dc-reveal{animation:none;}
+  .glass{box-shadow:0 10px 24px rgba(0,18,24,.32),inset 0 1px 0 rgba(255,255,255,.58);}
+}
+
 </style>
 </head>
 <body>
@@ -506,7 +667,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
 <div id="stage">
 
   <!-- ===== 0 封面 ===== -->
-  <section class="slide cover" data-slide="0" data-title="封面" data-note="20" style="--bgblur:url(assets/img/blur/cover.jpg)">
+  <section class="slide cover" data-slide="0" data-title="封面" data-note="20" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABwAEBQYBAgMI/8QALhAAAQMDAgQEBgMBAAAAAAAAAQACAwQFEQYhEjFBoQcTIpEWMkJDUXEUFYFh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EAB8RAAMAAgIDAQEAAAAAAAAAAAABAgMRBBMSITFBUf/aAAwDAQACEQMRAD8AEX9S/wDBWDanjoiY3S7jtwdl1+DnvGRH2XR7keV7mCp9teOi4uoXDoihU6RkZ9vsouo0y9ufQfZHOWWX3g+dSOHRc3Ux/CuNRYnM+hMZLQ5v0piaZazIrLqcjokKYcOTzVgkt22OFNpLe5o5ItBLKiEFPkrJp8jbmpDyAX8I5qRt9pdI8EsJVNIPsK8KCQjPCVydTuYdwrtV0jIWYDMH9KBqKUvccNVL2F2HrSPTcZPyhPoNPRNGCwJ9RVDH9QpWJjXcl5is1BxgkrNVpmGQfIPZQtZpGMg4YPZEV0Awmk1O3fIUnkUiXxkwTV2jQScM7KDq9HubnDOyM09PHvkBRlVTQb+kLVHMox3xf4BiTSTsnLOyi7vp/wDiUz3luMBGeahicdmhVzWNmD7VKY278JWieY2LnBWzz7RvbJdDF/3CKen7LB5AfI0ckN7RZqn4hdlhxxouwW6eOlaG7bJzzetbNefH40miuX63weYQzH+KvPt7GE5Cuk1peXF0jsqKrqONpxlMjJ60LeRF3oPEOGNwzIPdWy1eIlLJwgvHuvKlPfJGuyXFWOz6nEbxxPK5+Tiz9NK8pPUkuuqMRZ4goeq8QaYE4cEHfiuCWIDj3/a4vu0D2k+Z3SFgX6DkzWgqz+IdNvlwTGfXlM8ZDghPPXwE5M3dMai908DTiTP+pnVC+C5q6/Asu15CORTK5a3inpnsJByEH5tTsGeEqPn1M9+QHFEsa/g1RTLrTXqmhubpSGjfKsFTrinbEAHtG35QXmu73EuDjlNJLhPJ9w+6b47GPE6+hXq9cQkH1hQNVq+JzieJD11TIebytOJzupTJWiLjyT9Pb2ubkldWsEDtkkkp09kMSXN8Q9IKZTXyo3AcQkkilJjJlDSS7VD+byuD6yV/NxKSSYkg9I0Erj1WheSeaSStFiLiscRSSVkEeWVqHkJJKBI//9k=)">
     <div class="bg"><img src="assets/img/web/cover.jpg" alt="向晚春风与少年"><div class="tint"></div><div class="veil veil-cover"></div></div>
     <div class="inner">
       <div class="cover-top" data-anim style="--d:.05s">
@@ -547,7 +708,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   </section>
 
   <!-- ===== 1 场景引入 ===== -->
-  <section class="slide" data-slide="1" data-title="场景引入" data-note="40" style="--bgblur:url(assets/img/blur/water.jpg)">
+  <section class="slide" data-slide="1" data-title="场景引入" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABwACBAUGAwEI/8QALxAAAQMDAgQFAwQDAAAAAAAAAQACAwQFEQaRIUFCURIUIzEyE4GhFTNDcRZhYv/EABkBAAIDAQAAAAAAAAAAAAAAAAEDAAIEBf/EACIRAAICAgEEAwEAAAAAAAAAAAABAhEDBEESEzFRBRUiYf/aAAwDAQACEQMRAD8A+fm0bjyTxQu7FamO0Z6VKhsLpPZi6No4TymOFC7sntt7zyW7i0rI7+M7KfT6Oe4/tnZBzigd4HLbZIekrs20Su6SinT6JLsen+Fa02hCcen+Et54ondYH4rDK7oKlxabmPQUaabQQBGY/wAK3pdCRjGYxslS24oKmwFR6UqHezDspkOjJ34JYUfqfRUAA9MbKczRkIHCMbJL3UG5Hz83Rr2j4HZdP8TkaPgUe36Rgb0DZRJ9O0zOBDQqrcTKtyAtTy0meJCuaCooW4y5qFUVfMT8zup0FdOP5DutbhfIiTUfIZKavt4xktVpBcrcAOLUF4LhPkeod1YwXOYY9Q7pMte+REtqMQyQ3igaeHhVlT3yiA4eFBiG6yDGXlT6e8uHu87pMtX+ivsIrgMLdQU2cDClx3+AjhhCWnvbRjL/AMqygv8AEMZeN1nnrFo/JQClFfISeSnC/UzIskhDCm1DSkgOlA+6sZ71b/KnM7c47rO8FM1YttT8GgumsaaPxBrgsVddZF0h8MnD+1lL7eqcyO8E2fusfX3U+Ilsh3WrDgig9/qdUY2PIPupUbyOarG1K6sqv9rS7Hyx2XtLJ3crGNwx8lmI63w81KZcjj5Jcuv2Zp4L4NNHJ/0uokOeDllxc3DqTxdXDqVf37EvUXo0z5pAOD1zNROfaQqhbee7l4+8Hk5CpkWslwXn16kH907pOqKlwwZ3Y/tZ194cepM/WXDqU6JMdHFJeC3na4nLpCfuosjWc3ZVVNdHP6lGdXuPUrLGx0cUirDyvRIUklqOg0O+s5PE7gEklKA0heZf3S8w880kkKB0o88w8c175h55pJKUSkNdM7ummZ3dJJGgpIX1SUx0hykkpRZJH//Z)">
     <div class="bg"><img src="assets/img/web/water.jpg" alt="绿潮"><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -597,67 +758,8 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     </div>
   </section>
 
-  <!-- ===== 2 作者背景 ===== -->
-  <section class="slide" data-slide="2" data-title="介绍作者背景" data-note="60" style="--bgblur:url(assets/img/blur/lake.jpg)">
-    <div class="bg"><img src="assets/img/web/lake.jpg" alt="蒙自南湖"><div class="tint"></div><div class="veil veil-left"></div></div>
-    <div class="inner">
-      <div class="s-head">
-        <span class="kicker" data-anim>02 · <b>介绍作者</b></span>
-        <h2 class="title" data-anim style="--d:.08s">这位<span class="grad">「20 岁大佬」</span>是谁？</h2>
-      </div>
-      <div class="s2-grid">
-        <div class="s2-left" data-anim style="--d:.16s">
-          <div class="glass portrait tilt">
-            <div class="ph photo-reveal" id="authorPhoto">
-              <img src="assets/img/web/mudan.jpg" alt="穆旦（查良铮）真实照片">
-              <button class="photo-mask" id="photoMask" aria-label="点击揭晓穆旦真实照片">
-                <div class="qm">?</div>
-                <div class="mt">点一下，揭晓真实照片</div>
-                <div class="ms">穆旦（查良铮）· 历史照片 · 1918—1977</div>
-              </button>
-            </div>
-            <div class="portrait-cap"><span>穆旦 · 青年时期真实照片</span><span>1918—1977</span></div>
-          </div>
-        </div>
-        <div class="s2-right">
-          <div class="glass name-banner" data-anim style="--d:.2s">
-            <div class="big">穆旦</div>
-            <div class="sub"><b>原名 查良铮</b> ｜ 1918—1977<br>诗人 · 翻译家 · 九叶诗派代表 ｜ 天津出生，祖籍浙江海宁</div>
-          </div>
-          <div class="facts">
-            <div class="glass fact" data-anim style="--d:.28s">
-              <div class="ico">🎂</div>
-              <div><h4>写《我看》时才 20 岁</h4><p>1938 年 6 月，云南蒙自，<b>西南联大</b>外文系学生。</p></div>
-            </div>
-            <div class="glass fact" data-anim style="--d:.34s">
-              <div class="ico">🎓</div>
-              <div><h4>清华 → 西南联大</h4><p>1935 年考入<b>清华大学外文系</b>，抗战爆发后随校南迁。</p></div>
-            </div>
-            <div class="glass fact" data-anim style="--d:.4s">
-              <div class="ico">📖</div>
-              <div><h4>九叶诗派代表</h4><p>中国现代主义诗歌的重要诗人，专家推为<b>“现代诗歌第一人”</b>。</p></div>
-            </div>
-            <div class="glass fact" data-anim style="--d:.46s">
-              <div class="ico">🌍</div>
-              <div><h4>翻译界天花板</h4><p>把<b>普希金、拜伦、雪莱、济慈</b>都带进了中文世界。</p></div>
-            </div>
-          </div>
-          <div class="glass cool-fact" data-anim style="--d:.54s">
-            <span class="tag lime">冷知识</span>
-            <span>他和写武侠的<b>金庸（查良镛）</b>同属海宁查家，是同族兄弟 —— 一个写诗，一个写江湖。</span>
-          </div>
-        </div>
-      </div>
-      <div class="s2-foot" data-anim style="--d:.62s">
-        <button class="listen" data-audio="assets/audio/narr_1_author.mp3" data-label="作者介绍 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
-        <button class="btn-note" data-note="15">✍️ 记笔记 15s</button>
-        <span class="small">记关键词：<b>20 岁 · 西南联大 · 九叶诗派 · 翻译家</b></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 3 朗诵欣赏（音频 + 风景画面） ===== -->
-  <section class="slide" data-slide="3" data-title="播放朗诵视频（音频+风景画面）" data-note="80" style="--bgblur:url(assets/img/blur/clouds.jpg)">
+  <!-- ===== 2 朗诵欣赏（音频 + 风景画面） ===== -->
+  <section class="slide" data-slide="2" data-title="播放朗诵视频（音频+风景画面）" data-note="80" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAYAAgUDBwH/xAAoEAABBAIBAwMEAwAAAAAAAAABAAIDBAURIQYSMSJBURNSkaEjMkL/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EAB8RAAMBAAEEAwAAAAAAAAAAAAABAhESAyExQRNRYf/aAAwDAQACEQMRAD8A8ZEJHsurIT8LTbVa7wioMZ3jhXbONPDHbEV1bWLltMxPcdaRtfp6Z/LWnSR2kOqRkVsc548Kz8M8nYBTfSwkkbdOYiDjS08sUuZn10hKZiH65CrJjiONJ0OLkedNYVYdOSlvcWFMr+yVddMR2Yx7joBFRYV45cNJsZjY679vAGkHk7kUXpZrhZ2/QJvWYFqgIIiUv2W+orcvXXTAtCyX1pJDvSaf0vvYIhdI32KPrWHsKowxj4Xdpj+QnZzfIH1bTe4FybsJkK3aA4BJUX09/wBgjq8gjIIfpSudEq0z1GlHVn0fStJuArzN7gAvOKOafAR/J+01Y7q1jIu10g/K56lrwRZtHC14DvQ4QOUsVasBaNbQFzqhjwe2QflL97ICzvb/ANoKW/IEZuWtunkcI1lHHPmBc8o6QAO33BUdIQNBwXQu3gsrwzhiA5yj6DY+OES6VzTw4LhI57zy5MM7bPOxm5R7lXbnJfuKwhIujJAOVTReIwR5iwfBKNhydt2tEpdiuBiMhy4Z7LaheI1U5b02tEpgx+NyFgbDiEm4/qdsJGwEyUuu44W8EBRrfRnIdfo36wPqJWHYuX4t7LkVe66ZLvZBWHc6pjlB0AjKfsyktPnLcfklBu6onB0XFZ1nLiXfCzJZw87CpiCpGE9TTH/SqepZvuS0ZCqmY/KwVIMHlWa8lRRYudA4r615UUQEZcSEK313j3KiiwMIJXO8kr65xUUWAcnOKoSVFEQlS8qhcVFERj//2Q==)">
     <div class="bg"><img src="assets/img/web/clouds.jpg" alt="晚霞"><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -717,8 +819,67 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     </div>
   </section>
 
+  <!-- ===== 3 作者背景 ===== -->
+  <section class="slide" data-slide="3" data-title="介绍作者背景" data-note="60" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQACAwQGBwgB/8QAKBAAAQQCAgICAgEFAAAAAAAAAQACAwQFERIhBhMiMQcyFCNBQlFx/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQMABAUCBv/EACERAAICAwACAgMAAAAAAAAAAAABAhEDEiEEMRNhIkFR/9oADAMBAAIRAxEAPwBjYZonggFHsVISP6iLjCRuP9lOzCBregreTLCXDzMdo9Kvrhn6CGZTC+5h4dou/GPiPx2kGSsGnBSMdXcWLlm2Ws0c/tYd8LzsIZbZ6mkLZ52QN30sTlZwAUPK8zaOojD49S2QGsTNBIKEXYgfkrlo8+wUOtT/AA4rPTt2acY0uAudvy0rdSi+QDQUJbyO1osG1mgX/Su4kc5G0gdPh5CzsFBLlGWm4uLTpdJkdVdoEhDM5Xpz1/iW7T3jpWhWHO9tWuHpQYdze1KaZjbpB7Xn9KNuw9qoH8i1Se3DSxluWm0aH+P32FRyU1arES8gFAZvyJVc4hpCynkfk7rpPB/X/Ux5ZITKEReTZSJ5dwKw1yz79gFW71znE7btlAYrHKcjaUk5dYYxGyksOih10ce1euOPs6VC24uZ2FYxxbGxXSgbPFwBWow0sPo3I7XSyc9WR45tadBSQ5Aws4EkEJ/6HuFhzJWHe4+px0qLn2H/AG4qicrpRuycjv1CO0iLF9HX7PjuTj/YP0h1zGXImfTgvQNivQm/was75Dhar6j/AEsby0qsfIb9oqfH9nC2MsMl+RKbdtyN62tBkPHr7ZnljDraymXpXqzzzYU1rbtBUO+ynPfd2CVHUPOTltQOhfINuGlC2V0B6R1VDdP4FbRbx2hzpPdtoCa+6XjW0qrgCSUYNxXA6GgxUVOSk6OQDnpZbL44Qzucz9donE8h2wU+wGzs07S5UqY2PAJUxwsq4cS2H/SiBfWkIjKvQxzzDkSu7s7+Sj0NDl5ifsp8+Uk499pJJ3xx29GK5uvZSfZ9gJLAsp5BFHYDtsCSSsQgqfBE5NUc4zLv4zyGBZ6e47vpJJU2lZteO/wRVNp204XntHSSSjRaQ8ZaVg6X1mTllOkkkNUSXo+OsPDt7VyLKyxxgBJJGkJP/9k=)">
+    <div class="bg"><img src="assets/img/web/lake.jpg" alt="蒙自南湖"><div class="tint"></div><div class="veil veil-left"></div></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>02 · <b>介绍作者</b></span>
+        <h2 class="title" data-anim style="--d:.08s">这位<span class="grad">「20 岁大佬」</span>是谁？</h2>
+      </div>
+      <div class="s2-grid">
+        <div class="s2-left" data-anim style="--d:.16s">
+          <div class="glass portrait tilt">
+            <div class="ph photo-reveal" id="authorPhoto">
+              <img src="assets/img/web/mudan.jpg" alt="穆旦（查良铮）真实照片">
+              <button class="photo-mask" id="photoMask" aria-label="点击揭晓穆旦真实照片">
+                <div class="qm">?</div>
+                <div class="mt">点一下，揭晓真实照片</div>
+                <div class="ms">穆旦（查良铮）· 历史照片 · 1918—1977</div>
+              </button>
+            </div>
+            <div class="portrait-cap"><span>穆旦 · 青年时期真实照片</span><span>1918—1977</span></div>
+          </div>
+        </div>
+        <div class="s2-right">
+          <div class="glass name-banner" data-anim style="--d:.2s">
+            <div class="big">穆旦</div>
+            <div class="sub"><b>原名 查良铮</b> ｜ 1918—1977<br>诗人 · 翻译家 · 九叶诗派代表 ｜ 天津出生，祖籍浙江海宁</div>
+          </div>
+          <div class="facts">
+            <div class="glass fact" data-anim style="--d:.28s">
+              <div class="ico">🎂</div>
+              <div><h4>写《我看》时才 20 岁</h4><p>1938 年 6 月，云南蒙自，<b>西南联大</b>外文系学生。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.34s">
+              <div class="ico">🎓</div>
+              <div><h4>清华 → 西南联大</h4><p>1935 年考入<b>清华大学外文系</b>，抗战爆发后随校南迁。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.4s">
+              <div class="ico">📖</div>
+              <div><h4>九叶诗派代表</h4><p>中国现代主义诗歌的重要诗人，专家推为<b>“现代诗歌第一人”</b>。</p></div>
+            </div>
+            <div class="glass fact" data-anim style="--d:.46s">
+              <div class="ico">🌍</div>
+              <div><h4>翻译界天花板</h4><p>把<b>普希金、拜伦、雪莱、济慈</b>都带进了中文世界。</p></div>
+            </div>
+          </div>
+          <div class="glass cool-fact" data-anim style="--d:.54s">
+            <span class="tag lime">冷知识</span>
+            <span>他和写武侠的<b>金庸（查良镛）</b>同属海宁查家，是同族兄弟 —— 一个写诗，一个写江湖。</span>
+          </div>
+        </div>
+      </div>
+      <div class="s2-foot" data-anim style="--d:.62s">
+        <button class="listen" data-audio="assets/audio/narr_1_author.mp3" data-label="作者介绍 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+        <button class="btn-note" data-note="15">✍️ 记笔记 15s</button>
+        <span class="small">记关键词：<b>20 岁 · 西南联大 · 九叶诗派 · 翻译家</b></span>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 4 诗歌原文 ===== -->
-  <section class="slide" data-slide="4" data-title="诗歌原文" data-note="30" style="--bgblur:url(assets/img/blur/water.jpg)">
+  <section class="slide" data-slide="4" data-title="诗歌原文" data-note="30" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABwACBAUGAwEI/8QALxAAAQMDAgQFAwQDAAAAAAAAAQACAwQFEQaRIUFCURIUIzEyE4GhFTNDcRZhYv/EABkBAAIDAQAAAAAAAAAAAAAAAAEDAAIEBf/EACIRAAICAgEEAwEAAAAAAAAAAAABAhEDBEESEzFRBRUiYf/aAAwDAQACEQMRAD8A+fm0bjyTxQu7FamO0Z6VKhsLpPZi6No4TymOFC7sntt7zyW7i0rI7+M7KfT6Oe4/tnZBzigd4HLbZIekrs20Su6SinT6JLsen+Fa02hCcen+Et54ondYH4rDK7oKlxabmPQUaabQQBGY/wAK3pdCRjGYxslS24oKmwFR6UqHezDspkOjJ34JYUfqfRUAA9MbKczRkIHCMbJL3UG5Hz83Rr2j4HZdP8TkaPgUe36Rgb0DZRJ9O0zOBDQqrcTKtyAtTy0meJCuaCooW4y5qFUVfMT8zup0FdOP5DutbhfIiTUfIZKavt4xktVpBcrcAOLUF4LhPkeod1YwXOYY9Q7pMte+REtqMQyQ3igaeHhVlT3yiA4eFBiG6yDGXlT6e8uHu87pMtX+ivsIrgMLdQU2cDClx3+AjhhCWnvbRjL/AMqygv8AEMZeN1nnrFo/JQClFfISeSnC/UzIskhDCm1DSkgOlA+6sZ71b/KnM7c47rO8FM1YttT8GgumsaaPxBrgsVddZF0h8MnD+1lL7eqcyO8E2fusfX3U+Ilsh3WrDgig9/qdUY2PIPupUbyOarG1K6sqv9rS7Hyx2XtLJ3crGNwx8lmI63w81KZcjj5Jcuv2Zp4L4NNHJ/0uokOeDllxc3DqTxdXDqVf37EvUXo0z5pAOD1zNROfaQqhbee7l4+8Hk5CpkWslwXn16kH907pOqKlwwZ3Y/tZ194cepM/WXDqU6JMdHFJeC3na4nLpCfuosjWc3ZVVNdHP6lGdXuPUrLGx0cUirDyvRIUklqOg0O+s5PE7gEklKA0heZf3S8w880kkKB0o88w8c175h55pJKUSkNdM7ummZ3dJJGgpIX1SUx0hykkpRZJH//Z)">
     <div class="bg"><img src="assets/img/web/water.jpg" alt="绿潮"><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -731,30 +892,30 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
           <button class="listen" data-audio="assets/audio/poem_recite.mp3" data-label="全诗朗诵 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听整首朗诵</button>
           <span class="tag">1938 年 6 月 · 云南蒙自</span>
         </div>
-        <span class="small">高亮词 = 等会儿要考的意象和关键词</span>
+        <span class="small">点任意一节 → 进入该节逐句品读　｜　高亮词 = 等会儿要考的考点</span>
       </div>
       <div class="stanzas">
-        <div class="glass stanza" data-anim style="--d:.2s">
+        <div class="glass stanza clickable" role="button" tabindex="0" data-goto-stanza="1" data-anim style="--d:.2s">
           <div class="no">01</div>
           <div class="lines">我看一阵向晚的<span class="hl y">春风</span><br>悄悄<span class="hl">揉过</span>丰润的青草，<br>我看它们<span class="hl">低首又低首</span>，<br>也许远水荡起了一片<span class="hl c">绿潮</span>；</div>
           <div class="note">镜头① 春风 · 青草 · 绿潮</div>
         </div>
-        <div class="glass stanza" data-anim style="--d:.27s">
+        <div class="glass stanza clickable" role="button" tabindex="0" data-goto-stanza="2" data-anim style="--d:.27s">
           <div class="no">02</div>
           <div class="lines">我看飞鸟平展着翅翼<br>静静<span class="hl">吸入</span>深远的晴空里，<br>我看流云慢慢地<span class="hl">红晕</span><br>无意<span class="hl">沉醉</span>了凝望它的大地。</div>
           <div class="note">镜头② 飞鸟 · 晴空 · 流云 · 大地</div>
         </div>
-        <div class="glass stanza" data-anim style="--d:.34s">
+        <div class="glass stanza clickable" role="button" tabindex="0" data-goto-stanza="3" data-anim style="--d:.34s">
           <div class="no">03</div>
           <div class="lines">哦，逝去的多少<span class="hl y">欢乐和忧戚</span>，<br>我枉然在你的心胸里描画！<br>哦！多少年来你<span class="hl">丰润的生命</span><br>永在寂静的谐奏里<span class="hl c">勃发</span>。</div>
           <div class="note">由景入情：“你” = 大自然</div>
         </div>
-        <div class="glass stanza" data-anim style="--d:.41s">
+        <div class="glass stanza clickable" role="button" tabindex="0" data-goto-stanza="4" data-anim style="--d:.41s">
           <div class="no">04</div>
           <div class="lines">也许远古的哲人怀着<span class="hl">热望</span>，<br>曾向你舒出咏赞的叹息，<br>如今却只见他<span class="hl c">生命的静流</span><br>随着季节的起伏而飘逸。</div>
           <div class="note">由情入理：哲人 · 生命的静流</div>
         </div>
-        <div class="glass stanza" data-anim style="--d:.48s">
+        <div class="glass stanza clickable" role="button" tabindex="0" data-goto-stanza="5" data-anim style="--d:.48s">
           <div class="no">05</div>
           <div class="lines"><span class="hl y">去吧，去吧</span>，哦生命的飞奔，<br>叫天风挽你坦荡地漫游，<br>像<span class="hl">鸟的歌唱，云的流盼，树的摇曳</span>；<br>哦，<span class="hl c">让我的呼吸与自然合流</span>！<br>让欢笑和哀愁洒向我心里，<br>像季节<span class="hl">燃起花朵</span>又把它吹熄。</div>
           <div class="note">生命宣言：物我合流</div>
@@ -763,181 +924,738 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     </div>
   </section>
 
-  <!-- ===== 5 解读 1-2 节 ===== -->
-  <section class="slide" data-slide="5" data-title="解读 1–2 节：穆旦的运镜" data-note="60" style="--bgblur:url(assets/img/blur/cover.jpg)">
+    <section class="slide st-ov" data-slide="5" data-stanza="1" data-title="第 1 节 · 逐句品读" data-note="50" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABwAEBQYBAgMI/8QALhAAAQMDAgQEBgMBAAAAAAAAAQACAwQFEQYhEjFBoQcTIpEWMkJDUXEUFYFh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EAB8RAAMAAgIDAQEAAAAAAAAAAAABAgMRBBMSITFBUf/aAAwDAQACEQMRAD8AEX9S/wDBWDanjoiY3S7jtwdl1+DnvGRH2XR7keV7mCp9teOi4uoXDoihU6RkZ9vsouo0y9ufQfZHOWWX3g+dSOHRc3Ux/CuNRYnM+hMZLQ5v0piaZazIrLqcjokKYcOTzVgkt22OFNpLe5o5ItBLKiEFPkrJp8jbmpDyAX8I5qRt9pdI8EsJVNIPsK8KCQjPCVydTuYdwrtV0jIWYDMH9KBqKUvccNVL2F2HrSPTcZPyhPoNPRNGCwJ9RVDH9QpWJjXcl5is1BxgkrNVpmGQfIPZQtZpGMg4YPZEV0Awmk1O3fIUnkUiXxkwTV2jQScM7KDq9HubnDOyM09PHvkBRlVTQb+kLVHMox3xf4BiTSTsnLOyi7vp/wDiUz3luMBGeahicdmhVzWNmD7VKY278JWieY2LnBWzz7RvbJdDF/3CKen7LB5AfI0ckN7RZqn4hdlhxxouwW6eOlaG7bJzzetbNefH40miuX63weYQzH+KvPt7GE5Cuk1peXF0jsqKrqONpxlMjJ60LeRF3oPEOGNwzIPdWy1eIlLJwgvHuvKlPfJGuyXFWOz6nEbxxPK5+Tiz9NK8pPUkuuqMRZ4goeq8QaYE4cEHfiuCWIDj3/a4vu0D2k+Z3SFgX6DkzWgqz+IdNvlwTGfXlM8ZDghPPXwE5M3dMai908DTiTP+pnVC+C5q6/Asu15CORTK5a3inpnsJByEH5tTsGeEqPn1M9+QHFEsa/g1RTLrTXqmhubpSGjfKsFTrinbEAHtG35QXmu73EuDjlNJLhPJ9w+6b47GPE6+hXq9cQkH1hQNVq+JzieJD11TIebytOJzupTJWiLjyT9Pb2ubkldWsEDtkkkp09kMSXN8Q9IKZTXyo3AcQkkilJjJlDSS7VD+byuD6yV/NxKSSYkg9I0Erj1WheSeaSStFiLiscRSSVkEeWVqHkJJKBI//9k=);--emo:#c6ff5e">
     <div class="bg"><img src="assets/img/web/cover.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
     <div class="inner">
       <div class="s-head">
-        <span class="kicker" data-anim>05 · <b>解读诗歌内容（1–2 节）</b></span>
-        <h2 class="title" data-anim style="--d:.08s">前两节：一个 20 岁的<span class="grad">「野生摄影师」</span> 🎬</h2>
+        <span class="kicker" data-anim>第 1 节 · <b>逐句品读</b><em class="st-no">01 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">春风与青草 <span class="grad">· 镜头从脚下起</span></h2>
       </div>
-      <div class="shots">
-        <div class="glass shot" data-anim style="--d:.16s">
-          <div class="ph"><img src="assets/img/web/wind.jpg" alt="春风揉草"><span class="cam">特写 · 慢镜头</span></div>
-          <h4><span class="q">“悄悄揉过丰润的青草”</span></h4>
-          <p><b>“揉”</b>把春风写成温柔的手；<b>“低首又低首”</b>写出青草在风里一浪一浪地摇晃 —— <b>拟人</b>。</p>
+      <div class="ov-grid">
+        <div class="ov-lines glass" data-anim style="--d:.14s">
+          <button class="line-btn on" data-line="1"><span class="ln">01</span><span class="lt">我看一阵向晚的<span class="hl">春风</span></span><span class="ln-emo">期待 · 惊喜</span></button>
+          <button class="line-btn" data-line="2"><span class="ln">02</span><span class="lt">悄悄<span class="hl">揉过</span>丰润的青草，</span><span class="ln-emo">轻柔 · 怜爱</span></button>
+          <button class="line-btn" data-line="3"><span class="ln">03</span><span class="lt">我看它们<span class="hl">低首又低首</span>，</span><span class="ln-emo">沉醉 · 谦逊</span></button>
+          <button class="line-btn" data-line="4"><span class="ln">04</span><span class="lt">也许远水荡起了一片<span class="hl">绿潮</span>；</span><span class="ln-emo">遐想 · 辽阔</span></button>
+          <div class="ov-hint">👆 点任意一句 → 右边立刻显示它的情感 · 手法 · 赏析</div>
         </div>
-        <div class="glass shot" data-anim style="--d:.23s">
-          <div class="ph"><img src="assets/img/web/water.jpg" alt="远水绿潮"><span class="cam">大远景 · 航拍</span></div>
-          <h4><span class="q">“远水荡起了一片绿潮”</span></h4>
-          <p>把起伏的草地比作涌动的<b>“绿潮”</b> —— <b>比喻</b>，写出草原的辽阔、涌动和生命力。</p>
-        </div>
-        <div class="glass shot" data-anim style="--d:.3s">
-          <div class="ph"><img src="assets/img/web/birds.jpg" alt="飞鸟入空"><span class="cam">仰拍 · 跟镜头</span></div>
-          <h4><span class="q">“静静吸入深远的晴空里”</span></h4>
-          <p>一个<b>“吸”</b>字最绝：天空像有吸引力，把飞鸟轻轻吸进去，写出晴空的<b>深邃</b>与飞鸟的<b>自由</b>。</p>
-        </div>
-        <div class="glass shot" data-anim style="--d:.37s">
-          <div class="ph"><img src="assets/img/web/clouds.jpg" alt="流云红晕"><span class="cam">延时摄影</span></div>
-          <h4><span class="q">“流云慢慢地红晕”</span></h4>
-          <p>云像害羞的人慢慢红了脸，大地也看得<b>“沉醉”</b> —— <b>拟人</b>，把晚霞写活了，画面温柔又浪漫。</p>
+        <div class="ov-panel glass" data-anim style="--d:.22s">
+          <div class="op-emo"><span class="lbl">情感</span><b>期待 · 惊喜</b></div><div class="op-quote">我看一阵向晚的<span class="hl">春风</span></div><div class="op-tech"><span class="lbl">手法</span><i>起笔“我看”</i><i>视觉</i></div><div class="op-ana">诗一开头就递来一个“看”字——不说“我想”，只说“我看”。这是把镜头举起来了：向晚时分，一阵春风正从他眼前经过。</div><div class="op-note">✍️ <b>笔记</b>：“我看”＝举起镜头，全诗由“看”领起。</div><div class="op-read">🎙 <b>朗读</b>：“我看”轻起，像忽然抬头</div>
         </div>
       </div>
-      <div class="glass shots-foot" data-anim style="--d:.46s">
-        <div class="flow"><span>草地</span><i>→</i><span>远水</span><i>→</i><span>晴空</span><i>→</i><span>流云 · 大地</span><i>｜</i><b>视角由低到高，自由切换</b></div>
-        <div class="row">
-          <span class="tag green">画面：生机勃勃</span>
-          <span class="tag lime">情感：欢喜 · 沉醉</span>
-        </div>
-      </div>
-      <div class="s7-foot mt14" data-anim style="--d:.54s">
-        <button class="listen" data-audio="assets/audio/narr_2_scene.mp3" data-label="1–2 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
-        <span class="small">小结：一切景语皆情语 —— 他拍的哪里是春天，是<b>活着的生命</b>。</span>
+      <div class="ov-foot" data-anim style="--d:.3s">
+        <button class="mystery" data-mystery><i>🤔 本节情感是什么？点我揭晓</i><span>轻柔 · 喜爱 · 遐想</span></button>
+        <button class="listen" data-audio="assets/audio/narr_2_scene.mp3" data-label="第 1–2 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听本节讲解</button>
+        <button class="btn-note" data-note="40">✍️ 记笔记 40s</button>
+        <button class="btn-ghost" data-goto="6">进入逐句精讲 →</button>
       </div>
     </div>
   </section>
 
-  <!-- ===== 6 解读 3-4 节 ===== -->
-  <section class="slide" data-slide="6" data-title="解读 3–4 节：诗人上高度了" data-note="50" style="--bgblur:url(assets/img/blur/emo.jpg)">
-    <div class="bg"><img src="assets/img/web/emo.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+  <section class="slide st-deep" data-slide="6" data-stanza="1" data-title="第 1 节 · 逐句精讲 ①" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABwAEBQYBAgMI/8QALhAAAQMDAgQEBgMBAAAAAAAAAQACAwQFEQYhEjFBoQcTIpEWMkJDUXEUFYFh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EAB8RAAMAAgIDAQEAAAAAAAAAAAABAgMRBBMSITFBUf/aAAwDAQACEQMRAD8AEX9S/wDBWDanjoiY3S7jtwdl1+DnvGRH2XR7keV7mCp9teOi4uoXDoihU6RkZ9vsouo0y9ufQfZHOWWX3g+dSOHRc3Ux/CuNRYnM+hMZLQ5v0piaZazIrLqcjokKYcOTzVgkt22OFNpLe5o5ItBLKiEFPkrJp8jbmpDyAX8I5qRt9pdI8EsJVNIPsK8KCQjPCVydTuYdwrtV0jIWYDMH9KBqKUvccNVL2F2HrSPTcZPyhPoNPRNGCwJ9RVDH9QpWJjXcl5is1BxgkrNVpmGQfIPZQtZpGMg4YPZEV0Awmk1O3fIUnkUiXxkwTV2jQScM7KDq9HubnDOyM09PHvkBRlVTQb+kLVHMox3xf4BiTSTsnLOyi7vp/wDiUz3luMBGeahicdmhVzWNmD7VKY278JWieY2LnBWzz7RvbJdDF/3CKen7LB5AfI0ckN7RZqn4hdlhxxouwW6eOlaG7bJzzetbNefH40miuX63weYQzH+KvPt7GE5Cuk1peXF0jsqKrqONpxlMjJ60LeRF3oPEOGNwzIPdWy1eIlLJwgvHuvKlPfJGuyXFWOz6nEbxxPK5+Tiz9NK8pPUkuuqMRZ4goeq8QaYE4cEHfiuCWIDj3/a4vu0D2k+Z3SFgX6DkzWgqz+IdNvlwTGfXlM8ZDghPPXwE5M3dMai908DTiTP+pnVC+C5q6/Asu15CORTK5a3inpnsJByEH5tTsGeEqPn1M9+QHFEsa/g1RTLrTXqmhubpSGjfKsFTrinbEAHtG35QXmu73EuDjlNJLhPJ9w+6b47GPE6+hXq9cQkH1hQNVq+JzieJD11TIebytOJzupTJWiLjyT9Pb2ubkldWsEDtkkkp09kMSXN8Q9IKZTXyo3AcQkkilJjJlDSS7VD+byuD6yV/NxKSSYkg9I0Erj1WheSeaSStFiLiscRSSVkEeWVqHkJJKBI//9k=);--emo:#c6ff5e">
+    <div class="bg"><img src="assets/img/web/cover.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
     <div class="inner">
-      <div class="s-head">
-        <span class="kicker" data-anim>06 · <b>解读诗歌内容（3–4 节）</b></span>
-        <h2 class="title" data-anim style="--d:.08s">画风突变：诗人开始<span class="grad">「上高度」</span>了 🤯</h2>
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 1 节 · <b>逐句精讲 ①</b><em class="st-no">第 1–2 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">春风与青草 · <span class="grad">逐字拆解</span></h2>
       </div>
-      <div class="s6-grid">
-        <div class="glass stanza-card" data-anim style="--d:.16s">
-          <div class="st-top"><span class="st-no">第 3 节</span><span class="tag lime">由景入情</span></div>
-          <div class="quote">哦，<span class="hl y">逝去的多少欢乐和忧戚</span>，<br>我枉然在<span class="hl">你的心胸</span>里描画！<br>哦！多少年来你<span class="hl c">丰润的生命</span><br>永在寂静的谐奏里<span class="hl c">勃发</span>。</div>
-          <div class="annots">
-            <div><span class="k">你</span><span>指<b>大自然</b>：它包容一切，欢乐和忧愁都能装下。</span></div>
-            <div><span class="k">对比</span><span>“欢乐”与“忧戚”相反相成，是人生真实的况味。</span></div>
-            <div><span class="k">枉然</span><span>不是摆烂，是“留不住”的叹息：美好的情感总会逝去。</span></div>
-            <div><span class="k v">勃发</span><span>生命在寂静中照样蓬勃生长 —— 自然给人安慰与力量。</span></div>
-          </div>
-          <div class="card-foot">💡 关键词：<b>包容 · 矛盾 · 叹息 · 勃发</b></div>
-        </div>
-        <div class="glass stanza-card" data-anim style="--d:.25s">
-          <div class="st-top"><span class="st-no">第 4 节</span><span class="tag cyan">由情入理</span></div>
-          <div class="quote">也许<span class="hl y">远古的哲人</span>怀着热望，<br>曾向你舒出咏赞的叹息，<br>如今却只见他<span class="hl c">生命的静流</span><br>随着季节的起伏而<span class="hl">飘逸</span>。</div>
-          <div class="annots">
-            <div><span class="k">哲人</span><span>古人与今人隔着千年，却同样对着自然发出赞叹 —— <b>古今共鸣</b>。</span></div>
-            <div><span class="k v">静流</span><span><b>比喻</b>：生命像一条安静的河，表面平静，底下一直在流。</span></div>
-            <div><span class="k">季节</span><span>个人生命会起伏、会消逝，但自然与生命的长河<b>永恒</b>。</span></div>
-            <div><span class="k">热望</span><span>“热烈”与“安静”对举：哲人也会老去，但热爱不会。</span></div>
-          </div>
-          <div class="card-foot">💡 关键词：<b>共鸣 · 静流 · 永恒 · 热望</b></div>
-        </div>
-        <div class="s6-side">
-          <div class="glass meme-card" data-anim style="--d:.34s">
-            <div class="ph"><img src="assets/img/web/emo.jpg" alt="情绪过山车"><div class="cap">前一秒：哇，好美！<br>后一秒：我是谁？我在哪？宇宙的尽头是什么？</div></div>
-          </div>
-          <div class="key-pill" data-anim style="--d:.42s">由景入情 → 由情入理</div>
-          <button class="listen" data-audio="assets/audio/narr_3_think.mp3" data-label="3–4 节品读 · 茉莉老师" data-anim style="--d:.5s"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 7 解读第 5 节 ===== -->
-  <section class="slide" data-slide="7" data-title="解读 5 节：生命宣言" data-note="50" style="--bgblur:url(assets/img/blur/flowers.jpg)">
-    <div class="bg"><img src="assets/img/web/flowers.jpg" alt="花朵燃起"><div class="tint"></div><div class="veil veil-strong"></div></div>
-    <div class="inner">
-      <div class="s-head">
-        <span class="kicker" data-anim>07 · <b>解读诗歌内容（5 节）</b></span>
-        <h2 class="title" data-anim style="--d:.08s">全诗高潮：<span class="grad2">去吧，去吧！</span> 🔥</h2>
-      </div>
-      <div class="s7-wrap">
-        <div class="glass big-quote" data-anim style="--d:.16s">
-          <div class="qmark">“</div>
-          <div class="lines">
-            <span class="row1">去吧，去吧，哦生命的飞奔！</span>
-            叫天风挽你坦荡地漫游，<br>
-            <span class="hl">像鸟的歌唱，云的流盼，树的摇曳</span>；<br>
-            哦，<span class="hl c">让我的呼吸与自然合流</span>！<br>
-            让欢笑和哀愁洒向我心里，<br>
-            像季节<span class="hl y">燃起花朵</span>又把它吹熄。
-          </div>
-        </div>
-        <div class="s7-cards">
-          <div class="glass s7-card" data-anim style="--d:.26s">
-            <span class="tag lime">排比 + 比喻</span>
-            <h4>一句三连，像开了三倍速</h4>
-            <p>“鸟的歌唱，云的流盼，树的摇曳” —— 三个轻盈的画面排在一起，节奏一下子飞起来，写出生命<b>自由、欢快、舒展</b>的样子。</p>
-          </div>
-          <div class="glass s7-card" data-anim style="--d:.34s">
-            <span class="tag aqua">呼告</span>
-            <h4>“去吧，去吧”“哦！”</h4>
-            <p>不是自言自语，是<b>冲着生命喊</b>。两个“去吧”像在放行、在鼓励：别犹豫，去跑，去飞，去坦荡地漫游。</p>
-          </div>
-          <div class="glass s7-card" data-anim style="--d:.42s">
-            <span class="tag green">对比 · 象征</span>
-            <h4>燃起花朵 ↔ 把它吹熄</h4>
-            <p>热烈地开，也坦然地落 —— 不是“躺平”，是<b>热烈之后的从容</b>。生命有绽放也有消逝，正因如此才值得用力活。</p>
-          </div>
-        </div>
-        <div class="s7-foot" data-anim style="--d:.5s">
-          <button class="listen" data-audio="assets/audio/narr_4_final.mp3" data-label="第 5 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
-          <div class="row"><span class="tag lime">核心句必背</span><span class="small">“哦，让我的呼吸与自然合流！” —— 全诗的情感制高点。</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 8 把握情感 ===== -->
-  <section class="slide" data-slide="8" data-title="把握诗歌情感" data-note="40" style="--bgblur:url(assets/img/blur/wind.jpg)">
-    <div class="bg"><img src="assets/img/web/wind.jpg" alt="春风青草"><div class="tint"></div><div class="veil veil-strong"></div></div>
-    <div class="inner">
-      <div class="s-head">
-        <span class="kicker" data-anim>08 · <b>把握诗歌情感</b></span>
-        <h2 class="title" data-anim style="--d:.08s">这首诗的情感，是一辆<span class="grad">过山车</span> 🎢</h2>
-      </div>
-      <div class="s8-grid">
-        <div class="glass chart-card" data-anim style="--d:.16s">
-          <svg viewBox="0 0 960 350" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#7ef9e6"/><stop offset="30%" stop-color="#2ef2e6"/><stop offset="55%" stop-color="#35d6ff"/><stop offset="78%" stop-color="#3dffa0"/><stop offset="100%" stop-color="#c6ff5e"/>
-              </linearGradient>
-              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2ef2e6" stop-opacity=".40"/><stop offset="100%" stop-color="#2ef2e6" stop-opacity="0"/>
-              </linearGradient>
-              <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <g stroke="rgba(255,255,255,.13)" stroke-width="1">
-              <line x1="50" y1="70" x2="920" y2="70"/><line x1="50" y1="150" x2="920" y2="150"/><line x1="50" y1="230" x2="920" y2="230"/><line x1="50" y1="310" x2="920" y2="310"/>
-            </g>
-            <path class="area" fill="url(#areaGrad)" d="M90,105 C180,60 250,235 330,215 C430,190 520,160 600,165 C690,170 790,50 870,70 L870,310 L90,310 Z"/>
-            <path class="curve" stroke="url(#lineGrad)" filter="url(#glow)" d="M90,105 C180,60 250,235 330,215 C430,190 520,160 600,165 C690,170 790,50 870,70"/>
-            <g class="node on" data-node="0"><circle cx="90" cy="105" r="23" fill="rgba(126,249,230,.24)"/><circle class="core" cx="90" cy="105" r="12" fill="#7ef9e6" stroke="#fff" stroke-width="3"/><text x="90" y="46" text-anchor="middle" class="t1">欢喜 · 沉醉</text><text x="90" y="71" text-anchor="middle" class="t2">1–2 节</text></g>
-            <g class="node" data-node="1"><circle cx="330" cy="215" r="23" fill="rgba(53,214,255,.24)"/><circle class="core" cx="330" cy="215" r="12" fill="#35d6ff" stroke="#fff" stroke-width="3"/><text x="330" y="258" text-anchor="middle" class="t1">怅惘 · 追问</text><text x="330" y="281" text-anchor="middle" class="t2">3 节</text></g>
-            <g class="node" data-node="2"><circle cx="600" cy="165" r="23" fill="rgba(61,255,160,.24)"/><circle class="core" cx="600" cy="165" r="12" fill="#3dffa0" stroke="#fff" stroke-width="3"/><text x="600" y="208" text-anchor="middle" class="t1">沉静 · 哲思</text><text x="600" y="231" text-anchor="middle" class="t2">4 节</text></g>
-            <g class="node" data-node="3"><circle cx="870" cy="70" r="23" fill="rgba(198,255,94,.24)"/><circle class="core" cx="870" cy="70" r="12" fill="#c6ff5e" stroke="#fff" stroke-width="3"/><text x="870" y="20" text-anchor="middle" class="t1">豁达 · 激昂</text><text x="852" y="43" text-anchor="middle" class="t2">5 节</text></g>
-          </svg>
-          <div class="axis-note"><span>← 诗歌推进：第 1 节 → 第 5 节</span><span>点击圆点看每一层情感</span></div>
-        </div>
-        <div class="s8-side">
-          <div class="glass emo-detail" data-anim style="--d:.24s">
-            <div class="dt-kicker" id="emoKicker">1–2 节 · 开篇</div>
-            <h3 id="emoTitle">欢喜 · 沉醉</h3>
-            <p id="emoDesc">春风、青草、飞鸟、流云，全是生机。诗人像举着相机，沉醉在春天的黄昏里，看什么都觉得“活着真好”。</p>
-            <div class="emo-quote">“一切景语皆情语。” —— 他拍的不是春天，是活着的生命。</div>
-            <div class="emo-chips">
-              <span>热爱自然</span><span>礼赞生命</span><span>欢乐与忧戚交织</span><span>向往自由</span><span>物我合流</span>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="1" data-anim style="--emo:#c6ff5e;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">01</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">我看一阵向晚的<span class="hl">春风</span></div>
+              <div class="dc-read">🎙 “我看”轻起，像忽然抬头</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>期待 · 惊喜</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>起笔“我看”</i><i>视觉</i></div>
+              <div class="dc-ana">诗一开头就递来一个“看”字——不说“我想”，只说“我看”。这是把镜头举起来了：向晚时分，一阵春风正从他眼前经过。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“我看”＝举起镜头，全诗由“看”领起。</div>
             </div>
           </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="2" data-anim style="--emo:#c6ff5e;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">02</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">悄悄<span class="hl">揉过</span>丰润的青草，</div>
+              <div class="dc-read">🎙 “揉”字轻读，带点气声，稍拖</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>轻柔 · 怜爱</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人</i><i>炼字“揉”</i></div>
+              <div class="dc-ana">不说“吹”，而说“揉”：春风像一只手，轻轻按过青草。“丰润”写出草色饱满、汁水充足，是春天蓄满的生命力。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“揉”比“吹”多了一份温柔和怜爱。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="0">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="7" data-stanza="1" data-title="第 1 节 · 逐句精讲 ②" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABwAEBQYBAgMI/8QALhAAAQMDAgQEBgMBAAAAAAAAAQACAwQFEQYhEjFBoQcTIpEWMkJDUXEUFYFh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EAB8RAAMAAgIDAQEAAAAAAAAAAAABAgMRBBMSITFBUf/aAAwDAQACEQMRAD8AEX9S/wDBWDanjoiY3S7jtwdl1+DnvGRH2XR7keV7mCp9teOi4uoXDoihU6RkZ9vsouo0y9ufQfZHOWWX3g+dSOHRc3Ux/CuNRYnM+hMZLQ5v0piaZazIrLqcjokKYcOTzVgkt22OFNpLe5o5ItBLKiEFPkrJp8jbmpDyAX8I5qRt9pdI8EsJVNIPsK8KCQjPCVydTuYdwrtV0jIWYDMH9KBqKUvccNVL2F2HrSPTcZPyhPoNPRNGCwJ9RVDH9QpWJjXcl5is1BxgkrNVpmGQfIPZQtZpGMg4YPZEV0Awmk1O3fIUnkUiXxkwTV2jQScM7KDq9HubnDOyM09PHvkBRlVTQb+kLVHMox3xf4BiTSTsnLOyi7vp/wDiUz3luMBGeahicdmhVzWNmD7VKY278JWieY2LnBWzz7RvbJdDF/3CKen7LB5AfI0ckN7RZqn4hdlhxxouwW6eOlaG7bJzzetbNefH40miuX63weYQzH+KvPt7GE5Cuk1peXF0jsqKrqONpxlMjJ60LeRF3oPEOGNwzIPdWy1eIlLJwgvHuvKlPfJGuyXFWOz6nEbxxPK5+Tiz9NK8pPUkuuqMRZ4goeq8QaYE4cEHfiuCWIDj3/a4vu0D2k+Z3SFgX6DkzWgqz+IdNvlwTGfXlM8ZDghPPXwE5M3dMai908DTiTP+pnVC+C5q6/Asu15CORTK5a3inpnsJByEH5tTsGeEqPn1M9+QHFEsa/g1RTLrTXqmhubpSGjfKsFTrinbEAHtG35QXmu73EuDjlNJLhPJ9w+6b47GPE6+hXq9cQkH1hQNVq+JzieJD11TIebytOJzupTJWiLjyT9Pb2ubkldWsEDtkkkp09kMSXN8Q9IKZTXyo3AcQkkilJjJlDSS7VD+byuD6yV/NxKSSYkg9I0Erj1WheSeaSStFiLiscRSSVkEeWVqHkJJKBI//9k=);--emo:#c6ff5e">
+    <div class="bg"><img src="assets/img/web/cover.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 1 节 · <b>逐句精讲 ②</b><em class="st-no">第 3–4 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">春风与青草 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="3" data-anim style="--emo:#c6ff5e;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">03</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">我看它们<span class="hl">低首又低首</span>，</div>
+              <div class="dc-read">🎙 两个“低首”读出起伏，一浪接一浪</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>沉醉 · 谦逊</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人</i><i>叠词“低首又低首”</i></div>
+              <div class="dc-ana">草被风一遍遍按下去，像人一遍遍低头。“又”字写出风的连绵：不是一阵，是一波接一波，诗人看得入了神。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“低首又低首”＝风的波纹，也是草在敬礼。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="4" data-anim style="--emo:#c6ff5e;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">04</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">也许远水荡起了一片<span class="hl">绿潮</span>；</div>
+              <div class="dc-read">🎙 “也许”放轻，“绿潮”扬起来</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>遐想 · 辽阔</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>比喻“绿潮”</i><i>想象“也许”</i></div>
+              <div class="dc-ana">远处看不清草，只看见一片起伏——“也许”是诗人的猜想。把草浪比作“绿潮”，一个“潮”字就把静写成了动，草地有了海的气势。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“绿潮”＝把草浪写成涌动的潮水（比喻）。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="0">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-ov" data-slide="8" data-stanza="2" data-title="第 2 节 · 逐句品读" data-note="50" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABgcABAUDAgEI/8QALBAAAQQCAgAGAAYDAQAAAAAAAQACAwQFEQYhBxITMUFRFCIjMmGRFRYzcf/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAQQFBgD/xAAgEQACAgIDAAMBAAAAAAAAAAABAgADERIEITEFIkET/9oADAMBAAIRAxEAPwBNw490g9l5ipk2Gxn5OkaZ3jVjDSFwYfJ/4hWeYCwHjogrpAduxOV2xCo8BmnxQsxMLut9ISlqOpPdFK0ghPLwvzVXI0hSs+U7Gu1X5/4cRuL7NZg0e+lVF2r6vHEfXYRCzR7cSFxMZRPc49LXkLSw9KjLi5Ge7SrQwfIr+kxPJpbWGggsDySkBVJahb8Li0vhP5SQoK5hh5o5TFwQbLHArJZXLidLs+aWX9ziV2r15S0lrSVAUj2FtONauTM1p+05vDjjzLDWvI+EooC6KYFzT0U5fDPODyNha3tK5AOnUEHJnPk+RfZqubNFo6+kqbtfUziPba/QXNsFFPTcYIxvXwlEMC6Sw6ORujtHxnUrkStaSrYlDjOXnxNpkkbiNFPfjPKq/IKQr2CC4jXaR1vCS0pP2nS2+NXpaVhha4jtTfStgyICckocQ+5FxFrJjKyPbD30Fgz8ZqSQkkAFNLCysyuJ80oDiGoMyGNls5B0UIIZtZ62sp1Jlhq8jYfsV2awAic7027CGrGKlBOmH+k9JOM1wP13t3/K4/67hmf9HsVtOT15FhDmIpuNsE9RO/pbuCgELxHYZoH7TJyTeP0Ij5QwuCXmayMUtg/hwGjfwnKxs/IRYL+yzk8ZRYQ5hGymV4U4WtI0SADaU1BklqZokcSE7vDFscADWlK5Kla8QqLAXxNqkTeYWyDYP2gnk+MjqXvNG3XaM8dYEDgD8r5msKzIN9Zo2VWqbR+/INyl0+vsWtuWCaPySs7+1hTtZXlBj9ke5Dj7RGXFnYQdkKGpSGj2WhUQfJl3MV9hbxLmQpQ+jK78vstyzyelHG+WIAuI90qTDJEfy7WnjZuiyYnX8pdnFQnaHVzmA1kznKLM87ix5AWKclanB3M7+1o5OnE4l0aq0sb6xIJ0nqqgRRuO3sxbLppX6c8lSHFuncA0EkrfdgiH9dog4/x5xnYTGSN/SJnCjMlXLHEzcTw60YhJ6ZTR4HhDQb55Rorco42KGg39MAgfSrPvfhSQ0aWTbyGsys2KqBWQxlSWq2N3Su1nER6PYUUQWeT1Xs7uow2oSHNHaD8/xmvAHSNI2ooi47kNjMVza1KZxBT/ABsbnnfwqduBsbtN6UUWoD3OdboTg1g+e1ZqVQ5+wdKKIjBQ9wqwWDitSt9Q7TKxnHaleAODBsD6UUWVy3I6zOk+NrUjJE93T6UZa0dIauNBcSVFFWqly+f/2Q==);--emo:#2ef2e6">
+    <div class="bg"><img src="assets/img/web/birds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>第 2 节 · <b>逐句品读</b><em class="st-no">02 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">飞鸟与流云 <span class="grad">· 镜头抬到天空</span></h2>
+      </div>
+      <div class="ov-grid">
+        <div class="ov-lines glass" data-anim style="--d:.14s">
+          <button class="line-btn on" data-line="5"><span class="ln">05</span><span class="lt">我看飞鸟<span class="hl">平展</span>着翅翼</span><span class="ln-emo">自由 · 舒展</span></button>
+          <button class="line-btn" data-line="6"><span class="ln">06</span><span class="lt">静静<span class="hl">吸入</span>深远的晴空里，</span><span class="ln-emo">宁静 · 惊叹</span></button>
+          <button class="line-btn" data-line="7"><span class="ln">07</span><span class="lt">我看流云慢慢地<span class="hl">红晕</span></span><span class="ln-emo">温柔 · 喜悦</span></button>
+          <button class="line-btn" data-line="8"><span class="ln">08</span><span class="lt">无意<span class="hl">沉醉</span>了凝望它的大地。</span><span class="ln-emo">陶醉 · 深情</span></button>
+          <div class="ov-hint">👆 点任意一句 → 右边立刻显示它的情感 · 手法 · 赏析</div>
+        </div>
+        <div class="ov-panel glass" data-anim style="--d:.22s">
+          <div class="op-emo"><span class="lbl">情感</span><b>自由 · 舒展</b></div><div class="op-quote">我看飞鸟<span class="hl">平展</span>着翅翼</div><div class="op-tech"><span class="lbl">手法</span><i>白描</i><i>以动写静</i></div><div class="op-ana">镜头抬高：鸟不扇翅，只是“平展着”——像一片滑翔的叶子。诗人把鸟飞的动作写得很慢很轻，画面一下子静了。</div><div class="op-note">✍️ <b>笔记</b>：“平展”写鸟的从容，为下句“吸”铺垫。</div><div class="op-read">🎙 <b>朗读</b>：语速放慢，“平展”读得宽一点</div>
+        </div>
+      </div>
+      <div class="ov-foot" data-anim style="--d:.3s">
+        <button class="mystery" data-mystery><i>🤔 本节情感是什么？点我揭晓</i><span>宁静 · 自由 · 陶醉</span></button>
+        <button class="listen" data-audio="assets/audio/narr_2_scene.mp3" data-label="第 1–2 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听本节讲解</button>
+        <button class="btn-note" data-note="40">✍️ 记笔记 40s</button>
+        <button class="btn-ghost" data-goto="9">进入逐句精讲 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="9" data-stanza="2" data-title="第 2 节 · 逐句精讲 ①" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABgcABAUDAgEI/8QALBAAAQQCAgAGAAYDAQAAAAAAAQACAwQFEQYhBxITMUFRFCIjMmGRFRYzcf/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAQQFBgD/xAAgEQACAgIDAAMBAAAAAAAAAAABAgADERIEITEFIkET/9oADAMBAAIRAxEAPwBNw490g9l5ipk2Gxn5OkaZ3jVjDSFwYfJ/4hWeYCwHjogrpAduxOV2xCo8BmnxQsxMLut9ISlqOpPdFK0ghPLwvzVXI0hSs+U7Gu1X5/4cRuL7NZg0e+lVF2r6vHEfXYRCzR7cSFxMZRPc49LXkLSw9KjLi5Ge7SrQwfIr+kxPJpbWGggsDySkBVJahb8Li0vhP5SQoK5hh5o5TFwQbLHArJZXLidLs+aWX9ziV2r15S0lrSVAUj2FtONauTM1p+05vDjjzLDWvI+EooC6KYFzT0U5fDPODyNha3tK5AOnUEHJnPk+RfZqubNFo6+kqbtfUziPba/QXNsFFPTcYIxvXwlEMC6Sw6ORujtHxnUrkStaSrYlDjOXnxNpkkbiNFPfjPKq/IKQr2CC4jXaR1vCS0pP2nS2+NXpaVhha4jtTfStgyICckocQ+5FxFrJjKyPbD30Fgz8ZqSQkkAFNLCysyuJ80oDiGoMyGNls5B0UIIZtZ62sp1Jlhq8jYfsV2awAic7027CGrGKlBOmH+k9JOM1wP13t3/K4/67hmf9HsVtOT15FhDmIpuNsE9RO/pbuCgELxHYZoH7TJyTeP0Ij5QwuCXmayMUtg/hwGjfwnKxs/IRYL+yzk8ZRYQ5hGymV4U4WtI0SADaU1BklqZokcSE7vDFscADWlK5Kla8QqLAXxNqkTeYWyDYP2gnk+MjqXvNG3XaM8dYEDgD8r5msKzIN9Zo2VWqbR+/INyl0+vsWtuWCaPySs7+1hTtZXlBj9ke5Dj7RGXFnYQdkKGpSGj2WhUQfJl3MV9hbxLmQpQ+jK78vstyzyelHG+WIAuI90qTDJEfy7WnjZuiyYnX8pdnFQnaHVzmA1kznKLM87ix5AWKclanB3M7+1o5OnE4l0aq0sb6xIJ0nqqgRRuO3sxbLppX6c8lSHFuncA0EkrfdgiH9dog4/x5xnYTGSN/SJnCjMlXLHEzcTw60YhJ6ZTR4HhDQb55Rorco42KGg39MAgfSrPvfhSQ0aWTbyGsys2KqBWQxlSWq2N3Su1nER6PYUUQWeT1Xs7uow2oSHNHaD8/xmvAHSNI2ooi47kNjMVza1KZxBT/ABsbnnfwqduBsbtN6UUWoD3OdboTg1g+e1ZqVQ5+wdKKIjBQ9wqwWDitSt9Q7TKxnHaleAODBsD6UUWVy3I6zOk+NrUjJE93T6UZa0dIauNBcSVFFWqly+f/2Q==);--emo:#2ef2e6">
+    <div class="bg"><img src="assets/img/web/birds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 2 节 · <b>逐句精讲 ①</b><em class="st-no">第 5–6 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">飞鸟与流云 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="5" data-anim style="--emo:#2ef2e6;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">05</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">我看飞鸟<span class="hl">平展</span>着翅翼</div>
+              <div class="dc-read">🎙 语速放慢，“平展”读得宽一点</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>自由 · 舒展</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>白描</i><i>以动写静</i></div>
+              <div class="dc-ana">镜头抬高：鸟不扇翅，只是“平展着”——像一片滑翔的叶子。诗人把鸟飞的动作写得很慢很轻，画面一下子静了。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“平展”写鸟的从容，为下句“吸”铺垫。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="6" data-anim style="--emo:#2ef2e6;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">06</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">静静<span class="hl">吸入</span>深远的晴空里，</div>
+              <div class="dc-read">🎙 “吸”字悬一下，读得轻而深</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>宁静 · 惊叹</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>炼字“吸”</i><i>以动写静</i></div>
+              <div class="dc-ana">最绝的是“吸”字。鸟不是“飞”进天空的，倒像是被高远深邃的晴空“吸”了进去——天有吸力，鸟被收容，画面又静又辽阔。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“吸”把晴空写成有吸力的空间——炼字题必答。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="1">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="10" data-stanza="2" data-title="第 2 节 · 逐句精讲 ②" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABgcABAUDAgEI/8QALBAAAQQCAgAGAAYDAQAAAAAAAQACAwQFEQYhBxITMUFRFCIjMmGRFRYzcf/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAQQFBgD/xAAgEQACAgIDAAMBAAAAAAAAAAABAgADERIEITEFIkET/9oADAMBAAIRAxEAPwBNw490g9l5ipk2Gxn5OkaZ3jVjDSFwYfJ/4hWeYCwHjogrpAduxOV2xCo8BmnxQsxMLut9ISlqOpPdFK0ghPLwvzVXI0hSs+U7Gu1X5/4cRuL7NZg0e+lVF2r6vHEfXYRCzR7cSFxMZRPc49LXkLSw9KjLi5Ge7SrQwfIr+kxPJpbWGggsDySkBVJahb8Li0vhP5SQoK5hh5o5TFwQbLHArJZXLidLs+aWX9ziV2r15S0lrSVAUj2FtONauTM1p+05vDjjzLDWvI+EooC6KYFzT0U5fDPODyNha3tK5AOnUEHJnPk+RfZqubNFo6+kqbtfUziPba/QXNsFFPTcYIxvXwlEMC6Sw6ORujtHxnUrkStaSrYlDjOXnxNpkkbiNFPfjPKq/IKQr2CC4jXaR1vCS0pP2nS2+NXpaVhha4jtTfStgyICckocQ+5FxFrJjKyPbD30Fgz8ZqSQkkAFNLCysyuJ80oDiGoMyGNls5B0UIIZtZ62sp1Jlhq8jYfsV2awAic7027CGrGKlBOmH+k9JOM1wP13t3/K4/67hmf9HsVtOT15FhDmIpuNsE9RO/pbuCgELxHYZoH7TJyTeP0Ij5QwuCXmayMUtg/hwGjfwnKxs/IRYL+yzk8ZRYQ5hGymV4U4WtI0SADaU1BklqZokcSE7vDFscADWlK5Kla8QqLAXxNqkTeYWyDYP2gnk+MjqXvNG3XaM8dYEDgD8r5msKzIN9Zo2VWqbR+/INyl0+vsWtuWCaPySs7+1hTtZXlBj9ke5Dj7RGXFnYQdkKGpSGj2WhUQfJl3MV9hbxLmQpQ+jK78vstyzyelHG+WIAuI90qTDJEfy7WnjZuiyYnX8pdnFQnaHVzmA1kznKLM87ix5AWKclanB3M7+1o5OnE4l0aq0sb6xIJ0nqqgRRuO3sxbLppX6c8lSHFuncA0EkrfdgiH9dog4/x5xnYTGSN/SJnCjMlXLHEzcTw60YhJ6ZTR4HhDQb55Rorco42KGg39MAgfSrPvfhSQ0aWTbyGsys2KqBWQxlSWq2N3Su1nER6PYUUQWeT1Xs7uow2oSHNHaD8/xmvAHSNI2ooi47kNjMVza1KZxBT/ABsbnnfwqduBsbtN6UUWoD3OdboTg1g+e1ZqVQ5+wdKKIjBQ9wqwWDitSt9Q7TKxnHaleAODBsD6UUWVy3I6zOk+NrUjJE93T6UZa0dIauNBcSVFFWqly+f/2Q==);--emo:#2ef2e6">
+    <div class="bg"><img src="assets/img/web/birds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 2 节 · <b>逐句精讲 ②</b><em class="st-no">第 7–8 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">飞鸟与流云 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="7" data-anim style="--emo:#2ef2e6;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">07</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">我看流云慢慢地<span class="hl">红晕</span></div>
+              <div class="dc-read">🎙 “慢慢”拖长，“红晕”上扬</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>温柔 · 喜悦</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人“红晕”</i><i>叠词“慢慢”</i></div>
+              <div class="dc-ana">云也会脸红。“红晕”本是人的神情，诗人移给了晚霞。“慢慢”两字把时间拉长，黄昏的光一寸一寸染上来。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“红晕”＝拟人，写出云被晚霞染红的羞怯与温柔。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="8" data-anim style="--emo:#2ef2e6;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">08</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">无意<span class="hl">沉醉</span>了凝望它的大地。</div>
+              <div class="dc-read">🎙 “无意”轻，“沉醉”沉下去</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>陶醉 · 深情</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人“沉醉”</i><i>物我相望</i></div>
+              <div class="dc-ana">云没想醉，大地却看呆了——其实是诗人自己看呆了。“凝望”把大地写成深情的观者，物与物互相凝望，诗人也成了其中一个。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：云与大地互相凝望，物我两忘（主客合一）。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="1">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-ov" data-slide="11" data-stanza="3" data-title="第 3 节 · 逐句品读" data-note="50" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQADBAYHAgEI/8QAJRAAAQQCAgICAgMAAAAAAAAAAQACAwQFERIhBhMiMRRRFiNB/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQMABAUCBv/EACARAAICAgEFAQAAAAAAAAAAAAABAhEDMSEEEhMiQVH/2gAMAwEAAhEDEQA/APmsRkr0wkJyGQD7T/Jrlcoz3JkaMaPanQBoITAgLz8V0WPhPahy+SyUMY22zextK7jXVmEf4hdLLS19BpRRuTNtvF6EhVSTBHo5O0nRjXu7DSjEGMErgW97V0w3jLJ6/J7RsBVsmRJDnPt2UKphngcnDQUiTHucOMbSSrdeqx1ZfU4ABdV202a46LlVllexqmVqj4tJIPZINBTJcZXibxLh0rQIZJYyGaAVUzNaaKQ/a4jJzfLB3mabITsbyEQmxTw3YChPrSRntpWvVC1JMkQzhpT0n9w2h4JBTjZy1GwOP4PNBaURoMMkjR+0MZPs9otjJ2NlaT+1xPRDSfGsAwwCeU9AbRGzlvw5PVCPiOk14/kI7FNsIPekVk8e9rPYG732syTqXsJlL9AOUqOyMHuZvkglSjOyf5b0CtCxOKPcT29KJk8WKsp0zSEpc0gY81KmDopWVYRt3ekFy1qOfem9ovNTDxtx6QS/E1jiGjaOOCuyeSyjV8g13TvpFqdSpfIaQNlVOLZPRR3GGSH57+lsok41ofzPjDK45RkFVyai+I6IVhuZqR7uLjsBQprDJx9BBpBhKS2BeBapNWRweE7LCD2AvakDnSABu0uSHJ2aP4JFJNKzYOlt1ChD+I0O0TpYj4pfkohrQzRWseOZKS1x9jtBZHVXdiMgYhxTWzcmtTOa8fNlnJrO1bcfUilaCCCiMtGP19gKj5mLWOzGbPjEw2NFQ/4Y6TtzVqWQhhheSQNKs5nMNrDjCzaZHqJPQFjZ8jwykHansvyNZxCSS9Ii3JIadIXu2V00JJKM5H29jSsHi1SOayOYBSSSsr9SF0dWjgkbwaArTgrDxx0dJJLGzvg5+Gl+NWZDxBO1ZMlOYavMfpJJZv1kiZh5N5NNCXANPSoN7y+bmdx7SSV/BCLWhkUj/9k=);--emo:#35d6ff">
+    <div class="bg"><img src="assets/img/web/emo.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>第 3 节 · <b>逐句品读</b><em class="st-no">03 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">一声“哦” <span class="grad">· 从风景转回人间</span></h2>
+      </div>
+      <div class="ov-grid">
+        <div class="ov-lines glass" data-anim style="--d:.14s">
+          <button class="line-btn on" data-line="9"><span class="ln">09</span><span class="lt">哦，<span class="hl">逝去</span>的多少欢乐和忧戚，</span><span class="ln-emo">怅惘 · 感伤</span></button>
+          <button class="line-btn" data-line="10"><span class="ln">10</span><span class="lt">我<span class="hl">枉然</span>在你的心胸里描画！</span><span class="ln-emo">无力 · 不甘</span></button>
+          <button class="line-btn" data-line="11"><span class="ln">11</span><span class="lt">哦！多少年来你<span class="hl">丰润</span>的生命</span><span class="ln-emo">敬畏 · 赞叹</span></button>
+          <button class="line-btn" data-line="12"><span class="ln">12</span><span class="lt">永在<span class="hl">寂静的谐奏</span>里<span class="hl">勃发</span>。</span><span class="ln-emo">坚定 · 礼赞</span></button>
+          <div class="ov-hint">👆 点任意一句 → 右边立刻显示它的情感 · 手法 · 赏析</div>
+        </div>
+        <div class="ov-panel glass" data-anim style="--d:.22s">
+          <div class="op-emo"><span class="lbl">情感</span><b>怅惘 · 感伤</b></div><div class="op-quote">哦，<span class="hl">逝去</span>的多少欢乐和忧戚，</div><div class="op-tech"><span class="lbl">手法</span><i>呼告“哦”</i><i>对比“欢乐／忧戚”</i></div><div class="op-ana">“哦”一口气把镜头从风景拉了回来：那么多的欢乐与忧伤都过去了。“逝去”二字是全诗情绪的第一个“坎”——再美的春天，也留不住时光。</div><div class="op-note">✍️ <b>笔记</b>：诗眼转折：由“看景”转入“想人生”。</div><div class="op-read">🎙 <b>朗读</b>：“哦”轻轻一叹，气息往下沉</div>
+        </div>
+      </div>
+      <div class="ov-foot" data-anim style="--d:.3s">
+        <button class="mystery" data-mystery><i>🤔 本节情感是什么？点我揭晓</i><span>怅惘 · 不甘 · 赞叹</span></button>
+        <button class="listen" data-audio="assets/audio/narr_3_think.mp3" data-label="第 3–4 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听本节讲解</button>
+        <button class="btn-note" data-note="40">✍️ 记笔记 40s</button>
+        <button class="btn-ghost" data-goto="12">进入逐句精讲 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="12" data-stanza="3" data-title="第 3 节 · 逐句精讲 ①" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQADBAYHAgEI/8QAJRAAAQQCAgICAgMAAAAAAAAAAQACAwQFERIhBhMiMRRRFiNB/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQMABAUCBv/EACARAAICAgEFAQAAAAAAAAAAAAABAhEDMSEEEhMiQVH/2gAMAwEAAhEDEQA/APmsRkr0wkJyGQD7T/Jrlcoz3JkaMaPanQBoITAgLz8V0WPhPahy+SyUMY22zextK7jXVmEf4hdLLS19BpRRuTNtvF6EhVSTBHo5O0nRjXu7DSjEGMErgW97V0w3jLJ6/J7RsBVsmRJDnPt2UKphngcnDQUiTHucOMbSSrdeqx1ZfU4ABdV202a46LlVllexqmVqj4tJIPZINBTJcZXibxLh0rQIZJYyGaAVUzNaaKQ/a4jJzfLB3mabITsbyEQmxTw3YChPrSRntpWvVC1JMkQzhpT0n9w2h4JBTjZy1GwOP4PNBaURoMMkjR+0MZPs9otjJ2NlaT+1xPRDSfGsAwwCeU9AbRGzlvw5PVCPiOk14/kI7FNsIPekVk8e9rPYG732syTqXsJlL9AOUqOyMHuZvkglSjOyf5b0CtCxOKPcT29KJk8WKsp0zSEpc0gY81KmDopWVYRt3ekFy1qOfem9ovNTDxtx6QS/E1jiGjaOOCuyeSyjV8g13TvpFqdSpfIaQNlVOLZPRR3GGSH57+lsok41ofzPjDK45RkFVyai+I6IVhuZqR7uLjsBQprDJx9BBpBhKS2BeBapNWRweE7LCD2AvakDnSABu0uSHJ2aP4JFJNKzYOlt1ChD+I0O0TpYj4pfkohrQzRWseOZKS1x9jtBZHVXdiMgYhxTWzcmtTOa8fNlnJrO1bcfUilaCCCiMtGP19gKj5mLWOzGbPjEw2NFQ/4Y6TtzVqWQhhheSQNKs5nMNrDjCzaZHqJPQFjZ8jwykHansvyNZxCSS9Ii3JIadIXu2V00JJKM5H29jSsHi1SOayOYBSSSsr9SF0dWjgkbwaArTgrDxx0dJJLGzvg5+Gl+NWZDxBO1ZMlOYavMfpJJZv1kiZh5N5NNCXANPSoN7y+bmdx7SSV/BCLWhkUj/9k=);--emo:#35d6ff">
+    <div class="bg"><img src="assets/img/web/emo.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 3 节 · <b>逐句精讲 ①</b><em class="st-no">第 9–10 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">一声“哦” · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="9" data-anim style="--emo:#35d6ff;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">09</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">哦，<span class="hl">逝去</span>的多少欢乐和忧戚，</div>
+              <div class="dc-read">🎙 “哦”轻轻一叹，气息往下沉</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>怅惘 · 感伤</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>呼告“哦”</i><i>对比“欢乐／忧戚”</i></div>
+              <div class="dc-ana">“哦”一口气把镜头从风景拉了回来：那么多的欢乐与忧伤都过去了。“逝去”二字是全诗情绪的第一个“坎”——再美的春天，也留不住时光。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：诗眼转折：由“看景”转入“想人生”。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="10" data-anim style="--emo:#35d6ff;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">10</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">我<span class="hl">枉然</span>在你的心胸里描画！</div>
+              <div class="dc-read">🎙 “枉然”重音，叹号落下去</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>无力 · 不甘</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>感叹号</i><i>呼告“你”</i></div>
+              <div class="dc-ana">“你”是大自然。“枉然”不是摆烂，是明知留不住仍想描画的执着——想把春天画下来，却怎么也画不住。一个感叹号，是叹息，也是不甘。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“枉然”不是放弃，是留不住美好的惋惜。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="2">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="13" data-stanza="3" data-title="第 3 节 · 逐句精讲 ②" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQADBAYHAgEI/8QAJRAAAQQCAgICAgMAAAAAAAAAAQACAwQFERIhBhMiMRRRFiNB/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQMABAUCBv/EACARAAICAgEFAQAAAAAAAAAAAAABAhEDMSEEEhMiQVH/2gAMAwEAAhEDEQA/APmsRkr0wkJyGQD7T/Jrlcoz3JkaMaPanQBoITAgLz8V0WPhPahy+SyUMY22zextK7jXVmEf4hdLLS19BpRRuTNtvF6EhVSTBHo5O0nRjXu7DSjEGMErgW97V0w3jLJ6/J7RsBVsmRJDnPt2UKphngcnDQUiTHucOMbSSrdeqx1ZfU4ABdV202a46LlVllexqmVqj4tJIPZINBTJcZXibxLh0rQIZJYyGaAVUzNaaKQ/a4jJzfLB3mabITsbyEQmxTw3YChPrSRntpWvVC1JMkQzhpT0n9w2h4JBTjZy1GwOP4PNBaURoMMkjR+0MZPs9otjJ2NlaT+1xPRDSfGsAwwCeU9AbRGzlvw5PVCPiOk14/kI7FNsIPekVk8e9rPYG732syTqXsJlL9AOUqOyMHuZvkglSjOyf5b0CtCxOKPcT29KJk8WKsp0zSEpc0gY81KmDopWVYRt3ekFy1qOfem9ovNTDxtx6QS/E1jiGjaOOCuyeSyjV8g13TvpFqdSpfIaQNlVOLZPRR3GGSH57+lsok41ofzPjDK45RkFVyai+I6IVhuZqR7uLjsBQprDJx9BBpBhKS2BeBapNWRweE7LCD2AvakDnSABu0uSHJ2aP4JFJNKzYOlt1ChD+I0O0TpYj4pfkohrQzRWseOZKS1x9jtBZHVXdiMgYhxTWzcmtTOa8fNlnJrO1bcfUilaCCCiMtGP19gKj5mLWOzGbPjEw2NFQ/4Y6TtzVqWQhhheSQNKs5nMNrDjCzaZHqJPQFjZ8jwykHansvyNZxCSS9Ii3JIadIXu2V00JJKM5H29jSsHi1SOayOYBSSSsr9SF0dWjgkbwaArTgrDxx0dJJLGzvg5+Gl+NWZDxBO1ZMlOYavMfpJJZv1kiZh5N5NNCXANPSoN7y+bmdx7SSV/BCLWhkUj/9k=);--emo:#35d6ff">
+    <div class="bg"><img src="assets/img/web/emo.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 3 节 · <b>逐句精讲 ②</b><em class="st-no">第 11–12 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">一声“哦” · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="11" data-anim style="--emo:#35d6ff;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">11</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">哦！多少年来你<span class="hl">丰润</span>的生命</div>
+              <div class="dc-read">🎙 语调抬起，读出赞叹</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>敬畏 · 赞叹</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>呼告“哦！”</i><i>呼应“丰润”</i></div>
+              <div class="dc-ana">时间突然被拉长：从“向晚”拉到“多少年来”。“丰润”与第 1 节青草相呼应——自然的生命，年年都在，从不曾真正老去。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：从眼前的春天写到“多少年”，时间被拉长。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="12" data-anim style="--emo:#35d6ff;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">12</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">永在<span class="hl">寂静的谐奏</span>里<span class="hl">勃发</span>。</div>
+              <div class="dc-read">🎙 “寂静”轻，“勃发”重而亮</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>坚定 · 礼赞</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>矛盾语“寂静的谐奏”</i><i>对比“寂静／勃发”</i></div>
+              <div class="dc-ana">“寂静”怎么还有“谐奏”？正因为无声，才像一支合奏：风、草、鸟、云各按自己的节拍生长。“勃发”一收，写出生命不声不响的顽强。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“寂静的谐奏”看似矛盾：静中自有生长的合奏。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="2">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-ov" data-slide="14" data-stanza="4" data-title="第 4 节 · 逐句品读" data-note="50" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAYAAgUDBwH/xAAoEAABBAIBAwMEAwAAAAAAAAABAAIDBAURIQYSMSJBURNSkaEjMkL/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EAB8RAAMBAAEEAwAAAAAAAAAAAAABAhESAyExQRNRYf/aAAwDAQACEQMRAD8A8ZEJHsurIT8LTbVa7wioMZ3jhXbONPDHbEV1bWLltMxPcdaRtfp6Z/LWnSR2kOqRkVsc548Kz8M8nYBTfSwkkbdOYiDjS08sUuZn10hKZiH65CrJjiONJ0OLkedNYVYdOSlvcWFMr+yVddMR2Yx7joBFRYV45cNJsZjY679vAGkHk7kUXpZrhZ2/QJvWYFqgIIiUv2W+orcvXXTAtCyX1pJDvSaf0vvYIhdI32KPrWHsKowxj4Xdpj+QnZzfIH1bTe4FybsJkK3aA4BJUX09/wBgjq8gjIIfpSudEq0z1GlHVn0fStJuArzN7gAvOKOafAR/J+01Y7q1jIu10g/K56lrwRZtHC14DvQ4QOUsVasBaNbQFzqhjwe2QflL97ICzvb/ANoKW/IEZuWtunkcI1lHHPmBc8o6QAO33BUdIQNBwXQu3gsrwzhiA5yj6DY+OES6VzTw4LhI57zy5MM7bPOxm5R7lXbnJfuKwhIujJAOVTReIwR5iwfBKNhydt2tEpdiuBiMhy4Z7LaheI1U5b02tEpgx+NyFgbDiEm4/qdsJGwEyUuu44W8EBRrfRnIdfo36wPqJWHYuX4t7LkVe66ZLvZBWHc6pjlB0AjKfsyktPnLcfklBu6onB0XFZ1nLiXfCzJZw87CpiCpGE9TTH/SqepZvuS0ZCqmY/KwVIMHlWa8lRRYudA4r615UUQEZcSEK313j3KiiwMIJXO8kr65xUUWAcnOKoSVFEQlS8qhcVFERj//2Q==);--emo:#3dffa0">
+    <div class="bg"><img src="assets/img/web/clouds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>第 4 节 · <b>逐句品读</b><em class="st-no">04 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">远古的哲人 <span class="grad">· 把时间拉长了千年</span></h2>
+      </div>
+      <div class="ov-grid">
+        <div class="ov-lines glass" data-anim style="--d:.14s">
+          <button class="line-btn on" data-line="13"><span class="ln">13</span><span class="lt">也许远古的哲人怀着<span class="hl">热望</span>，</span><span class="ln-emo">思慕 · 敬仰</span></button>
+          <button class="line-btn" data-line="14"><span class="ln">14</span><span class="lt">曾向你舒出<span class="hl">咏赞的叹息</span>，</span><span class="ln-emo">感动 · 共鸣</span></button>
+          <button class="line-btn" data-line="15"><span class="ln">15</span><span class="lt">如今却只见他<span class="hl">生命的静流</span></span><span class="ln-emo">沉静 · 思索</span></button>
+          <button class="line-btn" data-line="16"><span class="ln">16</span><span class="lt">随着季节的起伏而<span class="hl">飘逸</span>。</span><span class="ln-emo">舒展 · 释然</span></button>
+          <div class="ov-hint">👆 点任意一句 → 右边立刻显示它的情感 · 手法 · 赏析</div>
+        </div>
+        <div class="ov-panel glass" data-anim style="--d:.22s">
+          <div class="op-emo"><span class="lbl">情感</span><b>思慕 · 敬仰</b></div><div class="op-quote">也许远古的哲人怀着<span class="hl">热望</span>，</div><div class="op-tech"><span class="lbl">手法</span><i>想象“也许”</i><i>点面“远古的哲人”</i></div><div class="op-ana">诗人把镜头拉得更远：多少年前的哲人，也怀着同样的热望站在自然面前。“也许”是想象，却让人和古人瞬间靠近了。</div><div class="op-note">✍️ <b>笔记</b>：古今哲人都在自然面前“热望”，这是生命的共鸣。</div><div class="op-read">🎙 <b>朗读</b>：语调悠远，像在讲古老的事</div>
+        </div>
+      </div>
+      <div class="ov-foot" data-anim style="--d:.3s">
+        <button class="mystery" data-mystery><i>🤔 本节情感是什么？点我揭晓</i><span>思慕 · 沉静 · 释然</span></button>
+        <button class="listen" data-audio="assets/audio/narr_3_think.mp3" data-label="第 3–4 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听本节讲解</button>
+        <button class="btn-note" data-note="40">✍️ 记笔记 40s</button>
+        <button class="btn-ghost" data-goto="15">进入逐句精讲 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="15" data-stanza="4" data-title="第 4 节 · 逐句精讲 ①" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAYAAgUDBwH/xAAoEAABBAIBAwMEAwAAAAAAAAABAAIDBAURIQYSMSJBURNSkaEjMkL/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EAB8RAAMBAAEEAwAAAAAAAAAAAAABAhESAyExQRNRYf/aAAwDAQACEQMRAD8A8ZEJHsurIT8LTbVa7wioMZ3jhXbONPDHbEV1bWLltMxPcdaRtfp6Z/LWnSR2kOqRkVsc548Kz8M8nYBTfSwkkbdOYiDjS08sUuZn10hKZiH65CrJjiONJ0OLkedNYVYdOSlvcWFMr+yVddMR2Yx7joBFRYV45cNJsZjY679vAGkHk7kUXpZrhZ2/QJvWYFqgIIiUv2W+orcvXXTAtCyX1pJDvSaf0vvYIhdI32KPrWHsKowxj4Xdpj+QnZzfIH1bTe4FybsJkK3aA4BJUX09/wBgjq8gjIIfpSudEq0z1GlHVn0fStJuArzN7gAvOKOafAR/J+01Y7q1jIu10g/K56lrwRZtHC14DvQ4QOUsVasBaNbQFzqhjwe2QflL97ICzvb/ANoKW/IEZuWtunkcI1lHHPmBc8o6QAO33BUdIQNBwXQu3gsrwzhiA5yj6DY+OES6VzTw4LhI57zy5MM7bPOxm5R7lXbnJfuKwhIujJAOVTReIwR5iwfBKNhydt2tEpdiuBiMhy4Z7LaheI1U5b02tEpgx+NyFgbDiEm4/qdsJGwEyUuu44W8EBRrfRnIdfo36wPqJWHYuX4t7LkVe66ZLvZBWHc6pjlB0AjKfsyktPnLcfklBu6onB0XFZ1nLiXfCzJZw87CpiCpGE9TTH/SqepZvuS0ZCqmY/KwVIMHlWa8lRRYudA4r615UUQEZcSEK313j3KiiwMIJXO8kr65xUUWAcnOKoSVFEQlS8qhcVFERj//2Q==);--emo:#3dffa0">
+    <div class="bg"><img src="assets/img/web/clouds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 4 节 · <b>逐句精讲 ①</b><em class="st-no">第 13–14 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">远古的哲人 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="13" data-anim style="--emo:#3dffa0;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">13</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">也许远古的哲人怀着<span class="hl">热望</span>，</div>
+              <div class="dc-read">🎙 语调悠远，像在讲古老的事</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>思慕 · 敬仰</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>想象“也许”</i><i>点面“远古的哲人”</i></div>
+              <div class="dc-ana">诗人把镜头拉得更远：多少年前的哲人，也怀着同样的热望站在自然面前。“也许”是想象，却让人和古人瞬间靠近了。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：古今哲人都在自然面前“热望”，这是生命的共鸣。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="14" data-anim style="--emo:#3dffa0;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">14</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">曾向你舒出<span class="hl">咏赞的叹息</span>，</div>
+              <div class="dc-read">🎙 “咏赞的叹息”读得悠长</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>感动 · 共鸣</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人“你”</i><i>化声为形“舒出”</i></div>
+              <div class="dc-ana">叹息也能“咏赞”？因为被震撼得太深，说出的赞叹全化成了一声长叹。古今的人面对自然都是这样——说不出，只能叹息。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“咏赞的叹息”：最深的赞叹，往往说不出口。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="3">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="16" data-stanza="4" data-title="第 4 节 · 逐句精讲 ②" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAYAAgUDBwH/xAAoEAABBAIBAwMEAwAAAAAAAAABAAIDBAURIQYSMSJBURNSkaEjMkL/xAAYAQADAQEAAAAAAAAAAAAAAAABAgMABP/EAB8RAAMBAAEEAwAAAAAAAAAAAAABAhESAyExQRNRYf/aAAwDAQACEQMRAD8A8ZEJHsurIT8LTbVa7wioMZ3jhXbONPDHbEV1bWLltMxPcdaRtfp6Z/LWnSR2kOqRkVsc548Kz8M8nYBTfSwkkbdOYiDjS08sUuZn10hKZiH65CrJjiONJ0OLkedNYVYdOSlvcWFMr+yVddMR2Yx7joBFRYV45cNJsZjY679vAGkHk7kUXpZrhZ2/QJvWYFqgIIiUv2W+orcvXXTAtCyX1pJDvSaf0vvYIhdI32KPrWHsKowxj4Xdpj+QnZzfIH1bTe4FybsJkK3aA4BJUX09/wBgjq8gjIIfpSudEq0z1GlHVn0fStJuArzN7gAvOKOafAR/J+01Y7q1jIu10g/K56lrwRZtHC14DvQ4QOUsVasBaNbQFzqhjwe2QflL97ICzvb/ANoKW/IEZuWtunkcI1lHHPmBc8o6QAO33BUdIQNBwXQu3gsrwzhiA5yj6DY+OES6VzTw4LhI57zy5MM7bPOxm5R7lXbnJfuKwhIujJAOVTReIwR5iwfBKNhydt2tEpdiuBiMhy4Z7LaheI1U5b02tEpgx+NyFgbDiEm4/qdsJGwEyUuu44W8EBRrfRnIdfo36wPqJWHYuX4t7LkVe66ZLvZBWHc6pjlB0AjKfsyktPnLcfklBu6onB0XFZ1nLiXfCzJZw87CpiCpGE9TTH/SqepZvuS0ZCqmY/KwVIMHlWa8lRRYudA4r615UUQEZcSEK313j3KiiwMIJXO8kr65xUUWAcnOKoSVFEQlS8qhcVFERj//2Q==);--emo:#3dffa0">
+    <div class="bg"><img src="assets/img/web/clouds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 4 节 · <b>逐句精讲 ②</b><em class="st-no">第 15–16 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">远古的哲人 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="15" data-anim style="--emo:#3dffa0;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">15</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">如今却只见他<span class="hl">生命的静流</span></div>
+              <div class="dc-read">🎙 慢、轻，读出若有所思</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>沉静 · 思索</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>比喻“静流”</i><i>转折“却”</i></div>
+              <div class="dc-ana">“却”一转折：哲人早已远去，只剩他的生命像一条安静的河。“静流”是比喻——表面波澜不惊，底下日夜不息。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“静流”＝生命像静水深流（比喻）。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="16" data-anim style="--emo:#3dffa0;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">16</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">随着季节的起伏而<span class="hl">飘逸</span>。</div>
+              <div class="dc-read">🎙 “飘逸”轻扬，像放下一口气</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>舒展 · 释然</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟物“飘逸”</i><i>以景结情</i></div>
+              <div class="dc-ana">生命像水，跟着季节一涨一落，却始终“飘逸”不滞。诗人在这里找到了答案：人不必留住春天，人可以像春天一样自在起伏。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：生命随季节起伏，却不被季节困住。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="3">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-ov" data-slide="17" data-stanza="5" data-title="第 5 节 · 逐句品读" data-note="50" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==);--emo:#ffe066">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>第 5 节 · <b>逐句品读</b><em class="st-no">05 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">去吧，去吧 <span class="grad">· 一声生命的宣言</span></h2>
+      </div>
+      <div class="ov-grid">
+        <div class="ov-lines glass" data-anim style="--d:.14s">
+          <button class="line-btn on" data-line="17"><span class="ln">17</span><span class="lt"><span class="hl">去吧，去吧</span>，哦生命的飞奔，</span><span class="ln-emo">激昂 · 奔放</span></button>
+          <button class="line-btn" data-line="18"><span class="ln">18</span><span class="lt">叫天风<span class="hl">挽</span>你<span class="hl">坦荡</span>地漫游，</span><span class="ln-emo">豪迈 · 洒脱</span></button>
+          <button class="line-btn" data-line="19"><span class="ln">19</span><span class="lt">像鸟的歌唱，云的<span class="hl">流盼</span>，树的摇曳；</span><span class="ln-emo">欢快 · 自由</span></button>
+          <button class="line-btn" data-line="20"><span class="ln">20</span><span class="lt">哦，让我的呼吸与自然<span class="hl">合流</span>！</span><span class="ln-emo">渴望 · 融和</span></button>
+          <button class="line-btn" data-line="21"><span class="ln">21</span><span class="lt">让<span class="hl">欢笑和哀愁</span>洒向我心里，</span><span class="ln-emo">坦荡 · 接纳</span></button>
+          <button class="line-btn" data-line="22"><span class="ln">22</span><span class="lt">像季节<span class="hl">燃起花朵</span>又把它<span class="hl">吹熄</span>。</span><span class="ln-emo">豁达 · 达观</span></button>
+          <div class="ov-hint">👆 点任意一句 → 右边立刻显示它的情感 · 手法 · 赏析</div>
+        </div>
+        <div class="ov-panel glass" data-anim style="--d:.22s">
+          <div class="op-emo"><span class="lbl">情感</span><b>激昂 · 奔放</b></div><div class="op-quote"><span class="hl">去吧，去吧</span>，哦生命的飞奔，</div><div class="op-tech"><span class="lbl">手法</span><i>呼告“去吧”</i><i>反复</i></div><div class="op-ana">两个“去吧”是全诗情绪的起跑线：不再叹息，直接喊出声来。诗人把生命叫作“飞奔”，这是请求，更是召唤——快去吧，别停。</div><div class="op-note">✍️ <b>笔记</b>：“去吧，去吧”＝呼告＋反复，情绪由静转爆。</div><div class="op-read">🎙 <b>朗读</b>：放开声音，两个“去吧”层层上扬</div>
+        </div>
+      </div>
+      <div class="ov-foot" data-anim style="--d:.3s">
+        <button class="mystery" data-mystery><i>🤔 本节情感是什么？点我揭晓</i><span>激昂 · 奔放 · 豁达</span></button>
+        <button class="listen" data-audio="assets/audio/narr_4_final.mp3" data-label="第 5 节品读 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听本节讲解</button>
+        <button class="btn-note" data-note="40">✍️ 记笔记 40s</button>
+        <button class="btn-ghost" data-goto="18">进入逐句精讲 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="18" data-stanza="5" data-title="第 5 节 · 逐句精讲 ①" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==);--emo:#ffe066">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 5 节 · <b>逐句精讲 ①</b><em class="st-no">第 17–18 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">去吧，去吧 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="17" data-anim style="--emo:#ffe066;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">17</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote"><span class="hl">去吧，去吧</span>，哦生命的飞奔，</div>
+              <div class="dc-read">🎙 放开声音，两个“去吧”层层上扬</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>激昂 · 奔放</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>呼告“去吧”</i><i>反复</i></div>
+              <div class="dc-ana">两个“去吧”是全诗情绪的起跑线：不再叹息，直接喊出声来。诗人把生命叫作“飞奔”，这是请求，更是召唤——快去吧，别停。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“去吧，去吧”＝呼告＋反复，情绪由静转爆。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="18" data-anim style="--emo:#ffe066;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">18</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">叫天风<span class="hl">挽</span>你<span class="hl">坦荡</span>地漫游，</div>
+              <div class="dc-read">🎙 “坦荡”读得开阔、舒展</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>豪迈 · 洒脱</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>拟人“天风挽你”</i><i>炼字“坦荡”</i></div>
+              <div class="dc-ana">天风来“挽”你的手臂，一起漫游。一个“挽”字多亲密——人和风成了并肩的同路人；“坦荡”是姿态，也是心胸。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“挽”字：人和风成了并肩的朋友。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="4">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="19" data-stanza="5" data-title="第 5 节 · 逐句精讲 ②" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==);--emo:#ffe066">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 5 节 · <b>逐句精讲 ②</b><em class="st-no">第 19–20 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">去吧，去吧 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="19" data-anim style="--emo:#ffe066;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">19</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">像鸟的歌唱，云的<span class="hl">流盼</span>，树的摇曳；</div>
+              <div class="dc-read">🎙 三个短句排着队读，一句比一句舒展</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>欢快 · 自由</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>排比</i><i>比喻</i><i>移用“流盼”</i></div>
+              <div class="dc-ana">三个比喻排着队来：唱的、看的、动的——鸟、云、树把春天的三种自由全包了。“流盼”是人的眼神移给了云，于是云也有了眼波。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：排比三连：把“生命的飞奔”具体成三个画面。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="20" data-anim style="--emo:#ffe066;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">20</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">哦，让我的呼吸与自然<span class="hl">合流</span>！</div>
+              <div class="dc-read">🎙 高声、坚定，句末停住</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>渴望 · 融和</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>直抒胸臆</i><i>呼告“哦”</i></div>
+              <div class="dc-ana">全诗的中心句。“合流”不是融进风景里去，而是让心的呼吸和万物的呼吸同一个节拍——我不再是一个看的人，我就是自然的一部分。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：全诗核心句：呼吸合流＝物我合一（背下来）。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="4">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide st-deep" data-slide="20" data-stanza="5" data-title="第 5 节 · 逐句精讲 ③" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==);--emo:#ffe066">
+    <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head s-head-sm">
+        <span class="kicker" data-anim>第 5 节 · <b>逐句精讲 ③</b><em class="st-no">第 21–22 行</em></span>
+        <h2 class="title" data-anim style="--d:.06s">去吧，去吧 · <span class="grad">逐字拆解</span></h2>
+      </div>
+      <div class="deep-grid">
+        <div class="deep-card glass masked" data-line="21" data-anim style="--emo:#ffe066;--d:.12s" role="button" tabindex="0">
+          <span class="dc-no">21</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">让<span class="hl">欢笑和哀愁</span>洒向我心里，</div>
+              <div class="dc-read">🎙 “欢笑”亮，“哀愁”沉</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>坦荡 · 接纳</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>对比“欢笑／哀愁”</i><i>移用“洒”</i></div>
+              <div class="dc-ana">欢乐和悲伤一样地来，都一样地接受。“洒”字像春天的雨，不偏爱谁——不拒绝欢喜，也不逃避忧伤。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：欢乐与哀愁是生命的两面，都要坦然接受。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+        <div class="deep-card glass masked" data-line="22" data-anim style="--emo:#ffe066;--d:.2s" role="button" tabindex="0">
+          <span class="dc-no">22</span>
+          <div class="dc-main">
+            <div class="dc-top">
+              <div class="dc-quote">像季节<span class="hl">燃起花朵</span>又把它<span class="hl">吹熄</span>。</div>
+              <div class="dc-read">🎙 放慢，“燃起”扬起，“吹熄”轻轻落下</div>
+            </div>
+            <div class="dc-reveal">
+              <div class="dc-emo"><span class="lbl">情感</span><b>豁达 · 达观</b></div>
+              <div class="dc-tech"><span class="lbl">手法</span><i>比喻</i><i>对比“燃起／吹熄”</i></div>
+              <div class="dc-ana">季节会燃起花，也会吹熄花——花开是热烈，花落是从容。生命也如此：不必害怕熄灭，因为下一季还会再燃。这不是躺平，是看透之后的豁达。</div>
+              <div class="dc-note">✍️ <b>笔记</b>：“燃起—吹熄”：热烈地开，从容地落＝豁达。</div>
+            </div>
+          </div>
+          <div class="dc-mask"><span>👆 点一下，揭晓情感 · 手法 · 赏析</span></div>
+        </div>
+      </div>
+      <div class="deep-foot" data-anim style="--d:.3s">
+        <button class="deep-all btn-ghost">✨ 全部揭晓</button>
+        <button class="btn-quiz" data-quiz="4">随堂一问 ✋</button>
+        <span class="deep-hint">先读原句 → 点卡片揭晓情感 · 手法 · 赏析 → 看懂了再点下一句</span>
+      </div>
+    </div>
+  </section>
+
+
+    <section class="slide emo-page" data-slide="21" data-title="把握诗歌情感 · 情绪曲线" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAQUBAQAAAAAAAAAAAAAAAwACBAUGBwH/xAAkEAACAgICAgEFAQAAAAAAAAABAgADBBEFIRIxQRMUFSIyQv/EABkBAAMBAQEAAAAAAAAAAAAAAAABAgQDBf/EACARAQEAAgICAgMAAAAAAAAAAAABAhIDEQQTFDEhQVH/2gAMAwEAAhEDEQA/AOKgCFXQkTbAx6u25v2jx+k9GAh0tAkFVPjueCwiT3B0uqW8huHS0A6lPTnNWuo9csk7kWFrWix71EssfLQa7mTXLIHuGTkCPmcMuPsri3OJnopHct6uRVUB2JzirkyNftJlfMvrXlM+fB2WtjouNzCeXsS4xeaQL/QnK6uWI/1JlfOMo/qZ8/G7H5c+SpGMMMNT2JCF3i3uT6Lwye5suVirRK8TyGtz38duCXKZH1uWeNb9RJF5MoVyqGvF7MJ+KK+pLFvi/uTFcFQZF5soW1VR4uwjoTxeJuPwZe15SBfErJFOTWp/YCK+TlC9lZ0cVeD6MKvF5A+DNZS+O43oR4uo3ogSPl0vbWXTj7wPRnrYd4+DNjStDj0Iy77dDogRTyr/AAe1xUXkmGryynzK/wCpowwAZdzfY7arFMwE9mTqOQ8B0ZnS5U+44XsB7k3jLVo2ztne5LxuUCjRMyleUT0TCfcPvoyLxJ0bSrkaCdkiHObTYv6kTGU3Wa2SYT796z7M5XhLRra84of66hH5ADvymaqz1dO27ke7kWQ/11J9PY0bXH5oVjto3K5b6g2rbmI/IM/owlXKMh7O4fH/AGXrZ3yJhUsIEUU9CtBO2xuDViTqKKE+iOP6mSKm63FFJpH2ZLKNCNFhcdxRRSGLUpHe424mKKTPskf6pU6E9Nh9xRS7Dj//2Q==)">
+    <div class="bg"><img src="assets/img/web/wind.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
+    <div class="inner">
+      <div class="s-head">
+        <span class="kicker" data-anim>把握情感 · <b>22 行情绪曲线</b></span>
+        <h2 class="title" data-anim style="--d:.06s">每一行，都有它的<span class="grad">温度</span> 🌡️</h2>
+      </div>
+      <div class="emo-grid">
+        <div class="glass chart-card" data-anim style="--d:.14s">
+          <svg viewBox="0 0 1160 430" preserveAspectRatio="xMidYMid meet" id="emoSvg">
+            <defs>
+              <linearGradient id="egrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c6ff5e"/><stop offset="25%" stop-color="#2ef2e6"/><stop offset="50%" stop-color="#35d6ff"/><stop offset="75%" stop-color="#3dffa0"/><stop offset="100%" stop-color="#ffe066"/>
+              </linearGradient>
+              <linearGradient id="earea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2ef2e6" stop-opacity=".34"/><stop offset="100%" stop-color="#2ef2e6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="40" y1="96" x2="1120" y2="96" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="10" y="101" class="ey">激昂</text><line x1="40" y1="176" x2="1120" y2="176" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="10" y="181" class="ey">沉醉</text><line x1="40" y1="256" x2="1120" y2="256" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="10" y="261" class="ey">思索</text><line x1="40" y1="336" x2="1120" y2="336" stroke="rgba(255,255,255,.12)" stroke-width="1"/><text x="10" y="341" class="ey">低沉</text>
+            <text x="130.9" y="22" text-anchor="middle" class="egrp">第 1 节</text><line x1="230.7" y1="34" x2="230.7" y2="392" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="6 8"/><text x="330.5" y="22" text-anchor="middle" class="egrp">第 2 节</text><line x1="430.3" y1="34" x2="430.3" y2="392" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="6 8"/><text x="530.1" y="22" text-anchor="middle" class="egrp">第 3 节</text><line x1="629.9" y1="34" x2="629.9" y2="392" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="6 8"/><text x="729.7" y="22" text-anchor="middle" class="egrp">第 4 节</text><line x1="829.5" y1="34" x2="829.5" y2="392" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="6 8"/><text x="979.2" y="22" text-anchor="middle" class="egrp">第 5 节</text>
+            <path class="earea" fill="url(#earea)" d="M56.0,162.0 C64.3,160.0 89.3,151.0 105.9,150.0 C122.5,149.0 139.2,158.0 155.8,156.0 C172.4,154.0 189.1,142.0 205.7,138.0 C222.3,134.0 239.0,135.0 255.6,132.0 C272.3,129.0 288.9,122.0 305.5,120.0 C322.2,118.0 338.8,122.0 355.4,120.0 C372.1,118.0 388.7,89.0 405.3,108.0 C422.0,127.0 438.6,215.0 455.2,234.0 C471.9,253.0 488.5,230.0 505.1,222.0 C521.8,214.0 538.4,194.0 555.0,186.0 C571.7,178.0 588.3,172.0 605.0,174.0 C621.6,176.0 638.2,195.0 654.9,198.0 C671.5,201.0 688.1,191.0 704.8,192.0 C721.4,193.0 738.0,205.0 754.7,204.0 C771.3,203.0 787.9,202.0 804.6,186.0 C821.2,170.0 837.8,123.0 854.5,108.0 C871.1,93.0 887.7,99.0 904.4,96.0 C921.0,93.0 937.7,92.5 954.3,90.0 C970.9,87.5 987.6,81.0 1004.2,81.0 C1020.8,81.0 1037.5,91.5 1054.1,90.0 C1070.7,88.5 1095.7,75.0 1104.0,72.0 L1104.0,396 L56.0,396 Z"/>
+            <path class="eline" stroke="url(#egrad)" d="M56.0,162.0 C64.3,160.0 89.3,151.0 105.9,150.0 C122.5,149.0 139.2,158.0 155.8,156.0 C172.4,154.0 189.1,142.0 205.7,138.0 C222.3,134.0 239.0,135.0 255.6,132.0 C272.3,129.0 288.9,122.0 305.5,120.0 C322.2,118.0 338.8,122.0 355.4,120.0 C372.1,118.0 388.7,89.0 405.3,108.0 C422.0,127.0 438.6,215.0 455.2,234.0 C471.9,253.0 488.5,230.0 505.1,222.0 C521.8,214.0 538.4,194.0 555.0,186.0 C571.7,178.0 588.3,172.0 605.0,174.0 C621.6,176.0 638.2,195.0 654.9,198.0 C671.5,201.0 688.1,191.0 704.8,192.0 C721.4,193.0 738.0,205.0 754.7,204.0 C771.3,203.0 787.9,202.0 804.6,186.0 C821.2,170.0 837.8,123.0 854.5,108.0 C871.1,93.0 887.7,99.0 904.4,96.0 C921.0,93.0 937.7,92.5 954.3,90.0 C970.9,87.5 987.6,81.0 1004.2,81.0 C1020.8,81.0 1037.5,91.5 1054.1,90.0 C1070.7,88.5 1095.7,75.0 1104.0,72.0"/>
+            <g class="enode on" data-line="1"><circle class="hit" cx="56.0" cy="162.0" r="20" fill="transparent"/><circle class="halo" cx="56.0" cy="162.0" r="14" fill="#c6ff5e" opacity=".18"/><circle class="dot" cx="56.0" cy="162.0" r="7" fill="#c6ff5e" stroke="#fff" stroke-width="2.5"/><text class="elno" x="56.0" y="186.0" text-anchor="middle">01</text></g><g class="enode" data-line="2"><circle class="hit" cx="105.9" cy="150.0" r="20" fill="transparent"/><circle class="halo" cx="105.9" cy="150.0" r="14" fill="#c6ff5e" opacity=".18"/><circle class="dot" cx="105.9" cy="150.0" r="7" fill="#c6ff5e" stroke="#fff" stroke-width="2.5"/><text class="elno" x="105.9" y="174.0" text-anchor="middle">02</text></g><g class="enode" data-line="3"><circle class="hit" cx="155.8" cy="156.0" r="20" fill="transparent"/><circle class="halo" cx="155.8" cy="156.0" r="14" fill="#c6ff5e" opacity=".18"/><circle class="dot" cx="155.8" cy="156.0" r="7" fill="#c6ff5e" stroke="#fff" stroke-width="2.5"/><text class="elno" x="155.8" y="180.0" text-anchor="middle">03</text></g><g class="enode" data-line="4"><circle class="hit" cx="205.7" cy="138.0" r="20" fill="transparent"/><circle class="halo" cx="205.7" cy="138.0" r="14" fill="#c6ff5e" opacity=".18"/><circle class="dot" cx="205.7" cy="138.0" r="7" fill="#c6ff5e" stroke="#fff" stroke-width="2.5"/><text class="elno" x="205.7" y="162.0" text-anchor="middle">04</text></g><g class="enode" data-line="5"><circle class="hit" cx="255.6" cy="132.0" r="20" fill="transparent"/><circle class="halo" cx="255.6" cy="132.0" r="14" fill="#2ef2e6" opacity=".18"/><circle class="dot" cx="255.6" cy="132.0" r="7" fill="#2ef2e6" stroke="#fff" stroke-width="2.5"/><text class="elno" x="255.6" y="156.0" text-anchor="middle">05</text></g><g class="enode" data-line="6"><circle class="hit" cx="305.5" cy="120.0" r="20" fill="transparent"/><circle class="halo" cx="305.5" cy="120.0" r="14" fill="#2ef2e6" opacity=".18"/><circle class="dot" cx="305.5" cy="120.0" r="7" fill="#2ef2e6" stroke="#fff" stroke-width="2.5"/><text class="elno" x="305.5" y="144.0" text-anchor="middle">06</text></g><g class="enode" data-line="7"><circle class="hit" cx="355.4" cy="120.0" r="20" fill="transparent"/><circle class="halo" cx="355.4" cy="120.0" r="14" fill="#2ef2e6" opacity=".18"/><circle class="dot" cx="355.4" cy="120.0" r="7" fill="#2ef2e6" stroke="#fff" stroke-width="2.5"/><text class="elno" x="355.4" y="144.0" text-anchor="middle">07</text></g><g class="enode" data-line="8"><circle class="hit" cx="405.3" cy="108.0" r="20" fill="transparent"/><circle class="halo" cx="405.3" cy="108.0" r="14" fill="#2ef2e6" opacity=".18"/><circle class="dot" cx="405.3" cy="108.0" r="7" fill="#2ef2e6" stroke="#fff" stroke-width="2.5"/><text class="elno" x="405.3" y="132.0" text-anchor="middle">08</text></g><g class="enode" data-line="9"><circle class="hit" cx="455.2" cy="234.0" r="20" fill="transparent"/><circle class="halo" cx="455.2" cy="234.0" r="14" fill="#35d6ff" opacity=".18"/><circle class="dot" cx="455.2" cy="234.0" r="7" fill="#35d6ff" stroke="#fff" stroke-width="2.5"/><text class="elno" x="455.2" y="258.0" text-anchor="middle">09</text></g><g class="enode" data-line="10"><circle class="hit" cx="505.1" cy="222.0" r="20" fill="transparent"/><circle class="halo" cx="505.1" cy="222.0" r="14" fill="#35d6ff" opacity=".18"/><circle class="dot" cx="505.1" cy="222.0" r="7" fill="#35d6ff" stroke="#fff" stroke-width="2.5"/><text class="elno" x="505.1" y="246.0" text-anchor="middle">10</text></g><g class="enode" data-line="11"><circle class="hit" cx="555.0" cy="186.0" r="20" fill="transparent"/><circle class="halo" cx="555.0" cy="186.0" r="14" fill="#35d6ff" opacity=".18"/><circle class="dot" cx="555.0" cy="186.0" r="7" fill="#35d6ff" stroke="#fff" stroke-width="2.5"/><text class="elno" x="555.0" y="210.0" text-anchor="middle">11</text></g><g class="enode" data-line="12"><circle class="hit" cx="605.0" cy="174.0" r="20" fill="transparent"/><circle class="halo" cx="605.0" cy="174.0" r="14" fill="#35d6ff" opacity=".18"/><circle class="dot" cx="605.0" cy="174.0" r="7" fill="#35d6ff" stroke="#fff" stroke-width="2.5"/><text class="elno" x="605.0" y="198.0" text-anchor="middle">12</text></g><g class="enode" data-line="13"><circle class="hit" cx="654.9" cy="198.0" r="20" fill="transparent"/><circle class="halo" cx="654.9" cy="198.0" r="14" fill="#3dffa0" opacity=".18"/><circle class="dot" cx="654.9" cy="198.0" r="7" fill="#3dffa0" stroke="#fff" stroke-width="2.5"/><text class="elno" x="654.9" y="222.0" text-anchor="middle">13</text></g><g class="enode" data-line="14"><circle class="hit" cx="704.8" cy="192.0" r="20" fill="transparent"/><circle class="halo" cx="704.8" cy="192.0" r="14" fill="#3dffa0" opacity=".18"/><circle class="dot" cx="704.8" cy="192.0" r="7" fill="#3dffa0" stroke="#fff" stroke-width="2.5"/><text class="elno" x="704.8" y="216.0" text-anchor="middle">14</text></g><g class="enode" data-line="15"><circle class="hit" cx="754.7" cy="204.0" r="20" fill="transparent"/><circle class="halo" cx="754.7" cy="204.0" r="14" fill="#3dffa0" opacity=".18"/><circle class="dot" cx="754.7" cy="204.0" r="7" fill="#3dffa0" stroke="#fff" stroke-width="2.5"/><text class="elno" x="754.7" y="228.0" text-anchor="middle">15</text></g><g class="enode" data-line="16"><circle class="hit" cx="804.6" cy="186.0" r="20" fill="transparent"/><circle class="halo" cx="804.6" cy="186.0" r="14" fill="#3dffa0" opacity=".18"/><circle class="dot" cx="804.6" cy="186.0" r="7" fill="#3dffa0" stroke="#fff" stroke-width="2.5"/><text class="elno" x="804.6" y="210.0" text-anchor="middle">16</text></g><g class="enode" data-line="17"><circle class="hit" cx="854.5" cy="108.0" r="20" fill="transparent"/><circle class="halo" cx="854.5" cy="108.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="854.5" cy="108.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="854.5" y="132.0" text-anchor="middle">17</text></g><g class="enode" data-line="18"><circle class="hit" cx="904.4" cy="96.0" r="20" fill="transparent"/><circle class="halo" cx="904.4" cy="96.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="904.4" cy="96.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="904.4" y="120.0" text-anchor="middle">18</text></g><g class="enode" data-line="19"><circle class="hit" cx="954.3" cy="90.0" r="20" fill="transparent"/><circle class="halo" cx="954.3" cy="90.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="954.3" cy="90.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="954.3" y="114.0" text-anchor="middle">19</text></g><g class="enode" data-line="20"><circle class="hit" cx="1004.2" cy="81.0" r="20" fill="transparent"/><circle class="halo" cx="1004.2" cy="81.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="1004.2" cy="81.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="1004.2" y="105.0" text-anchor="middle">20</text></g><g class="enode" data-line="21"><circle class="hit" cx="1054.1" cy="90.0" r="20" fill="transparent"/><circle class="halo" cx="1054.1" cy="90.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="1054.1" cy="90.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="1054.1" y="114.0" text-anchor="middle">21</text></g><g class="enode" data-line="22"><circle class="hit" cx="1104.0" cy="72.0" r="20" fill="transparent"/><circle class="halo" cx="1104.0" cy="72.0" r="14" fill="#ffe066" opacity=".18"/><circle class="dot" cx="1104.0" cy="72.0" r="7" fill="#ffe066" stroke="#fff" stroke-width="2.5"/><text class="elno" x="1104.0" y="96.0" text-anchor="middle">22</text></g>
+          </svg>
+          <div class="axis-note"><span>← 诗歌推进：第 1 行 → 第 22 行</span><span>点击任意圆点，看这一行的情感与解析</span></div>
+        </div>
+        <div class="emo-side">
+          <div class="ov-panel glass" id="ecDetail" data-anim style="--d:.22s;--emo:#c6ff5e">
+            <div class="op-emo"><span class="lbl">情感</span><b>期待 · 惊喜</b></div><div class="op-quote">我看一阵向晚的<span class="hl">春风</span></div><div class="op-tech"><span class="lbl">手法</span><i>起笔“我看”</i><i>视觉</i></div><div class="op-ana">诗一开头就递来一个“看”字——不说“我想”，只说“我看”。这是把镜头举起来了：向晚时分，一阵春风正从他眼前经过。</div><div class="op-note">✍️ <b>笔记</b>：“我看”＝举起镜头，全诗由“看”领起。</div><div class="op-read">🎙 <b>朗读</b>：“我看”轻起，像忽然抬头</div>
+          </div>
+          <div class="emo-chunks" data-anim style="--d:.28s"><button class="chunk" data-jump="1"><b>第 1–2 节</b><span>欢喜 · 沉醉</span></button><button class="chunk" data-jump="9"><b>第 3 节</b><span>怅惘 · 追问</span></button><button class="chunk" data-jump="13"><b>第 4 节</b><span>沉静 · 哲思</span></button><button class="chunk" data-jump="17"><b>第 5 节</b><span>豁达 · 激昂</span></button></div>
           <div class="s8-actions" data-anim style="--d:.34s">
-            <button class="listen" data-audio="assets/audio/narr_5_emotion.mp3" data-label="情感梳理 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
+            <button class="listen" data-audio="assets/audio/narr_5_emotion.mp3" data-label="情感梳理 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听情感梳理</button>
             <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
           </div>
         </div>
@@ -945,45 +1663,38 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     </div>
   </section>
 
-  <!-- ===== 9 意象与手法 ===== -->
-  <section class="slide" data-slide="9" data-title="意象与手法" data-note="50" style="--bgblur:url(assets/img/blur/birds.jpg)">
+
+    <section class="slide match-page" data-slide="22" data-title="意象与手法 · 连线配对" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABgcABAUDAgEI/8QALBAAAQQCAgAGAAYDAQAAAAAAAQACAwQFEQYhBxITMUFRFCIjMmGRFRYzcf/EABoBAAIDAQEAAAAAAAAAAAAAAAIDAQQFBgD/xAAgEQACAgIDAAMBAAAAAAAAAAABAgADERIEITEFIkET/9oADAMBAAIRAxEAPwBNw490g9l5ipk2Gxn5OkaZ3jVjDSFwYfJ/4hWeYCwHjogrpAduxOV2xCo8BmnxQsxMLut9ISlqOpPdFK0ghPLwvzVXI0hSs+U7Gu1X5/4cRuL7NZg0e+lVF2r6vHEfXYRCzR7cSFxMZRPc49LXkLSw9KjLi5Ge7SrQwfIr+kxPJpbWGggsDySkBVJahb8Li0vhP5SQoK5hh5o5TFwQbLHArJZXLidLs+aWX9ziV2r15S0lrSVAUj2FtONauTM1p+05vDjjzLDWvI+EooC6KYFzT0U5fDPODyNha3tK5AOnUEHJnPk+RfZqubNFo6+kqbtfUziPba/QXNsFFPTcYIxvXwlEMC6Sw6ORujtHxnUrkStaSrYlDjOXnxNpkkbiNFPfjPKq/IKQr2CC4jXaR1vCS0pP2nS2+NXpaVhha4jtTfStgyICckocQ+5FxFrJjKyPbD30Fgz8ZqSQkkAFNLCysyuJ80oDiGoMyGNls5B0UIIZtZ62sp1Jlhq8jYfsV2awAic7027CGrGKlBOmH+k9JOM1wP13t3/K4/67hmf9HsVtOT15FhDmIpuNsE9RO/pbuCgELxHYZoH7TJyTeP0Ij5QwuCXmayMUtg/hwGjfwnKxs/IRYL+yzk8ZRYQ5hGymV4U4WtI0SADaU1BklqZokcSE7vDFscADWlK5Kla8QqLAXxNqkTeYWyDYP2gnk+MjqXvNG3XaM8dYEDgD8r5msKzIN9Zo2VWqbR+/INyl0+vsWtuWCaPySs7+1hTtZXlBj9ke5Dj7RGXFnYQdkKGpSGj2WhUQfJl3MV9hbxLmQpQ+jK78vstyzyelHG+WIAuI90qTDJEfy7WnjZuiyYnX8pdnFQnaHVzmA1kznKLM87ix5AWKclanB3M7+1o5OnE4l0aq0sb6xIJ0nqqgRRuO3sxbLppX6c8lSHFuncA0EkrfdgiH9dog4/x5xnYTGSN/SJnCjMlXLHEzcTw60YhJ6ZTR4HhDQb55Rorco42KGg39MAgfSrPvfhSQ0aWTbyGsys2KqBWQxlSWq2N3Su1nER6PYUUQWeT1Xs7uow2oSHNHaD8/xmvAHSNI2ooi47kNjMVza1KZxBT/ABsbnnfwqduBsbtN6UUWoD3OdboTg1g+e1ZqVQ5+wdKKIjBQ9wqwWDitSt9Q7TKxnHaleAODBsD6UUWVy3I6zOk+NrUjJE93T6UZa0dIauNBcSVFFWqly+f/2Q==)">
     <div class="bg"><img src="assets/img/web/birds.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
+    <div class="aura"><i></i><i></i></div>
     <div class="inner">
       <div class="s-head">
-        <span class="kicker" data-anim>09 · <b>意象与手法</b></span>
-        <h2 class="title" data-anim style="--d:.08s">考点来了：<span class="grad">意象 &amp; 手法</span> ✍️</h2>
+        <span class="kicker" data-anim>意象与手法 · <b>连线配对</b></span>
+        <h2 class="title" data-anim style="--d:.06s">一句诗，配一个手法 —— <span class="grad">你行你上</span> 👆</h2>
       </div>
-      <div class="s9-grid">
-        <div class="glass img-pool" data-anim style="--d:.16s">
-          <h3>🌿 意象群</h3>
-          <div class="pool">
-            <span class="c1">春风</span><span>青草</span><span class="c2">绿潮</span><span>远水</span><span>飞鸟</span><span class="c1">晴空</span><span>流云</span><span class="c2">大地</span><span>天风</span><span class="c1">花朵</span><span class="c2">生命的静流</span>
-          </div>
-          <div class="pool-note"><b>共同特点：</b>自由 · 流动 · 充满生命力。诗人把它们从低到高排开，构成一幅<b>生机勃勃的春日长卷</b>。</div>
+      <div class="match-grid">
+        <div class="m-col glass" data-anim style="--d:.14s">
+          <h3>📖 诗中的句子</h3>
+          <button class="m-item m-left-item" data-pair="0" data-side="l">悄悄“<span class="hl">揉</span>”过青草</button><button class="m-item m-left-item" data-pair="1" data-side="l">荡起了一片“<span class="hl">绿潮</span>”</button><button class="m-item m-left-item" data-pair="2" data-side="l">静静“<span class="hl">吸</span>”入晴空</button><button class="m-item m-left-item" data-pair="3" data-side="l">流云“<span class="hl">红晕</span>”，大地“<span class="hl">沉醉</span>”</button><button class="m-item m-left-item" data-pair="4" data-side="l">在“<span class="hl">寂静的谐奏</span>”里勃发</button><button class="m-item m-left-item" data-pair="5" data-side="l">让呼<span class="hl">吸</span>与自然“<span class="hl">合流</span>”</button>
         </div>
-        <div style="display:flex;flex-direction:column;min-height:0;">
-          <div class="tech-grid">
-            <div class="glass tech" data-anim style="--d:.22s"><h4><i>拟人</i>把景物写活</h4><p><em>揉过 / 低首又低首 / 红晕 / 沉醉</em> —— 风有手，草会点头，云会脸红，大地会看呆。</p></div>
-            <div class="glass tech" data-anim style="--d:.28s"><h4><i>比喻</i>化无形为有形</h4><p><em>绿潮 / 生命的静流</em> —— 草地像涌动的潮水，生命像静水深流。</p></div>
-            <div class="glass tech" data-anim style="--d:.34s"><h4><i>动静</i>动静结合</h4><p><em>飞鸟动 · 晴空静</em> —— 一动一静，衬出天空的深邃与飞鸟的自由。</p></div>
-            <div class="glass tech" data-anim style="--d:.4s"><h4><i>排比</i>节奏拉满</h4><p><em>鸟的歌唱，云的流盼，树的摇曳</em> —— 句式整齐，语气舒展，情感层层上扬。</p></div>
-            <div class="glass tech" data-anim style="--d:.46s"><h4><i>呼告</i>直接抒情</h4><p><em>哦！/ 去吧，去吧</em> —— 直接向自然、向生命呼喊，感情炽热又坦荡。</p></div>
-            <div class="glass tech" data-anim style="--d:.52s"><h4><i>对比</i>+ 象征</h4><p><em>欢乐↔忧戚 / 燃起↔吹熄</em> —— 生命有热烈也有坦然；自然象征永恒的生命力。</p></div>
-          </div>
+        <div class="m-mid" data-anim style="--d:.2s"><span>先点左<br>再点右<br><b>↔</b></span></div>
+        <div class="m-col glass" data-anim style="--d:.26s">
+          <h3>🧠 手法 · 效果</h3>
+          <button class="m-item m-right-item" data-pair="3" data-side="r">拟人：云会脸红，大地看呆</button><button class="m-item m-right-item" data-pair="0" data-side="r">拟人 · 炼字：春风有了温柔的手</button><button class="m-item m-right-item" data-pair="5" data-side="r">直抒胸臆：物我合一</button><button class="m-item m-right-item" data-pair="1" data-side="r">比喻：草浪像涌动的潮水</button><button class="m-item m-right-item" data-pair="4" data-side="r">矛盾语：静中自有生长的合奏</button><button class="m-item m-right-item" data-pair="2" data-side="r">炼字：晴空像有吸力，以动写静</button>
         </div>
       </div>
-      <div class="glass s9-foot" data-anim style="--d:.58s">
-        <div class="formula"><span>答题公式</span><i>：</i><span>手法</span><i>+</i><span>内容</span><i>+</i><span>情感</span><span>＝ 用了什么 + 写出了什么 + 表达了什么</span></div>
-        <div class="row">
-          <button class="listen" data-audio="assets/audio/narr_6_skill.mp3" data-label="意象手法盘点 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听讲解</button>
-          <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
-        </div>
+      <div class="match-foot" data-anim style="--d:.32s">
+        <span class="m-progress" id="mProgress">已配对 0 / 6</span>
+        <span class="m-msg" id="mMsg">点一句诗，再点右边它的手法</span>
+        <button class="listen" data-audio="assets/audio/narr_6_skill.mp3" data-label="意象手法盘点 · 茉莉老师"><span class="eq"><i></i><i></i><i></i><i></i></span>听手法盘点</button>
+        <button class="btn-note" data-note="20">✍️ 记笔记 20s</button>
       </div>
     </div>
   </section>
 
+
   <!-- ===== 10 背景 ===== -->
-  <section class="slide" data-slide="10" data-title="回看经历与人生背景" data-note="60" style="--bgblur:url(assets/img/blur/walk.jpg)">
+  <section class="slide" data-slide="23" data-title="回看经历与人生背景" data-note="60" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAABAUAAwYCBwH/xAAqEAABBAEEAQMDBQEAAAAAAAABAAIDBBEFBhIhEyIxgQdBkRQVIzIzUf/EABoBAAMBAQEBAAAAAAAAAAAAAAECAwQABQb/xAAiEQACAgICAgIDAAAAAAAAAAAAAQIRAyExQRITBCIyQlH/2gAMAwEAAhEDEQA/ALK2jNyC5XX6EUcY4vAWEl+pDywhiWS7xuWycPK0fbk+QjgdbPQ49PimacvGVQdEJk/jIKwcO5rcZwZD+U1o7usQvDi7KV2H1Ubyjt+WQYeOlo9H266CUFoWF0/6jeNwbIBhbbRd/UpQORAKzZVIrCEVyej6PGYIgCgdy3CYHMaM9JbX3pSc3qRv5QWpbtonPJzSsyjK+DTLLFRpMylqC2+V3FhwUsdt2WSXySDCeX95UYmksDcrL3N/NMhAAwteO/4YZK+B9A19RgjjaV9OkS2zycPdIq++6gGXAZXT/qbWjPFuFXfSEWOT/I8Eilyi4Ziw5CCrxOccBGis9rc4VFJcM9XJj7QR+q5K+K2WEZ9kvbG/PsVe1jiPZM0jO4jaO4x+P+pjTuuYPS8hZ2KJw7RteUMcAXKM2kT8L4NRDq9pn9Xu/KudrEjv9ZCPlLK00YZ7glLNXfO4HxA/Ckslugr49ji3qAf0H5+UpsTlx6WeOoWIXYkz8outqTZDhyskd6XEKfK9mezlVMrTTO5ElFsETvUSF8ltBnTAipPoAnmqmm/OOkbXtxPjwQEVqGnTy1y4sKo0vRJJoXE/ZRi9Wz071s6bNX8bsAZQ8VmPJBCb6Vtp0pfzzhFQ7VHmORgLvNCvxEXkLx6WlcirPKfS0rY/tFOlFl+MoOS9UhyGNCRzsW49Cunp1luC4kBN/NVqwHzFpdhKLmvOaeLegkt2xLZBcHlBK3sBxq9iGewTGABlCMhcByahnhwf3lF158DBWlKkdJa0Wx2pI+iSuhqI5doexK3HSAc85yjdgjiT2z0fUNa5x+MRAApht7TxYjzyxyUUWeelob9TSmlFp9cloycLHatrssE5awY7UUUse3sWOwOxqMlqAucSEgdM4zHtRRWpIaiWmB8eful7Hlj8ZyFFEInIsmiaW8sIJ7uB6UUVIsMTgu5e6pd7qKKiHP/Z)">
     <div class="bg"><img src="assets/img/web/walk.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -1025,7 +1736,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   </section>
 
   <!-- ===== 11 课堂总结 ===== -->
-  <section class="slide" data-slide="11" data-title="课堂总结" data-note="30" style="--bgblur:url(assets/img/blur/finale.jpg)">
+  <section class="slide" data-slide="24" data-title="课堂总结" data-note="30" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==)">
     <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -1055,7 +1766,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   </section>
 
   <!-- ===== 12 感召呼吁 ===== -->
-  <section class="slide" data-slide="12" data-title="发出感召，提出呼吁" data-note="40" style="--bgblur:url(assets/img/blur/cover.jpg)">
+  <section class="slide" data-slide="25" data-title="发出感召，提出呼吁" data-note="40" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABwAEBQYBAgMI/8QALhAAAQMDAgQEBgMBAAAAAAAAAQACAwQFEQYhEjFBoQcTIpEWMkJDUXEUFYFh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAgMAAQQFBv/EAB8RAAMAAgIDAQEAAAAAAAAAAAABAgMRBBMSITFBUf/aAAwDAQACEQMRAD8AEX9S/wDBWDanjoiY3S7jtwdl1+DnvGRH2XR7keV7mCp9teOi4uoXDoihU6RkZ9vsouo0y9ufQfZHOWWX3g+dSOHRc3Ux/CuNRYnM+hMZLQ5v0piaZazIrLqcjokKYcOTzVgkt22OFNpLe5o5ItBLKiEFPkrJp8jbmpDyAX8I5qRt9pdI8EsJVNIPsK8KCQjPCVydTuYdwrtV0jIWYDMH9KBqKUvccNVL2F2HrSPTcZPyhPoNPRNGCwJ9RVDH9QpWJjXcl5is1BxgkrNVpmGQfIPZQtZpGMg4YPZEV0Awmk1O3fIUnkUiXxkwTV2jQScM7KDq9HubnDOyM09PHvkBRlVTQb+kLVHMox3xf4BiTSTsnLOyi7vp/wDiUz3luMBGeahicdmhVzWNmD7VKY278JWieY2LnBWzz7RvbJdDF/3CKen7LB5AfI0ckN7RZqn4hdlhxxouwW6eOlaG7bJzzetbNefH40miuX63weYQzH+KvPt7GE5Cuk1peXF0jsqKrqONpxlMjJ60LeRF3oPEOGNwzIPdWy1eIlLJwgvHuvKlPfJGuyXFWOz6nEbxxPK5+Tiz9NK8pPUkuuqMRZ4goeq8QaYE4cEHfiuCWIDj3/a4vu0D2k+Z3SFgX6DkzWgqz+IdNvlwTGfXlM8ZDghPPXwE5M3dMai908DTiTP+pnVC+C5q6/Asu15CORTK5a3inpnsJByEH5tTsGeEqPn1M9+QHFEsa/g1RTLrTXqmhubpSGjfKsFTrinbEAHtG35QXmu73EuDjlNJLhPJ9w+6b47GPE6+hXq9cQkH1hQNVq+JzieJD11TIebytOJzupTJWiLjyT9Pb2ubkldWsEDtkkkp09kMSXN8Q9IKZTXyo3AcQkkilJjJlDSS7VD+byuD6yV/NxKSSYkg9I0Erj1WheSeaSStFiLiscRSSVkEeWVqHkJJKBI//9k=)">
     <div class="bg"><img src="assets/img/web/cover.jpg" alt="草坡上的少年"><div class="tint"></div><div class="veil veil-left"></div></div>
     <div class="inner">
       <div class="s-head">
@@ -1096,7 +1807,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   </section>
 
   <!-- ===== 13 结尾 ===== -->
-  <section class="slide" data-slide="13" data-title="结束页" data-note="10" style="--bgblur:url(assets/img/blur/finale.jpg)">
+  <section class="slide" data-slide="26" data-title="结束页" data-note="10" style="--bgblur:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAA2AGADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABQAEBgcBAgMI/8QAKxAAAQMDAwMDBAMBAAAAAAAAAQACAwQFEQYSIRMxQQcUUSIyYZEVM3Gh/8QAGQEAAgMBAAAAAAAAAAAAAAAAAQMAAgQF/8QAIBEAAwADAAICAwAAAAAAAAAAAAECAxESBCEFEyIxQf/aAAwDAQACEQMRAD8A84OpyFq6nOMogyJx4IW7qYkcBdbg5vYJMZSbESUTFEXeFuyhIPZRYyfYMGxbQub2HKKupD8LT2Lj4RckVArplZ6ZwinsHfC1dREeFXgPYM2FLplEPZHPZZ9mQeQjwDsYxwF5xhdnU+wcp+IRE3gcpvIx7j2Q+vZOw0KdicQ0jZOAmzDu8p9RhweCrVYnk7xWJ7+Q3Kewaakk42H9KQ2AMkLQ8AhWFaLPSTBvDcrFl83gU9oqhmjpSRlh/Sdt0UWs3ObgK+KXSFNMwYa1RH1Ctz7HSboxgLGvkHb0i8zTK2OiS9hc1uUyl0bKD/Wf0rT9OqF98psyDIUyq9I08TDlgyo/PqHpkpUjznJpYxjln/EPqbGYx9qvK7adhbna0KIXSzRxB27C04/OTKJsqqShIONqaz0+zwpZcoo4nENCj9U0uceFunN0MSMxxsCJ0MTHOAJwn2j6Giu0gbM9oz8ovqjSrLdGJqWQY/C5FZn1y2Nb96OFPKKLBDgpNZtT9Jw+vsoLDGXU5fLJ9qZRXhscxY16VWN0Bzs9BWfXkTAA544/Kj/qZqaC60WxjwSqklvNRStMjZDj/UErtVT1L8F5KVj8VqukGZaZefpjqWC1UhZI8AqT3TX0TshjgV51s90qQzc15ARR2pTEwiR2ShfjOq2CpbZZdx1i1+fqCjVxvfu84dlQY3aevm2RZOUXprLcg0Sva7YVdYlAOEjM8YqZNo5JWtXpuRsPUx3XCvr2W48HMg8JnPq2uni2NYcJ8u/4W0Rqx3GopJA6J5GFIjqutrHtp5XFzTxykkm3K6LtBm60Ajs3Wa7BIyq1mqZI5nEOPBSSQwe09gg6Puk8sWxxOE0DjvyUkloSGBm2Vjy9sY4CcXd2zBCSSVr8ir/YrHcjSztfs3EFTWs11P8Ax3TbCBx3SSSckJ17KteyI0DnXi45mPBPZWrbdF0MlvbKWtzj4SSWfy6c60LyP2f/2Q==)">
     <div class="bg"><img src="assets/img/web/finale.jpg" alt=""><div class="tint"></div><div class="veil veil-strong"></div></div>
     <div class="inner end">
       <div class="big" data-anim style="--d:.1s">我看，你呢？</div>
@@ -1119,7 +1830,9 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   <!-- 粒子层 & 颗粒 -->
   <canvas id="fx" width="800" height="450"></canvas>
 
-  <!-- 进度条 & HUD -->
+  
+
+<!-- 进度条 & HUD -->
   <div id="progress"><i id="progressBar"></i></div>
   <div id="nowPlaying"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="npLabel">正在播放</span><button id="npStop">×</button></div>
   <div id="hud">
@@ -1141,8 +1854,26 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     </div>
     <div class="notes-meta" id="notesMeta"></div>
     <div class="notes-body" id="notesBody"></div>
-    <div class="notes-foot">总时长参考：约 7 分钟（含朗诵约 1 分 54 秒 + 记笔记 3 次 × 20 秒）<br>键盘：← → 翻页 · N 讲稿 · F 全屏 · Esc 关闭</div>
+    <div class="notes-foot">总时长参考：约 8 分钟（含朗诵约 1 分 54 秒 + 逐句品读 + 记笔记）<br>键盘：← → 翻页 · N 讲稿 · F 全屏 · Esc 关闭</div>
   </aside>
+
+  <!-- 随堂一问（选择题浮层） -->
+  <div id="quizOverlay" class="overlay">
+    <div class="quiz-card glass">
+      <div class="q-head">
+        <span class="q-tag">随堂一问 ✋</span>
+        <span class="q-stanza" id="qStanza">第 1 节</span>
+        <button id="quizClose" aria-label="关闭">×</button>
+      </div>
+      <h3 class="q-text" id="qText"></h3>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="q-exp" id="qExp"></div>
+      <div class="q-foot">
+        <span class="q-hint" id="qHint">点一个选项，看看你想的对不对</span>
+        <button class="btn-primary" id="quizNext">下一题 →</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 记笔记计时器 -->
   <div id="timerOverlay" class="overlay">
@@ -1180,15 +1911,24 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
 .photo-card.tilt{--rot:2deg;}
 .portrait.tilt{--rot:-2deg;}
 .cover-card.tilt{--rot:.6deg;}
-.video-frame.tilt{--rot:0deg;}
-.s2-left,.portrait{min-height:0;}
 .photo-reveal{cursor:pointer;}
 .pool span{cursor:default;}
+.ov-panel.pop{animation:panelIn .36s cubic-bezier(.16,1,.3,1);}
+@keyframes panelIn{from{transform:translateY(10px);}to{transform:none;}}
+.dots{gap:4px;flex-wrap:wrap;max-width:480px;justify-content:center;}
+.dots button{width:7px;height:7px;}
+.dots button.on{width:20px;border-radius:99px;}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
 </style>
 <script>
 (function(){
   'use strict';
+  const notesData = [{"t": "封面", "tag": "开场 · 20 秒", "body": "同学们好，我是今天的小老师乐乐。今天这节解诗课，我们只读一首诗——穆旦的《我看》。\n\n先记住一个数字：20。写这首诗的时候，穆旦只有 20 岁，和你们差不多大。\n\n所以别把它想得太高冷——这就是一个 20 岁少年的“春日朋友圈”。"}, {"t": "场景引入", "tag": "互动 · 40 秒", "body": "先来一个 30 秒小挑战：如果让你用手机拍一张春天，你会拍什么？（点选项互动）\n\n樱花、奶茶、自拍——都很真实。但 80 多年前，有个 20 岁的男生，没有手机也没有相机，只用几行字，就拍下了一整个春天。\n\n你拍的是照片，他拍的是电影。这就是今天要读的《我看》。"}, {"t": "朗诵欣赏", "tag": "聆听 · 80 秒", "body": "先别急着划重点，我们听一遍朗诵（约 1 分 54 秒，画面会跟着朗诵自动切换）。\n\n听的时候注意三件事：\n① 草、水、鸟、云分别在哪儿？\n② “我看”出现了几次？\n③ 记住一个让你“DNA 动了”的词。\n\n听完揭晓：“我看”出现了 4 次，全在前两节——诗人先带我们看，再带我们想。"}, {"t": "介绍作者背景", "tag": "讲解 · 60 秒", "body": "先点一下照片，揭晓穆旦的真实照片。\n\n认识一下这位大佬：穆旦，原名查良铮，1918 年生于天津，祖籍浙江海宁——和写武侠的金庸（查良镛）同属海宁查家。\n\n1935 年考进清华大学外文系，抗战爆发后随校南迁，成为西南联大学生。他是九叶诗派的代表，也是翻译界的天花板：普希金、拜伦、雪莱、济慈都经他的手进入中文世界。\n\n写《我看》这年，他 20 岁。\n\n重点记四个词：20 岁 / 西南联大 / 九叶诗派 / 翻译家。（停 15 秒记笔记）"}, {"t": "诗歌原文", "tag": "朗读 · 30 秒", "body": "我们看原文，一共五节二十二行。注意高亮词，这些是等会儿的考点。\n\n读的时候语速慢一点：“我看”要读出惊喜，“去吧，去吧”要读出放手，“哦”是感叹，别读成“哦哦哦”。\n\n结构：前三节由景入情，第四节由情入理，第五节直接喊出生命宣言。\n\n可以直接点任意一节，跳到那一节的逐句品读。"}, {"t": "第 1 节 · 逐句品读", "tag": "品读 · 60 秒", "body": "第 1 节，诗人像一个蹲下来的摄影师，镜头先对准脚下的草。\n\n四行里藏着两个动作：风吹——“悄悄揉过”，草动——“低首又低首”，最后用“也许”把镜头推向远方的“绿潮”。\n\n请学生逐句点读；点一句，讲一句。重点词：揉 / 低首又低首 / 绿潮。\n\n一句话收束：这一节的情绪是轻柔、喜爱，还有一点远远望去的遐想。\n\n【逐句速览】\n01 我看一阵向晚的春风 —— 期待 · 惊喜｜起笔“我看”＋视觉\n02 悄悄揉过丰润的青草， —— 轻柔 · 怜爱｜拟人＋炼字“揉”\n03 我看它们低首又低首， —— 沉醉 · 谦逊｜拟人＋叠词“低首又低首”\n04 也许远水荡起了一片绿潮； —— 遐想 · 辽阔｜比喻“绿潮”＋想象“也许”\n\n（页面上逐句点击，说到哪句点哪句；点“本节情感”让学生先猜再揭晓。）"}, {"t": "第 1 节 · 逐句精讲 ①", "tag": "逐句 · 50 秒", "body": "▍01 我看一阵向晚的春风\n情感：期待 · 惊喜｜手法：起笔“我看”、视觉\n朗读：“我看”轻起，像忽然抬头\n赏析：诗一开头就递来一个“看”字——不说“我想”，只说“我看”。这是把镜头举起来了：向晚时分，一阵春风正从他眼前经过。\n笔记：“我看”＝举起镜头，全诗由“看”领起。\n\n▍02 悄悄揉过丰润的青草，\n情感：轻柔 · 怜爱｜手法：拟人、炼字“揉”\n朗读：“揉”字轻读，带点气声，稍拖\n赏析：不说“吹”，而说“揉”：春风像一只手，轻轻按过青草。“丰润”写出草色饱满、汁水充足，是春天蓄满的生命力。\n笔记：“揉”比“吹”多了一份温柔和怜爱。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 1 节 · 逐句精讲 ②", "tag": "逐句 · 50 秒", "body": "▍03 我看它们低首又低首，\n情感：沉醉 · 谦逊｜手法：拟人、叠词“低首又低首”\n朗读：两个“低首”读出起伏，一浪接一浪\n赏析：草被风一遍遍按下去，像人一遍遍低头。“又”字写出风的连绵：不是一阵，是一波接一波，诗人看得入了神。\n笔记：“低首又低首”＝风的波纹，也是草在敬礼。\n\n▍04 也许远水荡起了一片绿潮；\n情感：遐想 · 辽阔｜手法：比喻“绿潮”、想象“也许”\n朗读：“也许”放轻，“绿潮”扬起来\n赏析：远处看不清草，只看见一片起伏——“也许”是诗人的猜想。把草浪比作“绿潮”，一个“潮”字就把静写成了动，草地有了海的气势。\n笔记：“绿潮”＝把草浪写成涌动的潮水（比喻）。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 2 节 · 逐句品读", "tag": "品读 · 60 秒", "body": "第 2 节，镜头从草地抬到了天上。\n\n两个镜头：飞鸟“平展着翅翼”，被晴空“吸”进去；流云“红晕”，把凝望它的大地“沉醉”了。\n\n请学生逐句点读。本节最值得记的字：吸、红晕。\n\n一句话收束：天地辽阔，万物都在互相凝望——其实是诗人自己看呆了。\n\n【逐句速览】\n05 我看飞鸟平展着翅翼 —— 自由 · 舒展｜白描＋以动写静\n06 静静吸入深远的晴空里， —— 宁静 · 惊叹｜炼字“吸”＋以动写静\n07 我看流云慢慢地红晕 —— 温柔 · 喜悦｜拟人“红晕”＋叠词“慢慢”\n08 无意沉醉了凝望它的大地。 —— 陶醉 · 深情｜拟人“沉醉”＋物我相望\n\n（页面上逐句点击，说到哪句点哪句；点“本节情感”让学生先猜再揭晓。）"}, {"t": "第 2 节 · 逐句精讲 ①", "tag": "逐句 · 50 秒", "body": "▍05 我看飞鸟平展着翅翼\n情感：自由 · 舒展｜手法：白描、以动写静\n朗读：语速放慢，“平展”读得宽一点\n赏析：镜头抬高：鸟不扇翅，只是“平展着”——像一片滑翔的叶子。诗人把鸟飞的动作写得很慢很轻，画面一下子静了。\n笔记：“平展”写鸟的从容，为下句“吸”铺垫。\n\n▍06 静静吸入深远的晴空里，\n情感：宁静 · 惊叹｜手法：炼字“吸”、以动写静\n朗读：“吸”字悬一下，读得轻而深\n赏析：最绝的是“吸”字。鸟不是“飞”进天空的，倒像是被高远深邃的晴空“吸”了进去——天有吸力，鸟被收容，画面又静又辽阔。\n笔记：“吸”把晴空写成有吸力的空间——炼字题必答。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 2 节 · 逐句精讲 ②", "tag": "逐句 · 50 秒", "body": "▍07 我看流云慢慢地红晕\n情感：温柔 · 喜悦｜手法：拟人“红晕”、叠词“慢慢”\n朗读：“慢慢”拖长，“红晕”上扬\n赏析：云也会脸红。“红晕”本是人的神情，诗人移给了晚霞。“慢慢”两字把时间拉长，黄昏的光一寸一寸染上来。\n笔记：“红晕”＝拟人，写出云被晚霞染红的羞怯与温柔。\n\n▍08 无意沉醉了凝望它的大地。\n情感：陶醉 · 深情｜手法：拟人“沉醉”、物我相望\n朗读：“无意”轻，“沉醉”沉下去\n赏析：云没想醉，大地却看呆了——其实是诗人自己看呆了。“凝望”把大地写成深情的观者，物与物互相凝望，诗人也成了其中一个。\n笔记：云与大地互相凝望，物我两忘（主客合一）。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 3 节 · 逐句品读", "tag": "品读 · 60 秒", "body": "第 3 节是全诗的转折。前面还在看风景，一个“哦”字，把镜头从风景拉回了人间。\n\n“逝去的多少欢乐和忧戚”——再美的春天，也留不住过去的日子。这里的“你”是大自然，它把人的欢乐和忧伤都收在心里。\n\n“枉然”不是摆烂，是留不住美好时光的惋惜；“寂静的谐奏里勃发”看似矛盾，其实是说：自然无声，却像一支和谐的交响乐，生命在其中悄悄爆发。\n\n请学生逐句点读，重点记：逝去 / 枉然 / 寂静的谐奏。\n\n【逐句速览】\n09 哦，逝去的多少欢乐和忧戚， —— 怅惘 · 感伤｜呼告“哦”＋对比“欢乐／忧戚”\n10 我枉然在你的心胸里描画！ —— 无力 · 不甘｜感叹号＋呼告“你”\n11 哦！多少年来你丰润的生命 —— 敬畏 · 赞叹｜呼告“哦！”＋呼应“丰润”\n12 永在寂静的谐奏里勃发。 —— 坚定 · 礼赞｜矛盾语“寂静的谐奏”＋对比“寂静／勃发”\n\n（页面上逐句点击，说到哪句点哪句；点“本节情感”让学生先猜再揭晓。）"}, {"t": "第 3 节 · 逐句精讲 ①", "tag": "逐句 · 50 秒", "body": "▍09 哦，逝去的多少欢乐和忧戚，\n情感：怅惘 · 感伤｜手法：呼告“哦”、对比“欢乐／忧戚”\n朗读：“哦”轻轻一叹，气息往下沉\n赏析：“哦”一口气把镜头从风景拉了回来：那么多的欢乐与忧伤都过去了。“逝去”二字是全诗情绪的第一个“坎”——再美的春天，也留不住时光。\n笔记：诗眼转折：由“看景”转入“想人生”。\n\n▍10 我枉然在你的心胸里描画！\n情感：无力 · 不甘｜手法：感叹号、呼告“你”\n朗读：“枉然”重音，叹号落下去\n赏析：“你”是大自然。“枉然”不是摆烂，是明知留不住仍想描画的执着——想把春天画下来，却怎么也画不住。一个感叹号，是叹息，也是不甘。\n笔记：“枉然”不是放弃，是留不住美好的惋惜。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 3 节 · 逐句精讲 ②", "tag": "逐句 · 50 秒", "body": "▍11 哦！多少年来你丰润的生命\n情感：敬畏 · 赞叹｜手法：呼告“哦！”、呼应“丰润”\n朗读：语调抬起，读出赞叹\n赏析：时间突然被拉长：从“向晚”拉到“多少年来”。“丰润”与第 1 节青草相呼应——自然的生命，年年都在，从不曾真正老去。\n笔记：从眼前的春天写到“多少年”，时间被拉长。\n\n▍12 永在寂静的谐奏里勃发。\n情感：坚定 · 礼赞｜手法：矛盾语“寂静的谐奏”、对比“寂静／勃发”\n朗读：“寂静”轻，“勃发”重而亮\n赏析：“寂静”怎么还有“谐奏”？正因为无声，才像一支合奏：风、草、鸟、云各按自己的节拍生长。“勃发”一收，写出生命不声不响的顽强。\n笔记：“寂静的谐奏”看似矛盾：静中自有生长的合奏。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 4 节 · 逐句品读", "tag": "品读 · 60 秒", "body": "第 4 节，诗人把时间又拉远了一千年。\n\n“也许远古的哲人怀着热望”——古人也曾像他一样站在自然面前，发出“咏赞的叹息”。“热望”与“叹息”一热一冷，说的是同一种感动。\n\n“如今却只见他生命的静流”——人早已远去，生命却像一条安静的河，随季节起伏、飘逸。\n\n请学生逐句点读，重点记：热望 / 咏赞的叹息 / 生命的静流。\n\n一句话收束：由情入理——人留不住春天，但人可以像春天一样自在起伏。\n\n【逐句速览】\n13 也许远古的哲人怀着热望， —— 思慕 · 敬仰｜想象“也许”＋点面“远古的哲人”\n14 曾向你舒出咏赞的叹息， —— 感动 · 共鸣｜拟人“你”＋化声为形“舒出”\n15 如今却只见他生命的静流 —— 沉静 · 思索｜比喻“静流”＋转折“却”\n16 随着季节的起伏而飘逸。 —— 舒展 · 释然｜拟物“飘逸”＋以景结情\n\n（页面上逐句点击，说到哪句点哪句；点“本节情感”让学生先猜再揭晓。）"}, {"t": "第 4 节 · 逐句精讲 ①", "tag": "逐句 · 50 秒", "body": "▍13 也许远古的哲人怀着热望，\n情感：思慕 · 敬仰｜手法：想象“也许”、点面“远古的哲人”\n朗读：语调悠远，像在讲古老的事\n赏析：诗人把镜头拉得更远：多少年前的哲人，也怀着同样的热望站在自然面前。“也许”是想象，却让人和古人瞬间靠近了。\n笔记：古今哲人都在自然面前“热望”，这是生命的共鸣。\n\n▍14 曾向你舒出咏赞的叹息，\n情感：感动 · 共鸣｜手法：拟人“你”、化声为形“舒出”\n朗读：“咏赞的叹息”读得悠长\n赏析：叹息也能“咏赞”？因为被震撼得太深，说出的赞叹全化成了一声长叹。古今的人面对自然都是这样——说不出，只能叹息。\n笔记：“咏赞的叹息”：最深的赞叹，往往说不出口。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 4 节 · 逐句精讲 ②", "tag": "逐句 · 50 秒", "body": "▍15 如今却只见他生命的静流\n情感：沉静 · 思索｜手法：比喻“静流”、转折“却”\n朗读：慢、轻，读出若有所思\n赏析：“却”一转折：哲人早已远去，只剩他的生命像一条安静的河。“静流”是比喻——表面波澜不惊，底下日夜不息。\n笔记：“静流”＝生命像静水深流（比喻）。\n\n▍16 随着季节的起伏而飘逸。\n情感：舒展 · 释然｜手法：拟物“飘逸”、以景结情\n朗读：“飘逸”轻扬，像放下一口气\n赏析：生命像水，跟着季节一涨一落，却始终“飘逸”不滞。诗人在这里找到了答案：人不必留住春天，人可以像春天一样自在起伏。\n笔记：生命随季节起伏，却不被季节困住。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 5 节 · 逐句品读", "tag": "品读 · 60 秒", "body": "第 5 节是全诗的高潮，也是生命宣言。\n\n两个“去吧”——呼告加反复，诗人不再叹息，直接喊出声来。\n\n“像鸟的歌唱，云的流盼，树的摇曳”——排比三连，把“生命的飞奔”变成了三个画面。\n\n“让我的呼吸与自然合流”——全诗的中心句：我不再只是看自然的人，我就是自然的一部分。\n\n最后“像季节燃起花朵又把它吹熄”——热烈地开，也坦然地落，这是看透之后的豁达，不是躺平。\n\n请学生逐句点读。核心句必须背下来。\n\n【逐句速览】\n17 去吧，去吧，哦生命的飞奔， —— 激昂 · 奔放｜呼告“去吧”＋反复\n18 叫天风挽你坦荡地漫游， —— 豪迈 · 洒脱｜拟人“天风挽你”＋炼字“坦荡”\n19 像鸟的歌唱，云的流盼，树的摇曳； —— 欢快 · 自由｜排比＋比喻＋移用“流盼”\n20 哦，让我的呼吸与自然合流！ —— 渴望 · 融和｜直抒胸臆＋呼告“哦”\n21 让欢笑和哀愁洒向我心里， —— 坦荡 · 接纳｜对比“欢笑／哀愁”＋移用“洒”\n22 像季节燃起花朵又把它吹熄。 —— 豁达 · 达观｜比喻＋对比“燃起／吹熄”\n\n（页面上逐句点击，说到哪句点哪句；点“本节情感”让学生先猜再揭晓。）"}, {"t": "第 5 节 · 逐句精讲 ①", "tag": "逐句 · 50 秒", "body": "▍17 去吧，去吧，哦生命的飞奔，\n情感：激昂 · 奔放｜手法：呼告“去吧”、反复\n朗读：放开声音，两个“去吧”层层上扬\n赏析：两个“去吧”是全诗情绪的起跑线：不再叹息，直接喊出声来。诗人把生命叫作“飞奔”，这是请求，更是召唤——快去吧，别停。\n笔记：“去吧，去吧”＝呼告＋反复，情绪由静转爆。\n\n▍18 叫天风挽你坦荡地漫游，\n情感：豪迈 · 洒脱｜手法：拟人“天风挽你”、炼字“坦荡”\n朗读：“坦荡”读得开阔、舒展\n赏析：天风来“挽”你的手臂，一起漫游。一个“挽”字多亲密——人和风成了并肩的同路人；“坦荡”是姿态，也是心胸。\n笔记：“挽”字：人和风成了并肩的朋友。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 5 节 · 逐句精讲 ②", "tag": "逐句 · 50 秒", "body": "▍19 像鸟的歌唱，云的流盼，树的摇曳；\n情感：欢快 · 自由｜手法：排比、比喻、移用“流盼”\n朗读：三个短句排着队读，一句比一句舒展\n赏析：三个比喻排着队来：唱的、看的、动的——鸟、云、树把春天的三种自由全包了。“流盼”是人的眼神移给了云，于是云也有了眼波。\n笔记：排比三连：把“生命的飞奔”具体成三个画面。\n\n▍20 哦，让我的呼吸与自然合流！\n情感：渴望 · 融和｜手法：直抒胸臆、呼告“哦”\n朗读：高声、坚定，句末停住\n赏析：全诗的中心句。“合流”不是融进风景里去，而是让心的呼吸和万物的呼吸同一个节拍——我不再是一个看的人，我就是自然的一部分。\n笔记：全诗核心句：呼吸合流＝物我合一（背下来）。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "第 5 节 · 逐句精讲 ③", "tag": "逐句 · 50 秒", "body": "▍21 让欢笑和哀愁洒向我心里，\n情感：坦荡 · 接纳｜手法：对比“欢笑／哀愁”、移用“洒”\n朗读：“欢笑”亮，“哀愁”沉\n赏析：欢乐和悲伤一样地来，都一样地接受。“洒”字像春天的雨，不偏爱谁——不拒绝欢喜，也不逃避忧伤。\n笔记：欢乐与哀愁是生命的两面，都要坦然接受。\n\n▍22 像季节燃起花朵又把它吹熄。\n情感：豁达 · 达观｜手法：比喻、对比“燃起／吹熄”\n朗读：放慢，“燃起”扬起，“吹熄”轻轻落下\n赏析：季节会燃起花，也会吹熄花——花开是热烈，花落是从容。生命也如此：不必害怕熄灭，因为下一季还会再燃。这不是躺平，是看透之后的豁达。\n笔记：“燃起—吹熄”：热烈地开，从容地落＝豁达。\n\n（进入本页先让学生读原句 → 点击卡片揭晓 → 点“随堂一问”带全班做一道题。）"}, {"t": "把握诗歌情感", "tag": "梳理 · 40 秒", "body": "把情感画成一条线，就是一辆过山车：\n\n前两节 欢喜、沉醉 → 第三节 怅惘、追问 → 第四节 沉静、哲思 → 第五节 豁达、激昂。\n\n点击曲线上的每一行，看看这一句是什么情感、用了什么手法。（停 20 秒记笔记）\n\n总结：热爱自然、礼赞生命；欢乐与忧戚交织。"}, {"t": "意象与手法配对", "tag": "互动 · 50 秒", "body": "请同学上来（或点名）做连线：先点左边的诗句，再点右边的手法。\n\n意象盘点：春风、青草、绿潮、远水、飞鸟、晴空、流云、大地、天风、花朵。共同特点：自由、流动、有生命力。\n\n手法：拟人、比喻、动静结合、排比、呼告、对比象征。\n\n答题公式：手法 + 内容 + 情感——用了什么，写出了什么，表达了什么。（停 20 秒记笔记）"}, {"t": "回看经历与人生背景", "tag": "背景 · 60 秒", "body": "反差来了：写下这么亮的诗之前，他刚走完一段很黑的路。\n\n1937 年抗战全面爆发，三校南迁；1938 年 2 月到 4 月，200 多名师生组成湘黔滇步行团，从长沙走到昆明，3500 华里，走了 68 天，20 岁的穆旦就在队伍里。到蒙自后，他在南湖边读书写诗，6 月写成《我看》。1942 年又参加远征军赴缅，九死一生。\n\n所以“忧戚”“哀愁”不是矫情，是一个青年对家国的牵挂。他走过的路那么苦，写下的诗却那么亮。（停 20 秒记笔记）"}, {"t": "课堂总结", "tag": "收束 · 30 秒", "body": "一张图带走《我看》：\n\n1–2 节 看景（绘春）；3 节 悟情（抒情）；4 节 思理（哲思）；5 节 言志（宣言）。\n\n景 → 情 → 理 → 志。\n\n主旨：由眼前春景，感受自然的生机与包容，思考生命的永恒，最终喊出与自然合流、礼赞生命的愿望。"}, {"t": "发出感召，提出呼吁", "tag": "升华 · 40 秒", "body": "下课前三件小事：\n① 今天放学，抬头看 30 秒天空；\n② 以“我看”开头，写三行属于你的诗；\n③ 如果最近有点 emo，就把烦恼交给风。\n\n别做只会刷题的“脆皮”，去做一个会看云的“显眼包”。像穆旦写的：让我的呼吸与自然合流。去吧，去吧！"}, {"t": "结束页", "tag": "收尾 · 10 秒", "body": "我看，你呢？\n\n谢谢大家，下课！有问题现在问，别憋着。"}];
+  const LINES = [{"no": 1, "t": "我看一阵向晚的<span class=\"hl\">春风</span>", "emo": "期待 · 惊喜", "tech": ["起笔“我看”", "视觉"], "ana": "诗一开头就递来一个“看”字——不说“我想”，只说“我看”。这是把镜头举起来了：向晚时分，一阵春风正从他眼前经过。", "note": "“我看”＝举起镜头，全诗由“看”领起。", "read": "“我看”轻起，像忽然抬头", "c": "#c6ff5e", "s": 1}, {"no": 2, "t": "悄悄<span class=\"hl\">揉过</span>丰润的青草，", "emo": "轻柔 · 怜爱", "tech": ["拟人", "炼字“揉”"], "ana": "不说“吹”，而说“揉”：春风像一只手，轻轻按过青草。“丰润”写出草色饱满、汁水充足，是春天蓄满的生命力。", "note": "“揉”比“吹”多了一份温柔和怜爱。", "read": "“揉”字轻读，带点气声，稍拖", "c": "#c6ff5e", "s": 1}, {"no": 3, "t": "我看它们<span class=\"hl\">低首又低首</span>，", "emo": "沉醉 · 谦逊", "tech": ["拟人", "叠词“低首又低首”"], "ana": "草被风一遍遍按下去，像人一遍遍低头。“又”字写出风的连绵：不是一阵，是一波接一波，诗人看得入了神。", "note": "“低首又低首”＝风的波纹，也是草在敬礼。", "read": "两个“低首”读出起伏，一浪接一浪", "c": "#c6ff5e", "s": 1}, {"no": 4, "t": "也许远水荡起了一片<span class=\"hl\">绿潮</span>；", "emo": "遐想 · 辽阔", "tech": ["比喻“绿潮”", "想象“也许”"], "ana": "远处看不清草，只看见一片起伏——“也许”是诗人的猜想。把草浪比作“绿潮”，一个“潮”字就把静写成了动，草地有了海的气势。", "note": "“绿潮”＝把草浪写成涌动的潮水（比喻）。", "read": "“也许”放轻，“绿潮”扬起来", "c": "#c6ff5e", "s": 1}, {"no": 5, "t": "我看飞鸟<span class=\"hl\">平展</span>着翅翼", "emo": "自由 · 舒展", "tech": ["白描", "以动写静"], "ana": "镜头抬高：鸟不扇翅，只是“平展着”——像一片滑翔的叶子。诗人把鸟飞的动作写得很慢很轻，画面一下子静了。", "note": "“平展”写鸟的从容，为下句“吸”铺垫。", "read": "语速放慢，“平展”读得宽一点", "c": "#2ef2e6", "s": 2}, {"no": 6, "t": "静静<span class=\"hl\">吸入</span>深远的晴空里，", "emo": "宁静 · 惊叹", "tech": ["炼字“吸”", "以动写静"], "ana": "最绝的是“吸”字。鸟不是“飞”进天空的，倒像是被高远深邃的晴空“吸”了进去——天有吸力，鸟被收容，画面又静又辽阔。", "note": "“吸”把晴空写成有吸力的空间——炼字题必答。", "read": "“吸”字悬一下，读得轻而深", "c": "#2ef2e6", "s": 2}, {"no": 7, "t": "我看流云慢慢地<span class=\"hl\">红晕</span>", "emo": "温柔 · 喜悦", "tech": ["拟人“红晕”", "叠词“慢慢”"], "ana": "云也会脸红。“红晕”本是人的神情，诗人移给了晚霞。“慢慢”两字把时间拉长，黄昏的光一寸一寸染上来。", "note": "“红晕”＝拟人，写出云被晚霞染红的羞怯与温柔。", "read": "“慢慢”拖长，“红晕”上扬", "c": "#2ef2e6", "s": 2}, {"no": 8, "t": "无意<span class=\"hl\">沉醉</span>了凝望它的大地。", "emo": "陶醉 · 深情", "tech": ["拟人“沉醉”", "物我相望"], "ana": "云没想醉，大地却看呆了——其实是诗人自己看呆了。“凝望”把大地写成深情的观者，物与物互相凝望，诗人也成了其中一个。", "note": "云与大地互相凝望，物我两忘（主客合一）。", "read": "“无意”轻，“沉醉”沉下去", "c": "#2ef2e6", "s": 2}, {"no": 9, "t": "哦，<span class=\"hl\">逝去</span>的多少欢乐和忧戚，", "emo": "怅惘 · 感伤", "tech": ["呼告“哦”", "对比“欢乐／忧戚”"], "ana": "“哦”一口气把镜头从风景拉了回来：那么多的欢乐与忧伤都过去了。“逝去”二字是全诗情绪的第一个“坎”——再美的春天，也留不住时光。", "note": "诗眼转折：由“看景”转入“想人生”。", "read": "“哦”轻轻一叹，气息往下沉", "c": "#35d6ff", "s": 3}, {"no": 10, "t": "我<span class=\"hl\">枉然</span>在你的心胸里描画！", "emo": "无力 · 不甘", "tech": ["感叹号", "呼告“你”"], "ana": "“你”是大自然。“枉然”不是摆烂，是明知留不住仍想描画的执着——想把春天画下来，却怎么也画不住。一个感叹号，是叹息，也是不甘。", "note": "“枉然”不是放弃，是留不住美好的惋惜。", "read": "“枉然”重音，叹号落下去", "c": "#35d6ff", "s": 3}, {"no": 11, "t": "哦！多少年来你<span class=\"hl\">丰润</span>的生命", "emo": "敬畏 · 赞叹", "tech": ["呼告“哦！”", "呼应“丰润”"], "ana": "时间突然被拉长：从“向晚”拉到“多少年来”。“丰润”与第 1 节青草相呼应——自然的生命，年年都在，从不曾真正老去。", "note": "从眼前的春天写到“多少年”，时间被拉长。", "read": "语调抬起，读出赞叹", "c": "#35d6ff", "s": 3}, {"no": 12, "t": "永在<span class=\"hl\">寂静的谐奏</span>里<span class=\"hl\">勃发</span>。", "emo": "坚定 · 礼赞", "tech": ["矛盾语“寂静的谐奏”", "对比“寂静／勃发”"], "ana": "“寂静”怎么还有“谐奏”？正因为无声，才像一支合奏：风、草、鸟、云各按自己的节拍生长。“勃发”一收，写出生命不声不响的顽强。", "note": "“寂静的谐奏”看似矛盾：静中自有生长的合奏。", "read": "“寂静”轻，“勃发”重而亮", "c": "#35d6ff", "s": 3}, {"no": 13, "t": "也许远古的哲人怀着<span class=\"hl\">热望</span>，", "emo": "思慕 · 敬仰", "tech": ["想象“也许”", "点面“远古的哲人”"], "ana": "诗人把镜头拉得更远：多少年前的哲人，也怀着同样的热望站在自然面前。“也许”是想象，却让人和古人瞬间靠近了。", "note": "古今哲人都在自然面前“热望”，这是生命的共鸣。", "read": "语调悠远，像在讲古老的事", "c": "#3dffa0", "s": 4}, {"no": 14, "t": "曾向你舒出<span class=\"hl\">咏赞的叹息</span>，", "emo": "感动 · 共鸣", "tech": ["拟人“你”", "化声为形“舒出”"], "ana": "叹息也能“咏赞”？因为被震撼得太深，说出的赞叹全化成了一声长叹。古今的人面对自然都是这样——说不出，只能叹息。", "note": "“咏赞的叹息”：最深的赞叹，往往说不出口。", "read": "“咏赞的叹息”读得悠长", "c": "#3dffa0", "s": 4}, {"no": 15, "t": "如今却只见他<span class=\"hl\">生命的静流</span>", "emo": "沉静 · 思索", "tech": ["比喻“静流”", "转折“却”"], "ana": "“却”一转折：哲人早已远去，只剩他的生命像一条安静的河。“静流”是比喻——表面波澜不惊，底下日夜不息。", "note": "“静流”＝生命像静水深流（比喻）。", "read": "慢、轻，读出若有所思", "c": "#3dffa0", "s": 4}, {"no": 16, "t": "随着季节的起伏而<span class=\"hl\">飘逸</span>。", "emo": "舒展 · 释然", "tech": ["拟物“飘逸”", "以景结情"], "ana": "生命像水，跟着季节一涨一落，却始终“飘逸”不滞。诗人在这里找到了答案：人不必留住春天，人可以像春天一样自在起伏。", "note": "生命随季节起伏，却不被季节困住。", "read": "“飘逸”轻扬，像放下一口气", "c": "#3dffa0", "s": 4}, {"no": 17, "t": "<span class=\"hl\">去吧，去吧</span>，哦生命的飞奔，", "emo": "激昂 · 奔放", "tech": ["呼告“去吧”", "反复"], "ana": "两个“去吧”是全诗情绪的起跑线：不再叹息，直接喊出声来。诗人把生命叫作“飞奔”，这是请求，更是召唤——快去吧，别停。", "note": "“去吧，去吧”＝呼告＋反复，情绪由静转爆。", "read": "放开声音，两个“去吧”层层上扬", "c": "#ffe066", "s": 5}, {"no": 18, "t": "叫天风<span class=\"hl\">挽</span>你<span class=\"hl\">坦荡</span>地漫游，", "emo": "豪迈 · 洒脱", "tech": ["拟人“天风挽你”", "炼字“坦荡”"], "ana": "天风来“挽”你的手臂，一起漫游。一个“挽”字多亲密——人和风成了并肩的同路人；“坦荡”是姿态，也是心胸。", "note": "“挽”字：人和风成了并肩的朋友。", "read": "“坦荡”读得开阔、舒展", "c": "#ffe066", "s": 5}, {"no": 19, "t": "像鸟的歌唱，云的<span class=\"hl\">流盼</span>，树的摇曳；", "emo": "欢快 · 自由", "tech": ["排比", "比喻", "移用“流盼”"], "ana": "三个比喻排着队来：唱的、看的、动的——鸟、云、树把春天的三种自由全包了。“流盼”是人的眼神移给了云，于是云也有了眼波。", "note": "排比三连：把“生命的飞奔”具体成三个画面。", "read": "三个短句排着队读，一句比一句舒展", "c": "#ffe066", "s": 5}, {"no": 20, "t": "哦，让我的呼吸与自然<span class=\"hl\">合流</span>！", "emo": "渴望 · 融和", "tech": ["直抒胸臆", "呼告“哦”"], "ana": "全诗的中心句。“合流”不是融进风景里去，而是让心的呼吸和万物的呼吸同一个节拍——我不再是一个看的人，我就是自然的一部分。", "note": "全诗核心句：呼吸合流＝物我合一（背下来）。", "read": "高声、坚定，句末停住", "c": "#ffe066", "s": 5}, {"no": 21, "t": "让<span class=\"hl\">欢笑和哀愁</span>洒向我心里，", "emo": "坦荡 · 接纳", "tech": ["对比“欢笑／哀愁”", "移用“洒”"], "ana": "欢乐和悲伤一样地来，都一样地接受。“洒”字像春天的雨，不偏爱谁——不拒绝欢喜，也不逃避忧伤。", "note": "欢乐与哀愁是生命的两面，都要坦然接受。", "read": "“欢笑”亮，“哀愁”沉", "c": "#ffe066", "s": 5}, {"no": 22, "t": "像季节<span class=\"hl\">燃起花朵</span>又把它<span class=\"hl\">吹熄</span>。", "emo": "豁达 · 达观", "tech": ["比喻", "对比“燃起／吹熄”"], "ana": "季节会燃起花，也会吹熄花——花开是热烈，花落是从容。生命也如此：不必害怕熄灭，因为下一季还会再燃。这不是躺平，是看透之后的豁达。", "note": "“燃起—吹熄”：热烈地开，从容地落＝豁达。", "read": "放慢，“燃起”扬起，“吹熄”轻轻落下", "c": "#ffe066", "s": 5}];
+  const QUIZ = [{"q": "“悄悄揉过丰润的青草”中，“揉”字最妙在哪里？", "opts": ["写出春风很轻柔，像一只手轻轻按过，还带着怜爱", "写出春天的风很大，把草都吹弯了", "写出青草很脆，一碰就断", "写出诗人心里很乱很忧伤"], "ans": 0, "exp": "不说“吹”，说“揉”——像母亲的手轻轻按过草叶。一个“揉”字，风的温柔、草的丰润、诗人的喜爱全在里面了。", "s": 1}, {"q": "“静静吸入深远的晴空里”，用“吸”而不用“飞”，好在哪里？", "opts": ["写出飞鸟飞得特别慢", "写出天空高远深邃，仿佛有一种把飞鸟吸进去的力量", "写出飞鸟被大风吹走了", "写出飞鸟累了不想飞"], "ans": 1, "exp": "“吸”字把晴空写成一个有吸力的巨大空间——鸟不是飞上去的，是被高远的天空“吸”了进去。动中见静，画面一下子安静又辽阔。", "s": 2}, {"q": "“永在寂静的谐奏里勃发”看似矛盾，应该怎么理解？", "opts": ["“寂静”和“谐奏”矛盾，是诗人用词不当", "自然虽无声，却像一支和谐的乐曲，生命就在这份安静里蓬勃爆发", "说明大自然其实很吵闹", "说明诗人耳朵听不见了"], "ans": 1, "exp": "以有声写无声、以静写动：自然万物静静生长，像一支无声的交响乐；“寂静”与“勃发”形成对比，写出生命不声不响的顽强。", "s": 3}, {"q": "“如今却只见他生命的静流”中的“静流”比喻什么？", "opts": ["流向远方的一条小河", "古人流下的眼泪", "生命像一条表面平静、却在季节里起伏向前的河，虽静却绵延不绝", "诗人停止不动的思想"], "ans": 2, "exp": "“静流”以水喻生命：表面波澜不惊，底下日夜不息；随季节起伏而“飘逸”，写出生命安静却绵长的力量。", "s": 4}, {"q": "“像季节燃起花朵又把它吹熄”表达的情感是？", "opts": ["惋惜花朵被风吹落", "对生命无常感到绝望", "欢乐与哀愁都坦然接受：热烈地开，也从容地落，是看透之后的豁达", "感叹时间过得太快"], "ans": 2, "exp": "“燃起”是热烈，“吹熄”是从容。诗人把生命看作季节：开得尽兴，落得坦然——这是豁达，不是躺平。", "s": 5}];
+  const LIDX = {};
+  LINES.forEach(function(l){ LIDX[l.no] = l; });
+
   const stage = document.getElementById('stage');
   const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
@@ -1219,25 +1959,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   });
   const dotBtns = Array.from(dotsWrap.children);
 
-  /* ===== notes data ===== */
-  const notesData = [
-    {t:'封面', tag:'开场 · 20 秒', body:'同学们好，我是今天的小老师乐乐。今天这节解诗课，我们只读一首诗——穆旦的《我看》。\n\n先记住一个数字：20。写这首诗的时候，穆旦只有 20 岁，和你们差不多大。\n\n所以别把它想得太高冷——这就是一个 20 岁少年的“春日朋友圈”。'},
-    {t:'场景引入', tag:'互动 · 40 秒', body:'先来一个 30 秒小挑战：如果让你用手机拍一张春天，你会拍什么？（点选项互动）\n\n樱花、奶茶、自拍——都很真实。但 80 多年前，有个 20 岁的男生，没有手机也没有相机，只用几行字，就拍下了一整个春天。\n\n你拍的是照片，他拍的是电影。这就是今天要读的《我看》。'},
-    {t:'介绍作者背景', tag:'讲解 · 60 秒', body:'先点一下照片，揭晓穆旦的真实照片。\n\n认识一下这位大佬：穆旦，原名查良铮，1918 年生于天津，祖籍浙江海宁——对，和写武侠的金庸（查良镛）同属海宁查家。\n\n1935 年考进清华大学外文系，抗战爆发后随校南迁，成为西南联大学生。他是九叶诗派的代表，也是翻译界的天花板，普希金、拜伦、雪莱、济慈都经他的手进入中文世界。\n\n写《我看》这年，他 20 岁。\n\n重点记四个词：20 岁 / 西南联大 / 九叶诗派 / 翻译家。（停 15 秒记笔记）'},
-    {t:'朗诵欣赏', tag:'观看 · 80 秒', body:'先别急着划重点，我们听一遍朗诵（约 1 分 54 秒，画面会跟着朗诵自动切换）。\n\n看片任务：\n① 闭上眼睛听，找画面：草、水、鸟、云分别在哪儿？\n② 数一数“我看”出现了几次？\n③ 抓一个让你“DNA 动了”的词。\n\n揭晓：“我看”出现了 4 次，全在前两节——诗人先带我们看，再带我们想。'},
-    {t:'诗歌原文', tag:'朗读 · 30 秒', body:'我们看原文，一共五节二十二行。注意高亮词，这些是等会儿的考点。\n\n读的时候，语速慢一点：“我看”要读出惊喜，“去吧，去吧”要读出放手， “哦”是感叹，别读成“哦哦哦”。\n\n结构：前三节由景入情，第四节由情入理，第五节直接喊出生命宣言。'},
-    {t:'解读 1–2 节', tag:'品读 · 60 秒', body:'前两节，穆旦就是个“野生摄影师”。\n\n镜头一：特写——“春风悄悄揉过青草”，“揉”把风写成温柔的手；“低首又低首”，青草像人一样点头。\n镜头二：大远景——“远水荡起一片绿潮”，把起伏的草地比作潮水，是比喻。\n镜头三：仰拍——飞鸟“静静吸入”晴空，“吸”字最绝，天空像有吸力。\n镜头四：延时——流云“红晕”，大地“沉醉”，拟人。\n\n四个镜头从低到高，画面生机勃勃，情感是欢喜、沉醉。'},
-    {t:'解读 3–4 节', tag:'品读 · 50 秒', body:'第三节，画风突变，诗人开始“上高度”了。“哦，逝去的多少欢乐和忧戚”——这里的“你”是大自然，它包容一切。“枉然”不是摆烂，是留不住美好时光的叹息。\n\n第四节想到远古的哲人：古人和今人隔着千年，却都对着自然赞叹。“生命的静流”是比喻，生命像一条安静的河，表面平静，底下一直在流。\n\n一句话：由景入情，由情入理。'},
-    {t:'解读第 5 节', tag:'品读 · 50 秒', body:'第五节是全诗高潮。“去吧，去吧，哦生命的飞奔！”这是呼告，直接冲着生命喊。\n\n“鸟的歌唱，云的流盼，树的摇曳”是排比加比喻，像开了三倍速的春天。\n\n最后“像季节燃起花朵又把它吹熄”：热烈地开，也坦然地落。这不是躺平，是热烈之后的从容。\n\n核心句背下来：“让我的呼吸与自然合流。”'},
-    {t:'把握诗歌情感', tag:'梳理 · 40 秒', body:'把情感画成一条线，就是一辆过山车：\n\n前两节 欢喜、沉醉 → 第三节 怅惘、追问 → 第四节 沉静、哲思 → 第五节 豁达、激昂。\n\n总结：热爱自然、礼赞生命；欢乐与忧戚交织。（停 20 秒记笔记）'},
-    {t:'意象与手法', tag:'考点 · 50 秒', body:'意象盘点：春风、青草、绿潮、远水、飞鸟、晴空、流云、大地、天风、花朵。共同特点：自由、流动、有生命力。\n\n手法：拟人、比喻、动静结合、排比、呼告、对比象征。\n\n答题公式：手法 + 内容 + 情感——用了什么，写出了什么，表达了什么。（停 20 秒记笔记）'},
-    {t:'回看经历与人生背景', tag:'背景 · 60 秒', body:'反差来了：写下这么亮的诗之前，他刚走完一段很黑的路。\n\n1937 年抗战全面爆发，三校南迁；1938 年 2 月到 4 月，200 多名师生组成湘黔滇步行团，从长沙走到昆明，3500 华里，走了 68 天，20 岁的穆旦就在队伍里。到蒙自后，他在南湖边读书写诗，6 月写成《我看》。1942 年又参加远征军赴缅，九死一生。\n\n所以“忧戚”“哀愁”不是矫情，是一个青年对家国的牵挂。他走过的路那么苦，写下的诗却那么亮。（停 20 秒记笔记）'},
-    {t:'课堂总结', tag:'收束 · 30 秒', body:'一张图带走《我看》：\n\n1–2 节 看景（绘春）；3 节 悟情（抒情）；4 节 思理（哲思）；5 节 言志（宣言）。\n\n景 → 情 → 理 → 志。\n\n主旨：由眼前春景，感受自然的生机与包容，思考生命的永恒，最终喊出与自然合流、礼赞生命的愿望。'},
-    {t:'发出感召，提出呼吁', tag:'升华 · 40 秒', body:'下课前三件小事：\n① 今天放学，抬头看 30 秒天空；\n② 以“我看”开头，写三行属于你的诗；\n③ 如果最近有点 emo，就把烦恼交给风。\n\n别做只会刷题的“脆皮”，去做一个会看云的“显眼包”。像穆旦写的：让我的呼吸与自然合流。去吧，去吧！'},
-    {t:'结束页', tag:'收尾 · 10 秒', body:'我看，你呢？\n\n谢谢大家，下课！有问题现在问，别憋着。'}
-  ];
-
-  /* ===== HUD update ===== */
+  /* ===== notes ===== */
   const progressBar = document.getElementById('progressBar');
   const notesTitle = document.getElementById('notesTitle');
   const notesMeta = document.getElementById('notesMeta');
@@ -1249,40 +1971,49 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     notesBody.textContent = d.body;
   }
 
+  /* ===== navigate ===== */
   function go(n){
     n = Math.max(0, Math.min(total-1, n));
     if(n === cur) return;
-    const prev = slides[cur], next = slides[n];
-    slides.forEach(function(s){ s.classList.remove('is-prev'); });
-    if(n > cur) prev.classList.add('is-prev');
-    prev.classList.remove('is-active');
-    next.classList.remove('is-prev');
-    next.classList.add('is-active');
-    const left = cur;
+    slides[cur].classList.remove('is-active');
     cur = n;
+    slides[cur].classList.add('is-active');
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     stopAudio();
-    if(left === 3 && recAudio && !recAudio.paused){ recAudio.pause(); }
+    if(recAudio && !recAudio.paused){ recAudio.pause(); }
+    closeQuiz();
     progressBar.style.width = ((cur+1)/total*100) + '%';
     dotBtns.forEach(function(b,i){ b.classList.toggle('on', i === cur); });
     renderNotes();
   }
 
-  /* ===== buttons ===== */
   document.querySelectorAll('[data-goto]').forEach(function(b){
-    b.addEventListener('click', function(){ go(parseInt(b.getAttribute('data-goto'),10)); });
+    b.addEventListener('click', function(e){ e.stopPropagation(); go(parseInt(b.getAttribute('data-goto'),10)); });
+  });
+  document.querySelectorAll('[data-goto-stanza]').forEach(function(el){
+    function jump(){
+      const ov = document.querySelector('.st-ov[data-stanza="' + el.getAttribute('data-goto-stanza') + '"]');
+      if(ov) go(slides.indexOf(ov));
+    }
+    el.addEventListener('click', jump);
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); jump(); } });
   });
   document.getElementById('btnPrev').addEventListener('click', function(){ go(cur-1); });
   document.getElementById('btnNext').addEventListener('click', function(){ go(cur+1); });
 
   /* ===== keyboard ===== */
   document.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(cur+1); }
+    if(e.key === 'Escape'){ closeOverlays(); return; }
+    const tag = e.target && e.target.tagName;
+    if(tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if(e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && tag !== 'BUTTON')){
+      e.preventDefault(); go(cur+1);
+    }
     else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(cur-1); }
     else if(e.key === 'Home'){ go(0); }
     else if(e.key === 'End'){ go(total-1); }
     else if(e.key === 'f' || e.key === 'F'){ toggleFull(); }
     else if(e.key === 'n' || e.key === 'N'){ toggleNotes(); }
-    else if(e.key === 'Escape'){ closeOverlays(); }
   });
 
   /* ===== touch swipe ===== */
@@ -1300,7 +2031,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     }
   }, {passive:true});
 
-  /* ===== audio ===== */
+  /* ===== audio (讲解) ===== */
   const nowPlaying = document.getElementById('nowPlaying');
   const npLabel = document.getElementById('npLabel');
   function clearAudioUI(){
@@ -1331,7 +2062,6 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   audio.addEventListener('pause', function(){ if(audioBtn) clearAudioUI(); });
   audio.addEventListener('ended', function(){ clearAudioUI(); });
   document.getElementById('npStop').addEventListener('click', function(){ stopAudio(); });
-
 
   /* ===== recitation player: local audio + scenery slideshow ===== */
   const playerEl = document.getElementById('player');
@@ -1435,7 +2165,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     photoMask.addEventListener('click', function(){ authorPhoto.classList.add('revealed'); });
   }
 
-  /* ===== reveal answers ===== */
+  /* ===== reveal answers (朗诵页) ===== */
   const vReveal = document.getElementById('vReveal');
   if(vReveal){
     vReveal.addEventListener('click', function(){
@@ -1457,25 +2187,172 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
       document.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
       const i = parseInt(b.getAttribute('data-opt'), 10);
-      document.getElementById('s1Bubble').innerHTML = replies[i];
+      const bub = document.getElementById('s1Bubble');
+      if(bub) bub.innerHTML = replies[i];
     });
   });
 
-  /* ===== emotion chart ===== */
-  const emoData = [
-    {k:'1–2 节 · 开篇', t:'欢喜 · 沉醉', d:'春风、青草、飞鸟、流云，全是生机。诗人像举着相机，沉醉在春天的黄昏里，看什么都觉得“活着真好”。'},
-    {k:'第 3 节 · 转折', t:'怅惘 · 追问', d:'“逝去的多少欢乐和忧戚”突然收束：再美的春天，也留不住逝去的情感。不是摆烂，是舍不得。'},
-    {k:'第 4 节 · 沉淀', t:'沉静 · 哲思', d:'由眼前的春天想到远古的哲人：古人和今人隔着千年，都在向自然发出赞叹。生命像静流，在季节里起伏。'},
-    {k:'第 5 节 · 高潮', t:'豁达 · 激昂', d:'“去吧，去吧！”从个人的忧戚走向生命的礼赞：去飞奔，去漫游，让呼吸与自然合流。情感冲到最高点。'}
-  ];
-  const emoNodes = Array.from(document.querySelectorAll('.node'));
-  emoNodes.forEach(function(g){
-    g.addEventListener('click', function(){
-      const i = parseInt(g.getAttribute('data-node'), 10);
-      emoNodes.forEach(function(x){ x.classList.toggle('on', x === g); });
-      document.getElementById('emoKicker').textContent = emoData[i].k;
-      document.getElementById('emoTitle').textContent = emoData[i].t;
-      document.getElementById('emoDesc').textContent = emoData[i].d;
+  /* ===== shared panel renderer ===== */
+  function renderPanel(panel, ln){
+    if(!panel || !ln) return;
+    panel.style.setProperty('--emo', ln.c);
+    panel.innerHTML =
+      '<div class="op-emo"><span class="lbl">情感</span><b>' + ln.emo + '</b></div>' +
+      '<div class="op-quote">' + ln.t + '</div>' +
+      '<div class="op-tech"><span class="lbl">手法</span>' + ln.tech.map(function(x){ return '<i>' + x + '</i>'; }).join('') + '</div>' +
+      '<div class="op-ana">' + ln.ana + '</div>' +
+      '<div class="op-note">✍️ <b>笔记</b>：' + ln.note + '</div>' +
+      '<div class="op-read">🎙 <b>朗读</b>：' + ln.read + '</div>';
+    panel.classList.remove('pop');
+    void panel.offsetWidth;
+    panel.classList.add('pop');
+  }
+
+  /* ===== 概览页：逐句点击高亮 ===== */
+  document.querySelectorAll('.st-ov .line-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const slide = btn.closest('.slide');
+      slide.querySelectorAll('.line-btn').forEach(function(b){ b.classList.toggle('on', b === btn); });
+      renderPanel(slide.querySelector('.ov-panel'), LIDX[btn.getAttribute('data-line')]);
+    });
+  });
+
+  /* ===== 遮罩揭晓（本节情感） ===== */
+  document.querySelectorAll('[data-mystery]').forEach(function(m){
+    m.addEventListener('click', function(e){ e.stopPropagation(); m.classList.toggle('open'); });
+  });
+
+  /* ===== 精讲页：点击揭晓 / 全部揭晓 ===== */
+  function revealCard(card){
+    if(!card.classList.contains('masked')) return;
+    card.classList.remove('masked');
+    card.classList.add('flash');
+    setTimeout(function(){ card.classList.remove('flash'); }, 800);
+  }
+  document.querySelectorAll('.deep-card').forEach(function(card){
+    card.addEventListener('click', function(e){ e.stopPropagation(); revealCard(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); revealCard(card); }
+    });
+  });
+  document.querySelectorAll('.deep-all').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const cards = Array.from(btn.closest('.slide').querySelectorAll('.deep-card.masked'));
+      cards.forEach(function(c, i){ setTimeout(function(){ revealCard(c); }, i * 170); });
+    });
+  });
+
+  /* ===== 随堂一问 ===== */
+  const quizOverlay = document.getElementById('quizOverlay');
+  const qStanza = document.getElementById('qStanza');
+  const qText = document.getElementById('qText');
+  const qOpts = document.getElementById('qOpts');
+  const qExp = document.getElementById('qExp');
+  const qHint = document.getElementById('qHint');
+  const quizNext = document.getElementById('quizNext');
+  const LETTERS = ['A','B','C','D'];
+  let qCur = 0;
+  function openQuiz(i){
+    if(!QUIZ.length) return;
+    qCur = ((i % QUIZ.length) + QUIZ.length) % QUIZ.length;
+    const q = QUIZ[qCur];
+    if(recAudio && !recAudio.paused) recAudio.pause();
+    qStanza.textContent = '第 ' + q.s + ' 节';
+    qText.textContent = q.q;
+    qOpts.innerHTML = '';
+    qExp.className = 'q-exp';
+    qExp.textContent = '';
+    qHint.className = 'q-hint';
+    qHint.textContent = '点一个选项，看看你想的对不对';
+    q.opts.forEach(function(o, k){
+      const b = document.createElement('button');
+      b.className = 'q-opt';
+      b.innerHTML = '<span class="ql">' + LETTERS[k] + '</span><span>' + o + '</span>';
+      b.addEventListener('click', function(){
+        if(qOpts.getAttribute('data-answered')) return;
+        qOpts.setAttribute('data-answered', '1');
+        const ok = k === q.ans;
+        b.classList.add(ok ? 'right' : 'wrong');
+        if(!ok && qOpts.children[q.ans]) qOpts.children[q.ans].classList.add('right');
+        qExp.textContent = (ok ? '✓ 答对了！' : '✗ 再想想 —— ') + q.exp;
+        qExp.classList.add('show');
+        qHint.textContent = ok ? '漂亮，这就是诗歌鉴赏的思路 👍' : '看看正确选项和解析，下次就会啦';
+        qHint.className = 'q-hint ' + (ok ? 'ok' : 'no');
+      });
+      qOpts.appendChild(b);
+    });
+    qOpts.removeAttribute('data-answered');
+    quizNext.textContent = qCur < QUIZ.length - 1 ? '下一题 →' : '回到课件 ↩';
+    quizOverlay.classList.add('show');
+  }
+  function closeQuiz(){ quizOverlay.classList.remove('show'); }
+  quizNext.addEventListener('click', function(){
+    if(qCur < QUIZ.length - 1) openQuiz(qCur + 1); else closeQuiz();
+  });
+  document.getElementById('quizClose').addEventListener('click', closeQuiz);
+  quizOverlay.addEventListener('click', function(e){ if(e.target === quizOverlay) closeQuiz(); });
+  document.querySelectorAll('.btn-quiz').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); openQuiz(parseInt(b.getAttribute('data-quiz'),10)); });
+  });
+
+  /* ===== 情绪曲线：22 点互动 ===== */
+  const ecDetail = document.getElementById('ecDetail');
+  const enodes = Array.from(document.querySelectorAll('#emoSvg .enode'));
+  const chunks = Array.from(document.querySelectorAll('.emo-page .chunk'));
+  function pickEmo(lineNo){
+    const ln = LIDX[lineNo];
+    if(!ln) return;
+    enodes.forEach(function(g){ g.classList.toggle('on', g.getAttribute('data-line') === String(lineNo)); });
+    const cidx = ln.s <= 2 ? 0 : ln.s - 1;
+    chunks.forEach(function(c, i){ c.classList.toggle('on', i === cidx); });
+    renderPanel(ecDetail, ln);
+  }
+  enodes.forEach(function(g){
+    g.addEventListener('click', function(e){ e.stopPropagation(); pickEmo(parseInt(g.getAttribute('data-line'),10)); });
+  });
+  chunks.forEach(function(c){
+    c.addEventListener('click', function(e){ e.stopPropagation(); pickEmo(parseInt(c.getAttribute('data-jump'),10)); });
+  });
+  if(ecDetail) pickEmo(1);
+
+  /* ===== 连线配对 ===== */
+  const matchPage = document.querySelector('.match-page');
+  const mItems = Array.from(document.querySelectorAll('.match-page .m-item'));
+  const mProgress = document.getElementById('mProgress');
+  const mMsg = document.getElementById('mMsg');
+  let selL = null, matched = 0;
+  mItems.forEach(function(it){
+    it.addEventListener('click', function(e){
+      e.stopPropagation();
+      if(it.classList.contains('done')) return;
+      if(it.getAttribute('data-side') === 'l'){
+        if(selL) selL.classList.remove('sel');
+        selL = it;
+        it.classList.add('sel');
+        mMsg.textContent = '好，再点右边它的手法';
+        return;
+      }
+      if(!selL){ mMsg.textContent = '先点左边的一句诗，再点右边'; return; }
+      if(selL.getAttribute('data-pair') === it.getAttribute('data-pair')){
+        selL.classList.remove('sel');
+        selL.classList.add('done');
+        it.classList.add('done');
+        matched++;
+        mProgress.textContent = '已配对 ' + matched + ' / ' + mItems.length / 2;
+        if(matched >= mItems.length / 2){
+          matchPage.classList.add('all-done');
+          mMsg.textContent = '全部配对成功 🎉 你已经是半个解诗高手了！';
+        } else {
+          mMsg.textContent = '✓ 配对成功！继续下一组';
+        }
+        selL = null;
+      } else {
+        it.classList.add('wrong');
+        setTimeout(function(){ it.classList.remove('wrong'); }, 460);
+        mMsg.textContent = '✗ 再想想：这句诗写的是什么手法？';
+      }
     });
   });
 
@@ -1532,6 +2409,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
 
   function closeOverlays(){
     closeTimer();
+    closeQuiz();
     notesEl.classList.remove('open');
     document.getElementById('rotateHint').classList.remove('show');
   }
@@ -1561,7 +2439,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
   setTimeout(checkPortrait, 700);
   window.addEventListener('resize', checkPortrait);
 
-  /* ===== 3D tilt + specular ===== */
+  /* ===== 3D tilt (fine pointer only) ===== */
   let rafPending = false, mx = 0, my = 0;
   const finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
   if(finePointer){
@@ -1584,47 +2462,49 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:1px
     });
   }
 
-  /* ===== particle canvas (lightweight, no shadowBlur) ===== */
+  /* ===== particle canvas (desktop only, no shadowBlur) ===== */
   const cv = document.getElementById('fx');
   const IS_COARSE = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
-  const ctx = cv.getContext('2d');
-  const COLORS = ['#7ef9e6','#2ef2e6','#c6ff5e','#ffe066','#3dffa0','#ffffff'];
-  const parts = [];
-  const PCOUNT = IS_COARSE ? 16 : 34;
-  for(let i=0;i<PCOUNT;i++){
-    parts.push({
-      x: Math.random()*1600, y: Math.random()*900,
-      r: 1.5 + Math.random()*4,
-      vx: -0.12 - Math.random()*0.28,
-      vy: -0.08 - Math.random()*0.22,
-      a: 0.22 + Math.random()*0.45,
-      tw: Math.random()*Math.PI*2,
-      c: COLORS[Math.floor(Math.random()*COLORS.length)]
-    });
-  }
-  let lastT = 0;
-  if(IS_COARSE){ cv.style.display = 'none'; }
-  function draw(t){
-    requestAnimationFrame(draw);
-    if(IS_COARSE || document.hidden) return;
-    if(t - lastT < 36) return;
-    lastT = t;
-    ctx.clearRect(0,0,1600,900);
-    for(let i=0;i<parts.length;i++){
-      const p = parts[i];
-      p.x += p.vx + Math.sin((t/2400) + p.tw) * 0.18;
-      p.y += p.vy;
-      if(p.x < -20) p.x = 1620;
-      if(p.y < -20) p.y = 920;
-      ctx.globalAlpha = Math.max(0, p.a * (0.62 + 0.38 * Math.sin(t/900 + p.tw)));
-      ctx.fillStyle = p.c;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fill();
+  if(cv){
+    const ctx = cv.getContext('2d');
+    const COLORS = ['#7ef9e6','#2ef2e6','#c6ff5e','#ffe066','#3dffa0','#ffffff'];
+    const parts = [];
+    const PCOUNT = 34;
+    for(let i=0;i<PCOUNT;i++){
+      parts.push({
+        x: Math.random()*1600, y: Math.random()*900,
+        r: 1.5 + Math.random()*4,
+        vx: -0.12 - Math.random()*0.28,
+        vy: -0.08 - Math.random()*0.22,
+        a: 0.22 + Math.random()*0.45,
+        tw: Math.random()*Math.PI*2,
+        c: COLORS[Math.floor(Math.random()*COLORS.length)]
+      });
     }
-    ctx.globalAlpha = 1;
+    let lastT = 0;
+    if(IS_COARSE){ cv.style.display = 'none'; }
+    function draw(t){
+      requestAnimationFrame(draw);
+      if(IS_COARSE || document.hidden) return;
+      if(t - lastT < 36) return;
+      lastT = t;
+      ctx.clearRect(0,0,1600,900);
+      for(let i=0;i<parts.length;i++){
+        const p = parts[i];
+        p.x += p.vx + Math.sin((t/2400) + p.tw) * 0.18;
+        p.y += p.vy;
+        if(p.x < -20) p.x = 1620;
+        if(p.y < -20) p.y = 920;
+        ctx.globalAlpha = Math.max(0, p.a * (0.62 + 0.38 * Math.sin(t/900 + p.tw)));
+        ctx.fillStyle = p.c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    requestAnimationFrame(draw);
   }
-  requestAnimationFrame(draw);
 
   /* ===== init ===== */
   slides[0].classList.add('is-active');
