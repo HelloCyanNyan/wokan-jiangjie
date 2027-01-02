@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="《我看》穆旦 · 九年级上册语文第6课 · 课堂讲义（可打印）">
+<title>《我看》课堂讲义 · 穆旦｜九年级上册</title>
+<style>
+:root{
+  --ink:#0e2b30; --ink2:#33555c; --mute:#5f7b82;
+  --line:#d6e6e6; --paper:#ffffff; --soft:#f2f8f8;
+  --teal:#0b8f86; --teal-l:#e4f6f4; --lime:#5a9e00; --lime-l:#f0f8e2;
+  --sun:#b8730a; --sun-l:#fdf4e2;
+  --sans:"Noto Sans CJK SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif CJK SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#eef3f4;}
+body{font-family:var(--sans);color:var(--ink);line-height:1.72;font-size:15.5px;-webkit-font-smoothing:antialiased;}
+.page{max-width:900px;margin:0 auto;background:var(--paper);padding:46px 56px 60px;box-shadow:0 10px 40px rgba(10,40,45,.10);}
+@media print{
+  html,body{background:#fff;}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none;}
+  .no-print{display:none !important;}
+  @page{size:A4;margin:15mm 14mm;}
+  body{font-size:10.6pt;}
+  h1{font-size:22pt;}
+  h2{font-size:13pt;}
+  h3{font-size:11.5pt;}
+  section,.quote,.card{break-inside:avoid;}
+  h2,h3{break-after:avoid;}
+  tr{break-inside:avoid;}
+  table{break-inside:auto;}
+  .page{padding:0;}
+  h2{margin:22px 0 10px;}
+  .hero{padding-bottom:14px;margin-bottom:18px;}
+  .pb{break-before:page;}
+}
+
+/* ===== 头部 ===== */
+.hero{border-bottom:3px solid var(--teal);padding-bottom:20px;margin-bottom:26px;}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.hero .tag{font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px;background:var(--teal-l);color:#0a6f68;border:1px solid #bfe7e3;}
+.hero .tag.lime{background:var(--lime-l);color:#4a8300;border-color:#dcebbf;}
+.hero h1{font-family:var(--serif);font-size:38px;line-height:1.25;letter-spacing:1px;}
+.hero h1 em{font-style:normal;color:var(--teal);}
+.hero .sub{margin-top:10px;color:var(--ink2);font-size:15px;font-weight:700;}
+.hero .sub b{color:var(--teal);}
+
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+.sum .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--soft);}
+.sum .box .n{font-size:12px;font-weight:900;letter-spacing:1px;color:var(--teal);}
+.sum .box h4{font-size:16px;margin:4px 0 6px;font-weight:900;}
+.sum .box p{font-size:13.5px;color:var(--ink2);line-height:1.6;}
+
+/* ===== 通用 ===== */
+h2{font-size:21px;font-weight:900;margin:34px 0 14px;padding-left:14px;border-left:6px solid var(--teal);line-height:1.3;}
+h2 small{font-size:13px;font-weight:700;color:var(--mute);margin-left:8px;}
+h3{font-size:17px;font-weight:900;margin:22px 0 10px;color:#0b5f59;}
+h3 .badge{font-size:12px;font-weight:900;color:var(--teal);background:var(--teal-l);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:2px;}
+p{margin-bottom:10px;}
+strong,b{font-weight:900;color:#0b3f47;}
+.k{color:var(--teal);font-weight:900;}
+ol,ul{padding-left:22px;}
+li{margin-bottom:6px;}
+table{width:100%;border-collapse:collapse;font-size:13.6px;margin:10px 0 16px;background:#fff;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left;line-height:1.6;}
+th{background:var(--teal-l);font-weight:900;color:#0a5f59;white-space:nowrap;}
+tbody tr:nth-child(even){background:#fafcfc;}
+.quote{font-family:var(--serif);font-size:16.5px;line-height:1.9;background:var(--soft);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 18px;margin:10px 0 14px;color:#123;}
+.quote b{background:linear-gradient(transparent 60%, #bff0e9 60%);color:#0a3a40;}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;background:#fff;}
+.card.tip{background:var(--lime-l);border-color:#dcebbf;}
+.card.warn{background:var(--sun-l);border-color:#f0deb8;}
+.card .lbl{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;padding:2px 10px;border-radius:99px;background:var(--teal);color:#fff;margin-right:8px;vertical-align:1px;}
+.card.tip .lbl{background:#6aa500;}
+.card.warn .lbl{background:#c2830d;}
+.foot{margin-top:34px;padding-top:16px;border-top:1px dashed var(--line);color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.print-btn{position:fixed;right:18px;bottom:18px;border:none;cursor:pointer;font:900 15px var(--sans);color:#fff;background:linear-gradient(100deg,#0b8f86,#37b89f);padding:12px 22px;border-radius:99px;box-shadow:0 10px 26px rgba(11,143,134,.35);}
+.print-btn:hover{transform:translateY(-2px);}
+@media(max-width:720px){
+  .page{padding:26px 18px 40px;}
+  .sum{grid-template-columns:1fr;}
+  .hero h1{font-size:28px;}
+  h2{font-size:18px;}
+  table{font-size:12.6px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= 头部 ================= -->
+  <header class="hero">
+    <div class="tags">
+      <span class="tag">统编版 · 九年级上册 · 第一单元 第 6 课</span>
+      <span class="tag lime">解诗课 · 1 课时</span>
+      <span class="tag">2027.01.04</span>
+    </div>
+    <h1>《我看》课堂<em>讲义</em></h1>
+    <div class="sub">穆旦 · 1938 年 6 月 · 云南蒙自 ｜ 一句话记住全诗：<b>景 → 情 → 理 → 志</b></div>
+
+    <div class="sum">
+      <div class="box">
+        <div class="n">问题一</div>
+        <h4>看景：他看见了什么？</h4>
+        <p>前两节：春风、青草、绿潮、飞鸟、晴空、流云、大地。</p>
+      </div>
+      <div class="box">
+        <div class="n">问题二</div>
+        <h4>悟情：他为什么“哦”了一声？</h4>
+        <p>第 3 节：再美的春天，也留不住逝去的欢乐与忧戚。</p>
+      </div>
+      <div class="box">
+        <div class="n">问题三</div>
+        <h4>言志：他最后喊出了什么？</h4>
+        <p>第 4–5 节：生命在季节里延续；<b>让我的呼吸与自然合流</b>。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 一、结构 ================= -->
+  <h2>一、全诗结构：五节二十二行<small>先看骨架，再填细节</small></h2>
+  <table>
+    <thead>
+      <tr><th>诗节</th><th>内容</th><th>关键意象 / 词句</th><th>情感</th><th>主要手法</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>第 1 节</td><td>看景（地上）</td><td>春风、青草、“揉”、绿潮</td><td>欢喜、轻柔</td><td>炼字“揉”；比喻“绿潮”</td></tr>
+      <tr><td>第 2 节</td><td>看景（天上）</td><td>飞鸟、“吸”、晴空、流云、红晕、沉醉</td><td>沉醉、宁静</td><td>炼字“吸”；拟人“红晕”“沉醉”</td></tr>
+      <tr><td>第 3 节</td><td>悟情（<b>全诗转折</b>）</td><td>“哦”、欢乐和忧戚、寂静的谐奏</td><td>怅惘 → 不甘 → 赞叹</td><td>呼告；对比；矛盾语</td></tr>
+      <tr><td>第 4 节</td><td>思理</td><td>远古的哲人、热望、生命的静流</td><td>沉静、共鸣</td><td>比喻“静流”；想象</td></tr>
+      <tr><td>第 5 节</td><td>言志（<b>高潮</b>）</td><td>去吧、生命的飞奔、呼吸与自然合流</td><td>激昂、豁达</td><td>反复、呼告、排比、直抒胸臆</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card tip">
+    <span class="lbl">中心句</span><b>哦，让我的呼吸与自然合流！</b>（必背、会写、会默）
+  </div>
+  <div class="card">
+    <span class="lbl">结构眼</span>全诗 22 行，<b>“我看”出现 4 次，全在前两节</b> —— 前两节用眼睛<b>看</b>（写景），第 3 节起用脑子<b>想</b>（抒情、思理）。这是全诗的分界线。
+  </div>
+
+  <!-- ================= 二、逐节精读 ================= -->
+  <h2>二、逐节精读：读什么 · 为什么 · 记什么</h2>
+
+  <h3>第 1 节<span class="badge">炼字 · 一个字写活一片草</span></h3>
+  <div class="quote">我看一阵向晚的春风 / 悄悄<b>揉</b>过丰润的青草，/ 我看它们低首又低首，/ 也许远水荡起了一片<b>绿潮</b>；</div>
+  <ul>
+    <li><b>换词比较</b>：换成“吹”——风很大，草被吹倒，画面里只剩“风大”，没有感情。</li>
+    <li><b>为什么是“揉”</b>：风像有了一只手，轻轻按过草叶；草才显得“丰润”（饱含水分、有生命力）。诗人的喜欢，全藏在这个动词里。</li>
+    <li><b>比喻“绿潮”</b>：风吹草动，像涌动的潮水 —— 把静态的草地写活了。</li>
+  </ul>
+  <div class="card tip"><span class="lbl">方法</span>炼字题三步：<b>换词比较 → 说出画面 → 说出情感</b>。</div>
+
+  <h3>第 2 节<span class="badge">写景 · 三个镜头一路往上</span></h3>
+  <div class="quote">我看飞鸟<b>平展</b>着翅翼 / 静静<b>吸</b>入深远的晴空里，/ 我看流云慢慢地<b>红晕</b> / 无意<b>沉醉</b>了凝望它的大地。</div>
+  <ul>
+    <li>① <b>飞鸟“平展”</b>：不扇动，像一片滑翔的叶子 —— 动作慢了，画面就静了。</li>
+    <li>② <b>“吸”</b>：不说“飞”说“吸”，鸟像是被高远的天空吸了进去 —— 天空有了吸力，<b>以动写静</b>。</li>
+    <li>③ <b>“红晕”“沉醉”</b>：拟人 —— 云会脸红，大地看呆了；其实是诗人自己看呆了。</li>
+    <li><b>镜头顺序</b>：青草 → 飞鸟 → 晴空 → 流云。越看越高，越看越静，越看越辽阔。</li>
+  </ul>
+
+  <h3>第 3 节<span class="badge">转折 · 全诗的分水岭</span></h3>
+  <div class="quote"><b>哦</b>，逝去的多少<b>欢乐和忧戚</b>，/ 我<b>枉然</b>在你的心胸里描画！/ 哦！多少年来你丰润的生命 / 永在<b>寂静的谐奏</b>里<b>勃发</b>。</div>
+  <table>
+    <thead><tr><th>句子</th><th>心情</th><th>怎么说</th></tr></thead>
+    <tbody>
+      <tr><td>哦，逝去的多少欢乐和忧戚</td><td>怅惘</td><td>欢乐也好，忧伤也好，都过去了</td></tr>
+      <tr><td>我枉然在你的心胸里描画！</td><td>不甘</td><td>想把春天画下来，却怎么都留不住</td></tr>
+      <tr><td>永在寂静的谐奏里勃发</td><td>赞叹</td><td>自然不出声，生命却一直在长</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>“你”＝大自然</b>（不是某个具体的人）。</li>
+    <li><b>“寂静的谐奏”是矛盾语</b>：自然无声，却像一支和谐的乐曲 —— 静中有生长，静中有力量。</li>
+    <li>从这一节起，诗从“看景”转入“想人生”。</li>
+  </ul>
+
+  <h3>第 4 节<span class="badge">思理 · 一千年前的哲人</span></h3>
+  <div class="quote">也许远古的哲人怀着<b>热望</b>，/ 曾向你舒出<b>咏赞的叹息</b>，/ 如今却只见他生命的<b>静流</b> / 随着季节的起伏而飘逸。</div>
+  <ul>
+    <li><b>变的是人</b>：哲人只剩下“生命的静流”（个体终会逝去）。</li>
+    <li><b>不变的是心</b>：面对自然的那份“热望” —— 跨越千年的共鸣。</li>
+    <li><b>“静流”是比喻</b>：生命像一条安静的河，表面平静，底下从不停流。</li>
+    <li><b>“咏赞的叹息”</b>：最深的赞叹，往往说不出口，只能化成一声长叹。</li>
+  </ul>
+
+  <h3>第 5 节<span class="badge">言志 · 全诗高潮与中心</span></h3>
+  <div class="quote"><b>去吧，去吧</b>，哦生命的飞奔，/ 叫天风挽你坦荡地漫游，/ 像<b>鸟的歌唱，云的流盼，树的摇曳</b>；/ 哦，<b>让我的呼吸与自然合流</b>！/ 让欢笑和哀愁洒向我心里，/ 像季节燃起花朵又把它吹熄。</div>
+  <ul>
+    <li><b>“去吧，去吧”</b>：反复 + 呼告 —— 不再叹息，直接喊出来。</li>
+    <li><b>“像鸟的歌唱，云的流盼，树的摇曳”</b>：排比三句，节奏越来越快。</li>
+    <li><b>“让我的呼吸与自然合流”</b>：全诗中心句 —— 我就是自然的一部分（<b>物我合一</b>）。</li>
+    <li><b>“像季节燃起花朵又把它吹熄”</b>：热烈地开，坦然地落 —— 欢乐与哀愁都接受，这是豁达，不是躺平。</li>
+  </ul>
+
+  <!-- ================= 三、情感曲线 ================= -->
+  <h2 class="pb">三、情感曲线：诗人的心情怎么走</h2>
+  <table>
+    <thead><tr><th>段落</th><th>情感</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>第 1–2 节</td><td>欢喜 · 沉醉</td><td>一路看过去，越看越沉醉</td></tr>
+      <tr><td>第 3 节</td><td>怅惘 · 追问</td><td>“哦”的一声：再美的春天也留不住逝去的欢乐与忧戚</td></tr>
+      <tr><td>第 4 节</td><td>沉静 · 哲思</td><td>想到远古的哲人也曾在自然前叹息：生命像静流，从不停</td></tr>
+      <tr><td>第 5 节</td><td>豁达 · 激昂</td><td>“去吧，去吧！”情绪冲到最高 —— 去飞奔，去合流</td></tr>
+    </tbody>
+  </table>
+  <div class="card tip"><span class="lbl">总结</span>热爱自然，礼赞生命；欢乐与忧戚都接受。</div>
+
+  <!-- ================= 四、手法 ================= -->
+  <h2>四、意象与手法<small>配对练习答案</small></h2>
+  <table>
+    <thead><tr><th>诗句</th><th>手法 · 效果</th></tr></thead>
+    <tbody>
+      <tr><td>悄悄“揉”过青草</td><td>拟人 + 炼字：风有了一只手，温柔按过青草</td></tr>
+      <tr><td>荡起了一片“绿潮”</td><td>比喻：风吹草动，像涌动的潮水</td></tr>
+      <tr><td>静静“吸”入晴空</td><td>炼字 + 以动写静：天空有吸力，把鸟吸了进去</td></tr>
+      <tr><td>流云“红晕”，大地“沉醉”</td><td>拟人：云会脸红，大地看呆了</td></tr>
+      <tr><td>在“寂静的谐奏”里勃发</td><td>矛盾语：无声，却像一支和谐的乐曲</td></tr>
+      <tr><td>让呼吸与自然“合流”</td><td>直抒胸臆：我的呼吸与自然融在一起</td></tr>
+    </tbody>
+  </table>
+  <div class="card"><span class="lbl">公式</span>答题公式：<b>手法 + 内容 + 情感</b>。</div>
+
+  <!-- ================= 五、背景 ================= -->
+  <h2>五、写作背景：诗里为什么会有“忧戚”和“哀愁”</h2>
+  <table>
+    <thead><tr><th>时间</th><th>经历</th></tr></thead>
+    <tbody>
+      <tr><td>1937</td><td>抗战全面爆发，清华、北大、南开南迁长沙</td></tr>
+      <tr><td>1938.2–4</td><td>湘黔滇步行团：3500 华里，68 天，20 岁的穆旦在队伍里</td></tr>
+      <tr><td>1938.6</td><td>云南蒙自，南湖边，写下《我看》</td></tr>
+      <tr><td>1942</td><td>参加中国远征军赴缅甸，野人山九死一生</td></tr>
+      <tr><td>1949 → 1953</td><td>赴芝加哥大学留学，回国后在南开大学任教</td></tr>
+    </tbody>
+  </table>
+  <div class="card warn"><span class="lbl">结论</span>诗里的“忧戚”“哀愁”不是矫情，是<b>家国牵挂</b>。<br><b>反差</b>：路那么苦，诗那么亮 —— 苦归苦，他仍然选择热爱。</div>
+
+  <!-- ================= 六、随堂五题 ================= -->
+  <h2 class="pb">六、随堂五题（答案 + 解析）</h2>
+
+  <div class="card">
+    <p><b>1.</b> “悄悄揉过丰润的青草”中，“揉”字最妙在哪里？</p>
+    <p><b>答案 A</b>　写出春风很轻柔，像一只手轻轻按过，还带着怜爱。</p>
+    <p><b>解析</b>：不说“吹”，说“揉”——像母亲的手轻轻按过草叶。一个“揉”字，风的温柔、草的丰润、诗人的喜爱全在里面了。</p>
+  </div>
+  <div class="card">
+    <p><b>2.</b> “静静吸入深远的晴空里”，用“吸”而不用“飞”，好在哪里？</p>
+    <p><b>答案 B</b>　写出天空高远深邃，仿佛有一种把飞鸟吸进去的力量。</p>
+    <p><b>解析</b>：把晴空写成一个有吸力的巨大空间 —— 鸟不是飞上去的，是被天空“吸”了进去。动中见静，画面安静又辽阔。</p>
+  </div>
+  <div class="card">
+    <p><b>3.</b> “永在寂静的谐奏里勃发”看似矛盾，应该怎么理解？</p>
+    <p><b>答案 B</b>　自然虽无声，却像一支和谐的乐曲，生命就在这份安静里蓬勃爆发。</p>
+    <p><b>解析</b>：以有声写无声、以静写动；“寂静”与“勃发”形成对比，写出生命不声不响的顽强。</p>
+  </div>
+  <div class="card">
+    <p><b>4.</b> “如今却只见他生命的静流”中的“静流”比喻什么？</p>
+    <p><b>答案 C</b>　生命像一条表面平静、却在季节里起伏向前的河，虽静却绵延不绝。</p>
+    <p><b>解析</b>：以水喻生命 —— 表面波澜不惊，底下日夜不息。</p>
+  </div>
+  <div class="card">
+    <p><b>5.</b> “像季节燃起花朵又把它吹熄”表达的情感是？</p>
+    <p><b>答案 C</b>　欢乐与哀愁都坦然接受：热烈地开，也从容地落，是看透之后的豁达。</p>
+    <p><b>解析</b>：“燃起”是热烈，“吹熄”是从容。开得尽兴，落得坦然 —— 这是豁达，不是躺平。</p>
+  </div>
+
+  <!-- ================= 七、板书 ================= -->
+  <h2>七、板书设计</h2>
+  <div class="quote" style="font-family:var(--sans);font-size:14px;line-height:1.9;white-space:pre-wrap;">               我看 · 穆旦（1938 · 20 岁）
+
+  1–2 节  看景 · 绘春   揉（温柔）· 吸（有吸力）· 红晕沉醉（拟人）
+  3   节  悟情 · 转折   哦 —— 怅惘 · 不甘 · 赞叹      （“你”＝大自然）
+  4   节  思理 · 哲思   静流（比喻）→ 千年共鸣
+  5   节  言志 · 宣言   去吧，去吧 → 让我的呼吸与自然合流（中心句）
+
+             景  →  情  →  理  →  志</div>
+
+  <!-- ================= 八、易错点 ================= -->
+  <h2>八、易错点提醒</h2>
+  <ul>
+    <li><b>“你”＝大自然</b>，不是某个具体的人。</li>
+    <li><b>“寂静的谐奏”</b>看似矛盾，其实是以静写动、以无声写有声。</li>
+    <li><b>“静流”</b>是比喻（生命如河），不是实写河水。</li>
+    <li><b>“去吧，去吧”</b>是反复 + 呼告，不是啰嗦。</li>
+    <li><b>中心句</b>“让我的呼吸与自然合流”要会背、会写、会默。</li>
+    <li><b>“我看”出现 4 次</b>，只在前两节 —— 这是结构题的分界线。</li>
+  </ul>
+
+  <!-- ================= 九、课后 ================= -->
+  <h2>九、课后三件小事</h2>
+  <ol>
+    <li><b>抬头 30 秒</b>：放学路上把手机放兜里，抬头看 30 秒天空，看看云的形状像不像“红晕”。</li>
+    <li><b>写三行诗</b>：以“我看”开头写三行属于你的诗，不押韵也行，读给同桌听。</li>
+    <li><b>把烦恼交给风</b>：心情不好时去操场走两圈 —— “欢笑和哀愁，都洒向我心里”。</li>
+  </ol>
+
+  <!-- ================= 十、流程 ================= -->
+  <h2>十、课堂流程与课件页码对照<small>课件共 16 页</small></h2>
+  <table>
+    <thead><tr><th>课件页</th><th>内容</th><th>用时</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>封面：这节课只做三件事</td><td>20 秒</td></tr>
+      <tr><td>2</td><td>01 导入：只能拍一张照片，你会怎么拍春天</td><td>40 秒</td></tr>
+      <tr><td>3</td><td>02 听读：听朗诵，回答两个问题（“我看”出现 4 次）</td><td>80 秒</td></tr>
+      <tr><td>4</td><td>03 作者：写《我看》时他只有 20 岁</td><td>40 秒</td></tr>
+      <tr><td>5</td><td>04 原文：五节二十二行的结构（可点任意一节精读）</td><td>30 秒</td></tr>
+      <tr><td>6</td><td>05 精读第 1 节：炼字“揉”</td><td>40 秒</td></tr>
+      <tr><td>7</td><td>06 精读第 2 节：三个镜头、“吸”</td><td>40 秒</td></tr>
+      <tr><td>8</td><td>07 精读第 3 节：“哦”＝全诗转折</td><td>40 秒</td></tr>
+      <tr><td>9</td><td>08 精读第 4 节：千年对话、“静流”</td><td>40 秒</td></tr>
+      <tr><td>10</td><td>09 精读第 5 节：生命宣言、“合流”</td><td>40 秒</td></tr>
+      <tr><td>11</td><td>10 情感曲线：22 行逐句情感</td><td>40 秒</td></tr>
+      <tr><td>12</td><td>11 手法配对：六句诗、六种手法</td><td>40 秒</td></tr>
+      <tr><td>13</td><td>12 写作背景：路那么苦，诗那么亮</td><td>50 秒</td></tr>
+      <tr><td>14</td><td>13 课堂总结：景 → 情 → 理 → 志</td><td>30 秒</td></tr>
+      <tr><td>15</td><td>14 课后行动：三件小事</td><td>40 秒</td></tr>
+      <tr><td>16</td><td>结束页：我看，你呢？</td><td>10 秒</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <span class="lbl">操作提示</span><b>← →</b> 或空格翻页 · <b>N</b> 打开讲稿抽屉 · <b>M</b> 开关音效 · <b>F</b> 全屏 · 每页按钮逐步揭晓答案 · 点原文页任意一节可跳到对应精读页。
+  </div>
+
+  <div class="foot">
+    <span>《我看》穆旦 · 统编版九年级上册第一单元第 6 课</span>
+    <span>课堂讲义 · 2027.01.04</span>
+  </div>
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">打印 / 存为 PDF</button>
+</body>
+</html>

@@ -66,18 +66,19 @@ ST = {st['n']: st for st in P['stanzas']}
 
 # ---------- 第 1 节：炼字（吹 vs 揉） ----------
 st1 = st_page('st1', 1, '第 1 节 · 只讲一个字：吹还是揉', 'cover', ST[1]['color'], '''      <div class="s-head">
-        <span class="kicker" data-anim>第 1 节 · <b>只讲一个字</b><em class="st-no">01 / 05</em></span>
-        <h2 class="title" data-anim style="--d:.06s">悄悄「吹」过，还是悄悄「<span class="grad">揉</span>」过？</h2>
+        <span class="kicker" data-anim>第 1 节 · <b>炼字：一个字写活一片草</b><em class="st-no">01 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">同一个画面：是「吹」过，还是「<span class="grad">揉</span>」过？</h2>
+        <div class="lead" data-anim style="--d:.1s">先自己比一比：把“揉”换成“吹”，画面发生了什么变化？</div>
       </div>
       <div class="st1-wrap">
         <div class="swap-row">
           <button class="swap-card" data-swap-val="chui" data-anim style="--d:.14s">
-            <span class="sw-tag">换一个字</span>
+            <span class="sw-tag">换成“吹”</span>
             <div class="sw-line">悄悄<span class="bigch">吹</span>过丰润的青草</div>
-            <span class="sw-note">呼——风很大，草被吹倒</span>
+            <span class="sw-note">风很大，草被吹倒 —— 只剩下“风大”</span>
           </button>
           <button class="swap-card active" data-swap-val="rou" data-anim style="--d:.2s">
-            <span class="sw-tag">穆旦写的</span>
+            <span class="sw-tag">穆旦写的是</span>
             <div class="sw-line">悄悄<span class="bigch">揉</span>过丰润的青草</div>
             <span class="sw-note">春风像一只手，轻轻按过青草</span>
           </button>
@@ -85,16 +86,17 @@ st1 = st_page('st1', 1, '第 1 节 · 只讲一个字：吹还是揉', 'cover', 
         <div class="swap-bar" data-anim style="--d:.26s">
           <button class="swap-btn" data-swap="chui">「吹」</button>
           <button class="swap-btn on" data-swap="rou">「揉」</button>
-          <button class="btn-primary" data-advance data-done="✓ 记住这个字">为什么是「揉」？点我揭晓</button>
+          <button class="btn-primary" data-advance data-done="✓ 记住这个字">看答案：为什么用「揉」</button>
         </div>
-        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">笔记</span>「揉」比「吹」多了一份<b>温柔和怜爱</b> —— 风有了手，草才知道。</div>
+        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">答案</span>「揉」比「吹」多了一份<b>温柔和怜爱</b>：风像有了一只手，轻轻按过草叶，草才显得“丰润”，诗人的喜欢也藏在这个字里。<br><span class="ans-tag">方法</span>炼字题三步：<b>换词比较 → 说出画面 → 说出情感</b>。</div>
       </div>
 ''' + st_foot(ST[1]['audio'], ST[1]['audioLabel'], 0))
 
 # ---------- 第 2 节：镜头往上（三镜头切换） ----------
 st2 = st_page('st2', 2, '第 2 节 · 镜头往上：三个镜头', 'birds', ST[2]['color'], '''      <div class="s-head">
-        <span class="kicker" data-anim>第 2 节 · <b>镜头往上</b><em class="st-no">02 / 05</em></span>
-        <h2 class="title" data-anim style="--d:.06s">抬头看：三个镜头，一个比一个<span class="grad">安静</span></h2>
+        <span class="kicker" data-anim>第 2 节 · <b>写景：镜头从地上抬到天上</b><em class="st-no">02 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">三个镜头越看越高，画面越看越<span class="grad">安静</span></h2>
+        <div class="lead" data-anim style="--d:.1s">依次点三个镜头，注意每句里最用力的那个字。</div>
       </div>
       <div class="st2-wrap">
         <div class="lens-tabs" data-anim style="--d:.14s">
@@ -105,48 +107,51 @@ st2 = st_page('st2', 2, '第 2 节 · 镜头往上：三个镜头', 'birds', ST[
         <div class="lens-stage glass" data-anim style="--d:.2s">
           <div class="lens-pane on" data-lens-pane="0">
             <div class="lens-quote">我看飞鸟<span class="hl">平展</span>着翅翼</div>
-            <div class="lens-ana">不扇翅膀，像一片滑翔的叶子 —— 画面一下子安静了。</div>
+            <div class="lens-ana">“平展”而不“扇动”：鸟像一片滑翔的叶子 —— 动作慢了，画面就静了。</div>
           </div>
           <div class="lens-pane" data-lens-pane="1">
             <div class="lens-quote">静静<span class="hl">吸</span>入深远的晴空里</div>
-            <div class="lens-ana">“吸”字最绝：鸟不是飞进去的，是被高远的天空“吸”了进去。</div>
+            <div class="lens-ana">不说“飞”说“吸”：鸟像是被高远的天空吸了进去 —— 天有了吸力。</div>
           </div>
           <div class="lens-pane" data-lens-pane="2">
             <div class="lens-quote">流云慢慢<span class="hl">红晕</span>，大地<span class="hl">沉醉</span></div>
-            <div class="lens-ana">云会脸红，大地会看呆 —— 其实是诗人自己看呆了。</div>
+            <div class="lens-ana">云会脸红，大地会看呆（拟人）—— 其实是诗人自己看呆了。</div>
           </div>
         </div>
         <div class="swap-bar" data-anim style="--d:.26s">
           <span class="deep-hint">先依次点上面三个镜头</span>
-          <button class="btn-primary" data-advance data-done="✓ 记住：吸">点我揭晓：这一节的秘密</button>
+          <button class="btn-primary" data-advance data-done="✓ 记住：吸">看答案：这一节的手法</button>
         </div>
-        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">笔记</span>镜头从低到高：越看越安静，越看越辽阔。</div>
+        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">答案</span>三个镜头一路向上：青草 → 飞鸟 → 晴空 → 流云。眼睛越看越高，心越看越静；<b>“吸”</b>是全诗最有名的炼字。</div>
       </div>
 ''' + st_foot(ST[2]['audio'], ST[2]['audioLabel'], 1))
 
 # ---------- 第 3 节：一声“哦” ----------
 st3 = st_page('st3', 3, '第 3 节 · 一声“哦”：情绪的拐弯', 'emo', ST[3]['color'], '''      <div class="s-head">
-        <span class="kicker" data-anim>第 3 节 · <b>情绪的拐弯</b><em class="st-no">03 / 05</em></span>
-        <h2 class="title" data-anim style="--d:.06s">一个「哦」字，把全诗<span class="grad">拐了个弯</span></h2>
+        <span class="kicker" data-anim>第 3 节 · <b>转折：全诗的分水岭</b><em class="st-no">03 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">一声「哦」，诗人从“看风景”拐进了<span class="grad">“想人生”</span></h2>
+        <div class="lead" data-anim style="--d:.1s">逐句点开 ①②③：看“哦”后面跟着的三种心情。</div>
       </div>
       <div class="st3-wrap">
         <div class="oh-badge" data-anim style="--d:.14s">哦</div>
         <div class="st3-lines">
-          <div class="step st3-item" data-sfx="mystery"><b>① 逝去的多少欢乐和忧戚</b><span>怅惘 —— 欢乐和忧伤，都过去了</span></div>
-          <div class="step off st3-item" data-sfx="mystery"><b>② 我枉然在你的心胸里描画！</b><span>不甘 —— 想留住春天，却留不住</span></div>
-          <div class="step off st3-item" data-sfx="reveal"><b>③ 永在寂静的谐奏里勃发</b><span>赞叹 —— 自然无声，生命却一直在长</span></div>
+          <div class="step st3-item" data-sfx="mystery"><b>① 哦，逝去的多少欢乐和忧戚</b><span>怅惘：欢乐也好，忧伤也好，都过去了</span></div>
+          <div class="step off st3-item" data-sfx="mystery"><b>② 我枉然在你的心胸里描画！</b><span>不甘：想把春天画下来，却怎么都留不住</span></div>
+          <div class="step off st3-item" data-sfx="reveal"><b>③ 哦！多少年来你丰润的生命<br>永在寂静的谐奏里勃发</b><span>赞叹：自然不出声，生命却一直在长</span></div>
         </div>
       </div>
       <div class="swap-bar" data-anim style="--d:.26s">
-        <span class="deep-hint">再点 2 次，看 ②③</span>
-        <button class="btn-primary" data-advance data-done="✓ 全诗在这里拐弯">点一下「哦」，情绪拐弯了</button>
+        <span class="deep-hint">再点 3 次：依次看 ② ③ 和结论</span>
+        <button class="btn-primary" data-advance data-done="✓ 全诗在这里拐弯">看答案：为什么“哦”是转折</button>
       </div>
+      <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">答案</span>一声“哦”，全诗从“看景”拐进“想人生”：人会老、欢乐会散，而自然的生命<b>永远在“寂静”里勃发</b>。这里的“你”，就是<b>大自然</b>。</div>
 ''' + st_foot(ST[3]['audio'], ST[3]['audioLabel'], 2))
 
 # ---------- 第 4 节：千年对话 ----------
 st4 = st_page('st4', 4, '第 4 节 · 千年对话：远古的哲人', 'clouds', ST[4]['color'], '''      <div class="s-head">
-        <span class="kicker" data-anim>第 4 节 · <b>千年对话</b><em class="st-no">04 / 05</em></span>
-        <h2 class="title" data-anim style="--d:.06s">远古的哲人，和 20 岁的他，<span class="grad">看的是同一片天</span></h2>
+        <span class="kicker" data-anim>第 4 节 · <b>思理：把镜头拉远一千年</b><em class="st-no">04 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">一千年前的哲人，和 20 岁的他，看的是<span class="grad">同一片天</span></h2>
+        <div class="lead" data-anim style="--d:.1s">比一比左右两块：什么变了？什么一直没变？</div>
       </div>
       <div class="st4-wrap">
         <div class="dial">
@@ -164,16 +169,17 @@ st4 = st_page('st4', 4, '第 4 节 · 千年对话：远古的哲人', 'clouds',
         </div>
         <div class="swap-bar" data-anim style="--d:.3s">
           <span class="deep-hint">先看左右两块，再揭晓</span>
-          <button class="btn-primary" data-advance data-done="✓ 记住：静流">揭晓：为什么写古人？</button>
+          <button class="btn-primary" data-advance data-done="✓ 记住：静流">看答案：为什么写“远古的哲人”</button>
         </div>
-        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">笔记</span>“静流”是比喻：生命像一条安静的河 —— 表面平静，底下一直在流。</div>
+        <div class="step off st-ans" data-sfx="reveal"><span class="ans-tag">答案</span>变的是人，不变的是那份“热望”：哲人只剩生命的静流，可面对自然的心是一样的 —— 这就是<b>跨越千年的共鸣</b>。“静流”是比喻：生命像一条安静的河，表面平静，底下从不停。</div>
       </div>
 ''' + st_foot(ST[4]['audio'], ST[4]['audioLabel'], 3))
 
 # ---------- 第 5 节：生命宣言 ----------
 st5 = st_page('st5', 5, '第 5 节 · 生命宣言：去吧，去吧', 'finale', ST[5]['color'], '''      <div class="s-head">
-        <span class="kicker" data-anim>第 5 节 · <b>生命宣言</b><em class="st-no">05 / 05</em></span>
-        <h2 class="title" data-anim style="--d:.06s">全诗高潮：一句一句<span class="grad">喊出来</span></h2>
+        <span class="kicker" data-anim>第 5 节 · <b>言志：全诗的高潮</b><em class="st-no">05 / 05</em></span>
+        <h2 class="title" data-anim style="--d:.06s">全诗最高点：一句一句，把“看见”<span class="grad">喊出来</span></h2>
+        <div class="lead" data-anim style="--d:.1s">一句一句点开，最后那句要背下来。</div>
       </div>
       <div class="st5-wrap">
         <div class="shout">
@@ -181,13 +187,13 @@ st5 = st_page('st5', 5, '第 5 节 · 生命宣言：去吧，去吧', 'finale',
           <span class="step off shout-2" data-sfx="boom">去吧，</span>
           <span class="step off shout-3" data-sfx="boom">哦 生命的飞奔！</span>
         </div>
-        <div class="step off st5-sub" data-sfx="reveal">像鸟的歌唱，云的流盼，树的摇曳 —— <b>排比三连</b></div>
+        <div class="step off st5-sub" data-sfx="reveal">像鸟的歌唱，云的流盼，树的摇曳 —— <b>排比三句</b>，节奏越来越快</div>
         <div class="step off st5-core" data-sfx="mystery">哦，让我的呼吸与自然<span class="hl">合流</span>！</div>
-        <div class="step off st5-end" data-sfx="reveal">像季节燃起花朵又把它吹熄 —— 热烈地开，坦然地落。</div>
+        <div class="step off st5-end" data-sfx="reveal">全诗中心句，必背 ｜ 像季节燃起花朵又把它吹熄 —— 热烈地开，坦然地落。</div>
       </div>
       <div class="swap-bar" data-anim style="--d:.3s">
-        <span class="deep-hint">点 5 次，一句一句喊完整</span>
-        <button class="btn-primary" data-advance data-done="✓ 全诗高潮">一句一句喊出来</button>
+        <span class="deep-hint">点 5 次，一句一句读到最后</span>
+        <button class="btn-primary" data-advance data-done="✓ 全诗高潮">下一句 →</button>
       </div>
 ''' + st_foot(ST[5]['audio'], ST[5]['audioLabel'], 4))
 
@@ -246,7 +252,7 @@ def panel_lite(ln):
             '<div class="op-ana">%s</div>') % (esc(ln['emo']), ln['t'], esc(ln['ana']))
 
 chunks = ''
-jumps = [1] + [starts[si] for si in range(1, 5)]
+jumps = [starts[si] for si in range(5)]   # 每节第一行的行号：1 / 5 / 9 / 13 / 17
 chunk_def = [(0, jumps[0]), (1, jumps[2]), (2, jumps[3]), (3, jumps[4])]
 for ci, cdef in enumerate(EM['chunks']):
     j = chunk_def[ci][1]
@@ -257,8 +263,9 @@ emotion_page = '''  <section class="slide emo-page" data-slide="0" data-title="�
     <div class="aura"><i></i><i></i></div>
     <div class="inner">
       <div class="s-head">
-        <span class="kicker" data-anim>把握情感 · <b>情绪曲线</b></span>
-        <h2 class="title" data-anim style="--d:.06s">一条曲线，看完诗人的<span class="grad">情绪过山车</span> 🎢</h2>
+        <span class="kicker" data-anim>10 · <b>梳理情感：把心情画成一条线</b></span>
+        <h2 class="title" data-anim style="--d:.06s">五节诗，一条曲线：诗人的心情<span class="grad">怎么走</span> 🎢</h2>
+        <div class="lead" data-anim style="--d:.1s">点曲线上的任意圆点，看那一句的情感；下面的四个按钮可以跳到对应诗节。</div>
       </div>
       <div class="emo-grid">
         <div class="glass chart-card" data-anim style="--d:.14s">
@@ -310,8 +317,9 @@ match_page = '''  <section class="slide match-page" data-slide="0" data-title="�
     <div class="aura"><i></i><i></i></div>
     <div class="inner">
       <div class="s-head">
-        <span class="kicker" data-anim>意象与手法 · <b>连线配对</b></span>
-        <h2 class="title" data-anim style="--d:.06s">一句诗，配一个手法 —— <span class="grad">你行你上</span> 👆</h2>
+        <span class="kicker" data-anim>11 · <b>手法：先说手法，再说效果</b></span>
+        <h2 class="title" data-anim style="--d:.06s">六句诗，六种手法：把句子和手法<span class="grad">对上</span> 👆</h2>
+        <div class="lead" data-anim style="--d:.1s">答题公式：<b>手法 + 内容 + 情感</b>。先点左边的诗句，再点右边对应的手法。</div>
       </div>
       <div class="match-grid">
         <div class="m-col glass" data-anim style="--d:.14s">

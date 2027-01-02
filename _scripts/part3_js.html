@@ -119,15 +119,27 @@
     notesBody.textContent = d.body;
   }
 
-  /* ===== navigate ===== */
+  /* ===== navigate（平滑换页：旧页淡出并位移，新页淡入并归位） ===== */
   function go(n){
     n = Math.max(0, Math.min(total-1, n));
     if(n === cur) return;
     const dir = n > cur ? 1 : -1;
     SFX.page(dir);
-    slides[cur].classList.remove('is-active');
+    const prev = slides[cur];
+    if(prev._leaveTimer){ clearTimeout(prev._leaveTimer); prev._leaveTimer = null; }
+    prev.classList.remove('is-active');
+    prev.classList.add('is-leaving');
+    prev._leaveTimer = setTimeout(function(){
+      prev.classList.remove('is-leaving');
+      prev._leaveTimer = null;
+    }, 640);
     cur = n;
-    slides[cur].classList.add('is-active');
+    const next = slides[cur];
+    if(next._leaveTimer){ clearTimeout(next._leaveTimer); next._leaveTimer = null; }
+    next.classList.remove('is-leaving');
+    next.style.setProperty('--dir', String(dir));
+    prev.style.setProperty('--dir', String(dir));
+    next.classList.add('is-active');
     if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     stopAudio();
     if(recAudio && !recAudio.paused){ recAudio.pause(); }
@@ -326,16 +338,16 @@
       SFX.click();
       const a = document.getElementById('vAnswer');
       a.classList.toggle('hide');
-      vReveal.textContent = a.classList.contains('hide') ? '揭晓答案 👀' : '收起答案 🙈';
+      vReveal.textContent = a.classList.contains('hide') ? '看答案 👀' : '收起答案';
     });
   }
 
   /* ===== options slide 1 ===== */
   const replies = [
-    '🌸 <b>樱花九宫格</b> —— 很出片！但穆旦表示：我不用九宫格，我一句话就是一个镜头。',
-    '🧋 <b>奶茶 + 夕阳</b> —— 主打一个松弛感！可穆旦的春天连奶茶都没有，却比谁都甜。',
-    '🌳 <b>教室窗外那棵树</b> —— 恭喜，你的审美已经和穆旦对上了：真正的春天，就在抬头的地方。',
-    '🤳 <b>先自拍一张</b> —— 很真实，很有生活！但今天的主角不是镜头，是“我看”的那双眼睛。'
+    '🌸 <b>樱花九宫格</b> —— 拍得好看，但拍的是“样子”。穆旦不用九宫格：他一行诗就是一个镜头。',
+    '🧋 <b>奶茶 + 夕阳</b> —— 拍的是“心情”。穆旦写的也是心情：先写景，再写心里那点说不出的感觉。',
+    '🌳 <b>教室窗外那棵树</b> —— 你的眼光已经和穆旦对上了：值得写的春天，就在抬头能看见的地方。',
+    '🤳 <b>先自拍一张</b> —— 很正常，镜头对着自己。可这首诗里，镜头始终对着外面——“我看”。'
   ];
   document.querySelectorAll('.opt').forEach(function(b){
     b.addEventListener('click', function(){
